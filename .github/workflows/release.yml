@@ -26,6 +26,7 @@ jobs:
   release:
     if: github.repository == 'vaultia-app/vaultia-skills' && github.actor == 'chitrung252' && github.triggering_actor == 'chitrung252' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    environment: release
     env:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
