@@ -19,5 +19,3 @@ This repository contains reusable Agent Skills. Guidance for any AI agent workin
 - Scripts use the Python standard library only unless a dependency is explicitly agreed.
 - Never commit secrets, credentials, or private product data.
 - Follow `docs/locales/en-US/skill-authoring.md` when adding or changing a skill.
-
-- Prepare releases on `release/vX.Y.Z` branches. Run release checks and confirm pre-PR validation passes before opening a pull request. Only tag the merged main commit after review.
