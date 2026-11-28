@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-11-29
+
+### Changed
+- Centralize GitHub ruleset management in `vaultia-infra` and remove duplicate repository-local definitions.
+- Require English source comments, docstrings, workflow comments, and developer-facing messages; preserve localized documentation and intentional multilingual test inputs.
+- Add release-branch preparation and pre-PR validation.
+
+### Fixed
+- Remove stale contribution-guide links from English and Vietnamese READMEs.
+
 ## [0.4.1] - 2026-11-27
 
 ### Added
