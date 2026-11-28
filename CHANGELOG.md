@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-11-29
+
+### Changed
+- Centralize GitHub ruleset management and remove redundant repository-local configurations.
+- Require English source comments, docstrings, workflow comments, and developer-facing messages; preserve localized documentation and intentional multilingual test inputs.
+
+### Fixed
+- Remove stale contribution-guide links from English and Vietnamese READMEs.
+
 ## [0.4.1] - 2026-11-27
 
 ### Added
