@@ -107,7 +107,7 @@ In Claude Code you can also call a skill directly, for example `/product-require
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [skill authoring guide](docs/locales/en-US/skill-authoring.md).
+Issues and pull requests are welcome. See the [skill authoring guide](docs/locales/en-US/skill-authoring.md).
 
 ## License
 

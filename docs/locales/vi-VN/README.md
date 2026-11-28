@@ -107,7 +107,7 @@ Trong Claude Code bạn cũng có thể gọi trực tiếp, ví dụ `/product-
 
 ## Đóng góp
 
-Rất hoan nghênh issue và pull request. Xem [CONTRIBUTING.md](../../../CONTRIBUTING.md) và [hướng dẫn viết skill](skill-authoring.md).
+Rất hoan nghênh issue và pull request. Xem [hướng dẫn viết skill](skill-authoring.md).
 
 ## Giấy phép
 
