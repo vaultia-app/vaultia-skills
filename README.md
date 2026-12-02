@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  AI Agent Skills that turn a product idea into build-ready specs: a PRD first, then the screens and the system design.<br>They work <strong>with</strong> you, proposing options and asking one decision at a time instead of guessing.
+  AI Agent Skills that turn a product idea into build-ready specs: a PRD first, then the screens and the system design.<br>They work <strong>with</strong> you, proposing options and guiding you one decision at a time instead of guessing.
 </p>
 
 ## Skills
@@ -32,7 +32,7 @@
 | Skill | What it does | Answers |
 |---|---|---|
 | [`product-requirements`](skills/product-requirements/SKILL.md) | Product requirements documents (PRDs): goals, users, journeys, functional requirements, acceptance criteria, success metrics, scope, rollout | **WHAT / WHY** |
-| [`ui-ux-design`](skills/ui-ux-design/SKILL.md) | Screen maps, user flows, layouts, UI states, accessibility, and brand themes, built as React screens with the ready-made [Base UI React kit](https://github.com/vaultia-app/vaultia-templates/tree/main/src/frontend/base-ui-react-kit) | **LOOK / FEEL** |
+| [`ui-ux-design`](skills/ui-ux-design/SKILL.md) | Screen maps, user flows, layouts, UI states, accessibility, brand themes, and UI screens using [vaultia-templates](https://github.com/vaultia-app/vaultia-templates) | **LOOK / FEEL** |
 | [`architecture-requirements`](skills/architecture-requirements/SKILL.md) | Architecture and system design: drivers, components, APIs, data models, NFRs, security, deployment, ADRs | **HOW / CONSTRAINTS** |
 
 ```text
@@ -43,59 +43,18 @@ Product idea
   → implementation
 ```
 
-Each skill also works on its own when enough input is available.
+Each skill also works standalone if you already have enough context.
 
 ## Installation
 
-### Claude Code
+Install Vaultia Skills as a plugin on your platform—see the [plugin installation guide](docs/locales/en-US/installs-plugin.md):
 
-```bash
-claude plugin marketplace add vaultia-app/vaultia-skills
-claude plugin install vaultia-skills@vaultia-skills        # all skills
-claude plugin install product-requirements@vaultia-skills  # or a single skill
-```
-
-### Codex CLI and ChatGPT
-
-```bash
-codex plugin marketplace add vaultia-app/vaultia-skills
-codex plugin add vaultia-skills@vaultia-skills
-```
-
-The ChatGPT desktop app shows marketplaces added this way in its **Plugins** directory.
-
-### claude.ai or ChatGPT (upload)
-
-Download `vaultia-plugin.zip` from the [latest release](https://github.com/vaultia-app/vaultia-skills/releases/latest) and upload it as a plugin. The same file works on every platform below. To build it yourself, run `python3 scripts/build_plugins.py --zip` (output: `dist/plugins/vaultia.zip`).
-
-| Platform | Upload | Where |
-|---|---|---|
-| claude.ai, Claude Desktop, ChatGPT | `vaultia-plugin.zip` | **Plugins → Upload** |
-
-### Manual copy (any agent)
-
-Copy or symlink a skill folder into your agent's skills directory:
-
-| Platform | Project scope | User scope |
-|---|---|---|
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Codex | `.agents/skills/` | `~/.agents/skills/` |
-| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
-
-```bash
-# Claude Code, available in every project
-mkdir -p ~/.claude/skills
-cp -R skills/product-requirements skills/ui-ux-design skills/architecture-requirements ~/.claude/skills/
-
-# Local development: symlink so edits are picked up immediately
-ln -s "$PWD/skills/product-requirements" ~/.claude/skills/product-requirements
-```
-
-More options, team setup, and updating: [plugin distribution guide](docs/locales/en-US/plugin-distribution.md).
+* [Claude (Web, Desktop, Claude Code)](docs/locales/en-US/install-claude.md)
+* [Codex CLI & ChatGPT](docs/locales/en-US/install-codex-chatgpt.md)
 
 ## Usage
 
-Ask your agent naturally:
+Ask your agent in plain language:
 
 - *"Write a PRD for a personal expense tracking app."*
 - *"Turn these meeting notes into requirements with acceptance criteria."*
