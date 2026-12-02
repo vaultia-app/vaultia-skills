@@ -8,28 +8,55 @@ name: Release
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.4.2)"
+        required: true
+        type: string
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   release:
+    if: github.repository == 'vaultia-app/vaultia-skills' && github.actor == 'chitrung252' && github.triggering_actor == 'chitrung252' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    environment: release
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # full history and tags, for the "Full Changelog" link
+          persist-credentials: false
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
 
       - name: Check tag, version, and changelog
-        run: python scripts/release_notes.py --check-tag "$GITHUB_REF_NAME"
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a release tag in vX.Y.Z format"
+            exit 1
+          fi
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Manual releases must run from main"
+            exit 1
+          fi
+          python scripts/release_notes.py --check-tag "$RELEASE_TAG"
+          if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            if [ "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" != "$(git rev-parse HEAD)" ]; then
+              echo "::error::Tag already points to another commit"
+              exit 1
+            fi
+          fi
 
       - name: Validate skills
         run: python scripts/validate.py
@@ -52,9 +79,30 @@ jobs:
           cp dist/plugins/vaultia.zip release-assets/vaultia-plugin.zip
           ls -l release-assets
 
+      - name: Create protected tag if needed
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            exit 0
+          fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::RELEASE_TOKEN is required to create a protected tag"
+            exit 1
+          fi
+          if [ "$(gh api user --jq .login)" != "chitrung252" ]; then
+            echo "::error::RELEASE_TOKEN must belong to the release owner"
+            exit 1
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$(git rev-parse HEAD)" --silent
+          git tag "$RELEASE_TAG" HEAD
+
       - name: Write release notes
         run: |
-          python scripts/release_notes.py "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+          python scripts/release_notes.py "$RELEASE_TAG" > "$RUNNER_TEMP/notes.md"
           cat >> "$RUNNER_TEMP/notes.md" <<'EOF'
 
           ## Install
@@ -75,11 +123,11 @@ jobs:
           EOF
 
           repo_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          previous=$(git describe --tags --abbrev=0 --match 'v*.*.*' "$GITHUB_REF_NAME^" 2>/dev/null || true)
+          previous=$(git describe --tags --abbrev=0 --match 'v*.*.*' "$RELEASE_TAG^" 2>/dev/null || true)
           if [ -n "$previous" ]; then
-            link="$repo_url/compare/$previous...$GITHUB_REF_NAME"
+            link="$repo_url/compare/$previous...$RELEASE_TAG"
           else
-            link="$repo_url/commits/$GITHUB_REF_NAME"
+            link="$repo_url/commits/$RELEASE_TAG"
           fi
           printf '\n**Full Changelog**: %s\n' "$link" >> "$RUNNER_TEMP/notes.md"
           cat "$RUNNER_TEMP/notes.md"
@@ -94,7 +142,11 @@ jobs:
             echo "::error::vaultia-plugin.zip was not built"
             exit 1
           fi
-          tag="$GITHUB_REF_NAME"
+          tag="$RELEASE_TAG"
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null || true)" = false ]; then
+            echo "Release already published; skipping duplicate tag-triggered publication."
+            exit 0
+          fi
 
           # 1. Create the release as a draft (or reuse one left by an earlier run).
           if gh release view "$tag" >/dev/null 2>&1; then
