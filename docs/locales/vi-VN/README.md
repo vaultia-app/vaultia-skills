@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  Bộ Agent Skill biến ý tưởng sản phẩm thành tài liệu sẵn sàng để làm: PRD trước, rồi đến màn hình và thiết kế hệ thống.<br>Skill làm việc <strong>cùng</strong> bạn: đề xuất phương án và hỏi từng quyết định một thay vì đoán.
+  Bộ Agent Skill biến ý tưởng sản phẩm thành tài liệu spec sẵn sàng để triển khai: PRD trước, rồi đến màn hình và thiết kế hệ thống.<br>Skill làm việc <strong>cùng</strong> bạn: đề xuất phương án và hỏi bạn chốt từng quyết định một thay vì đoán.
 </p>
 
 ## Danh sách skill
@@ -32,7 +32,7 @@
 | Skill | Làm gì | Trả lời câu hỏi |
 |---|---|---|
 | [`product-requirements`](../../../skills/product-requirements/SKILL.md) | Tài liệu yêu cầu sản phẩm (PRD): mục tiêu, người dùng, hành trình, yêu cầu chức năng, tiêu chí chấp nhận, chỉ số thành công, phạm vi, kế hoạch phát hành | **CÁI GÌ / TẠI SAO** |
-| [`ui-ux-design`](../../../skills/ui-ux-design/SKILL.md) | Sơ đồ màn hình, user flow, bố cục, các trạng thái giao diện, accessibility và theme thương hiệu, dựng thành màn hình React bằng [Base UI React kit](https://github.com/vaultia-app/vaultia-templates/tree/main/src/frontend/base-ui-react-kit) có sẵn | **TRÔNG RA SAO / DÙNG THẾ NÀO** |
+| [`ui-ux-design`](../../../skills/ui-ux-design/SKILL.md) | Sơ đồ màn hình, user flow, bố cục, các trạng thái giao diện, accessibility, theme thương hiệu và màn hình mẫu từ [vaultia-templates](https://github.com/vaultia-app/vaultia-templates) | **TRÔNG RA SAO / DÙNG THẾ NÀO** |
 | [`architecture-requirements`](../../../skills/architecture-requirements/SKILL.md) | Kiến trúc và thiết kế hệ thống: yếu tố dẫn dắt, thành phần, API, mô hình dữ liệu, NFR, bảo mật, triển khai, ADR | **NHƯ THẾ NÀO / RÀNG BUỘC** |
 
 ```text
@@ -43,55 +43,14 @@
   → triển khai
 ```
 
-Mỗi skill cũng dùng riêng được khi đầu vào đã đủ thông tin.
+Mỗi skill cũng có thể dùng độc lập nếu bạn đã có sẵn đủ thông tin đầu vào.
 
 ## Cài đặt
 
-### Claude Code
+Cài Vaultia Skills dạng plugin theo nền tảng bạn dùng — xem [hướng dẫn cài đặt plugin](installs-plugin.md):
 
-```bash
-claude plugin marketplace add vaultia-app/vaultia-skills
-claude plugin install vaultia-skills@vaultia-skills        # tất cả skill
-claude plugin install product-requirements@vaultia-skills  # hoặc một skill
-```
-
-### Codex CLI và ChatGPT
-
-```bash
-codex plugin marketplace add vaultia-app/vaultia-skills
-codex plugin add vaultia-skills@vaultia-skills
-```
-
-Ứng dụng ChatGPT trên máy tính sẽ hiện marketplace đã thêm theo cách này trong mục **Plugins**.
-
-### claude.ai hoặc ChatGPT (upload)
-
-Tải `vaultia-plugin.zip` từ [bản release mới nhất](https://github.com/vaultia-app/vaultia-skills/releases/latest) rồi upload như một plugin. Cùng một file dùng được trên mọi nền tảng bên dưới. Muốn tự build thì chạy `python3 scripts/build_plugins.py --zip` (kết quả: `dist/plugins/vaultia.zip`).
-
-| Nền tảng | File upload | Ở đâu |
-|---|---|---|
-| claude.ai, Claude Desktop, ChatGPT | `vaultia-plugin.zip` | **Plugins → Upload** |
-
-### Copy thủ công (mọi agent)
-
-Copy hoặc tạo symlink thư mục skill vào thư mục skill của agent:
-
-| Nền tảng | Theo project | Theo user |
-|---|---|---|
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Codex | `.agents/skills/` | `~/.agents/skills/` |
-| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
-
-```bash
-# Claude Code, dùng được ở mọi project
-mkdir -p ~/.claude/skills
-cp -R skills/product-requirements skills/ui-ux-design skills/architecture-requirements ~/.claude/skills/
-
-# Phát triển local: symlink để sửa là thấy ngay
-ln -s "$PWD/skills/product-requirements" ~/.claude/skills/product-requirements
-```
-
-Thêm lựa chọn, cài cho cả team và cách cập nhật: [hướng dẫn phân phối plugin](plugin-distribution.md).
+* [Claude (Web, Desktop, Claude Code)](install-claude.md)
+* [Codex CLI & ChatGPT](install-codex-chatgpt.md)
 
 ## Cách dùng
 
