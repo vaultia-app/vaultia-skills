@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-03
+
+### Changed
+- Simplified plugin installation documentation into `installs-plugin.md` with per-platform guides (`install-claude.md`, `install-codex-chatgpt.md`) in English and Vietnamese.
+- Streamlined `README.md` and `CONTRIBUTING.md` for clearer onboarding and PR workflow.
+- Bumped GitHub Actions dependencies (`actions/checkout`, `actions/setup-python`) and hardened CI workflow configuration.
+
 ## [0.4.2] - 2026-11-29
 
 ### Changed
