@@ -1,22 +1,25 @@
 # Agent Instructions
 
-This repository contains reusable Agent Skills. Guidance for any AI agent working **on** this repository:
+Reusable Agent Skills for software teams, packaged as plugins for Claude, Codex, and ChatGPT. Answer the user in their language; write files in English, except translations in `docs/locales/<lang>/`.
 
-- Canonical skills live in `skills/<skill-name>/`. Edit only there. Anything under `plugins/` is generated — never hand-edit it.
-- Skill names are full, descriptive, lowercase `kebab-case` and must equal the folder name.
-- `SKILL.md` frontmatter uses only portable fields (`name`, `description`, and optionally `license`, `compatibility`, `metadata`, `allowed-tools`).
-- Keep `SKILL.md` concise; put templates and detailed guidance in `references/` and link them from the workflow step that needs them.
-- All skill content is written in English. Documentation is written in English first: the root `README.md` and `docs/locales/en-US/*.md`. Translations live in `docs/locales/<lang>/` (Vietnamese: `docs/locales/vi-VN/`) with the same file names, plus their own `README.md`. When you change an English doc, update every translation in the same change.
-- Write all source code comments, docstrings, workflow comments, developer-facing messages, and non-localized documentation in English. Localized documentation belongs under `docs/locales/`. Keep intentional multilingual test inputs and language-selection labels unchanged; they are data, not comments.
-- Shared document templates (for example the `docs/` starter kit) live in the public `vaultia-templates` repository; skills read them live from `main`. The bundled fallback copies (listed in `BUNDLES` in `scripts/sync_templates.py`) are generated: refresh them with `python3 scripts/sync_templates.py` (or `--source ../vaultia-templates`), never hand-edit them.
-- Generated (never hand-edit): `plugins/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `dist/`. Regenerate with `python3 scripts/build_plugins.py`.
-- Plugin display names, keywords, and store listing text live in `scripts/plugin_metadata.py`. A new or renamed skill needs an entry there.
-- After any change, run:
-  ```bash
-  python3 scripts/validate.py
-  python3 scripts/build_plugins.py
-  python3 -m unittest discover -s tests
-  ```
-- Scripts use the Python standard library only unless a dependency is explicitly agreed.
-- Never commit secrets, credentials, or private product data.
-- Follow `docs/locales/en-US/skill-authoring.md` when adding or changing a skill.
+## Commands
+- `python3 scripts/build_plugins.py` regenerates `plugins/` and both marketplace files after any change under `skills/` or to `scripts/plugin_metadata.py`.
+- `python3 scripts/check.py` validates skills, checks generated plugins and bundled templates, and runs the tests. Done means it exits 0.
+
+## Hard rules
+- Edit skills only in `skills/<skill-name>/`. Never hand-edit `plugins/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, or `dist/`: they are generated.
+- Never hand-edit the bundled template copies listed in `BUNDLES` in `scripts/sync_templates.py`: change the template in `vaultia-templates`, then run `python3 scripts/sync_templates.py`.
+- Declare plugin display names, keywords, and store text only in `scripts/plugin_metadata.py`.
+- Scripts use the Python standard library only, unless the user agrees to a dependency.
+- Keep multilingual test prompts and language labels as they are: they are data.
+- Never read, print, or commit secrets, credentials, `.env` files, or private product data.
+- Ask before committing, pushing, creating a tag, or changing `version` in `pyproject.toml`: a `v*` tag publishes a release.
+
+## Read before working
+- `docs/locales/en-US/skill-authoring.md`: before adding or changing a skill.
+- `CONTRIBUTING.md`: before opening a pull request.
+
+## Keeping docs correct
+- One fact, one place: link instead of repeating.
+- Change the English doc (`README.md`, `docs/locales/en-US/`) first, then every translation in `docs/locales/<lang>/` in the same change.
+- A code change updates the rule it affects in the same change. How to write rules: "One rule, one place" in `docs/locales/en-US/skill-authoring.md`.

@@ -54,6 +54,14 @@ class AuditRulesTest(unittest.TestCase):
         self.assertEqual({e["path"]: (e["kind"], e["lines"]) for e in result["inventory"]},
                          {"AGENTS.md": ("rule", 2), "README.md": ("context", 1)})
 
+    def test_docs_linked_from_agents_md_are_inventoried(self) -> None:
+        make_repo(self.root, {
+            "AGENTS.md": "Read `docs/guide.md` and [style](docs/style.md#tone). Ignore `docs/gone.md`.\n",
+            "docs/guide.md": "a\n", "docs/style.md": "b\n", "docs/other.md": "c\n",
+        })
+        kinds = {e["path"]: e["kind"] for e in audit_rules.audit(self.root)["inventory"]}
+        self.assertEqual(kinds, {"AGENTS.md": "rule", "docs/guide.md": "linked", "docs/style.md": "linked"})
+
     def test_missing_and_long_agents_md(self) -> None:
         self.assertIn("agents-md-missing", self.checks({"README.md": "hi\n"}))
         long_text = "\n".join(f"- rule {i}" for i in range(audit_rules.AGENTS_MD_MAX_LINES + 5))
@@ -75,6 +83,10 @@ class AuditRulesTest(unittest.TestCase):
         })
         self.assertEqual([f["detail"] for f in found["broken-link"]], ["docs/old.md"])
         self.assertEqual(sorted(f["detail"] for f in found["missing-path"]), ["lib/", "src/config.ts"])
+
+    def test_bare_dotfile_names_are_not_paths(self) -> None:
+        found = self.checks({"AGENTS.md": "Never read `.env` or `.env.local` files.\n"})
+        self.assertNotIn("missing-path", found)
 
     def test_paths_relative_to_a_subfolder_are_accepted(self) -> None:
         found = self.checks({"AGENTS.md": "Cases live in `tests/cases.json`.\n", "pkg/a/tests/cases.json": "{}"})

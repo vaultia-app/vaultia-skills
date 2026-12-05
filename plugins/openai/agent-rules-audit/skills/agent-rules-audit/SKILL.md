@@ -36,7 +36,7 @@ If the user asks to review application code, this is the wrong skill: say so.
    - It reports existing deny rules and hooks.
 
    If it cannot run, inventory by hand: use the locations in `references/rule-locations.md`, plus `README*`, `CONTRIBUTING*`, `docs/`, and prescriptive header comments in code.
-2. **Read everything in the inventory**, including `.claude/settings*.json` and any repository skills.
+2. **Read everything in the inventory**, including `.claude/settings*.json`, any repository skills, and the docs the root rule files link to (kind `linked`).
 3. **Verify against the code.** Find the real build, test, and lint commands in the build files (`package.json`, `Makefile`, `pyproject.toml`, CI workflows). Also find:
    - the folder and layer layout;
    - where config, strings, colors, and IDs are declared;

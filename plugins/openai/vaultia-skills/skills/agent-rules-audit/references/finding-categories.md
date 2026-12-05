@@ -49,6 +49,11 @@ Two places disagree, or the same fact lives in two places (`duplicate-line`).
 
 Fix: keep the fact in the place the standard assigns; replace the other with a link or delete it.
 
+The script's `duplicate-line` only catches lines copied word for word. Most conflicts are paraphrases, so compare by meaning:
+- every command list (build, test, check);
+- every "when you add X, also update Y" list;
+- every rule repeated in `README*`, `CONTRIBUTING*`, and the files with kind `linked` in the script output.
+
 ## 5. Redundant
 
 Content that should not be a rule:

@@ -158,10 +158,7 @@ Negative cases are most valuable when they are *near misses*: prompts that share
 
 ## Checklist before opening a pull request
 
-- [ ] `python3 scripts/validate.py` passes.
-- [ ] `python3 scripts/build_plugins.py` has been run.
-- [ ] Bundled templates are in sync: `python3 scripts/sync_templates.py --check`.
-- [ ] `python3 -m unittest discover -s tests` passes.
+- [ ] `python3 scripts/build_plugins.py` has been run, and `python3 scripts/check.py` passes.
 - [ ] Every file referenced from `SKILL.md` exists.
 - [ ] No rule is stated in two places; host tool names appear in one table only.
 - [ ] Trigger cases include near-miss negatives; behavior cases cover the key guardrails.

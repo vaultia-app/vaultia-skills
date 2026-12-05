@@ -5,7 +5,8 @@ Read-only: never writes, moves, or deletes anything, and never prints a
 secret's value (only its file and line).
 
 What it reports (JSON on stdout):
-  inventory   every agent rule or instruction file found, with line counts
+  inventory   every agent rule or instruction file found, with line counts, plus
+              the Markdown files the root rule files link to (kind "linked")
   findings    mechanical problems, each with a category, file, line, and detail
   protection  whether Claude Code settings deny anything or define hooks
 
@@ -96,17 +97,45 @@ def read_lines(path: Path) -> list[str]:
         return []
 
 
+def make_entry(root: Path, rel: str, kind: str) -> dict:
+    path = root / rel
+    entry = {"path": rel, "kind": kind, "lines": len(read_lines(path))}
+    if path.is_symlink():
+        entry["symlink_to"] = os.readlink(path)
+    return entry
+
+
+def linked_docs(root: Path, sources: list[str]) -> list[str]:
+    """Markdown files inside the repository that the given files link to or @-import."""
+    found: list[str] = []
+    for rel in sources:
+        source = root / rel
+        for _, text in unfenced(read_lines(source)):
+            targets = MARKDOWN_LINK.findall(text) + BACKTICK.findall(text)
+            if text.strip().startswith("@"):
+                targets.append(text.strip()[1:])
+            for target in targets:
+                target = target.strip().split("#", 1)[0]
+                if "://" in target or not target.endswith(".md"):
+                    continue
+                path = (source.parent / target).resolve()
+                if not path.is_file() or root not in path.parents:
+                    continue
+                linked = path.relative_to(root).as_posix()
+                if linked not in found:
+                    found.append(linked)
+    return found
+
+
 def inventory(root: Path, all_files: list[str]) -> list[dict]:
-    entries = []
-    for rel in all_files:
-        kind = classify(rel)
-        if kind is None:
-            continue
-        path = root / rel
-        entry = {"path": rel, "kind": kind, "lines": len(read_lines(path))}
-        if path.is_symlink():
-            entry["symlink_to"] = os.readlink(path)
-        entries.append(entry)
+    """Agent-facing files, then the docs the root rule files point agents to."""
+    entries = [make_entry(root, rel, kind) for rel in all_files if (kind := classify(rel))]
+    known = {e["path"] for e in entries}
+    roots = [rel for rel in ("AGENTS.md", "CLAUDE.md", "GEMINI.md") if rel in known]
+    for rel in linked_docs(root, roots):
+        if rel not in known:
+            entries.append(make_entry(root, rel, "linked"))
+            known.add(rel)
     return entries
 
 
@@ -130,6 +159,8 @@ def unfenced(lines: list[str]):
 def looks_like_path(token: str) -> bool:
     if not PATH_TOKEN.match(token) or token.startswith(("-", "/", "~")) or "://" in token:
         return False
+    if token.startswith(".") and "/" not in token:
+        return False  # bare dotfile names (`.env`) are usually gitignored, so absence proves nothing
     stem = token.rstrip("/").rsplit("/", 1)[-1]
     has_extension = "." in stem and stem.rsplit(".", 1)[-1].lower() in FILE_EXTENSIONS
     return has_extension or ("/" in token and token.endswith("/"))

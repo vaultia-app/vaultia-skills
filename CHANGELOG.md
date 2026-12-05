@@ -5,9 +5,13 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
-- `agent-rules-audit` skill: audits the rules a repository gives AI coding agents (`AGENTS.md`, `CLAUDE.md`, Cursor and Copilot rules, topic rule files, repository skills, permission settings) against a standard for loading tiers, `AGENTS.md` structure, placement, and writing. Phase 1 is read-only and ends with a report: every finding has evidence, options, and the exact planned wording. Phase 2 applies only the items the user picks and never commits. `scripts/audit_rules.py` (standard library, read-only) inventories rule files and checks stale paths and links, broken symlinks, globs that match nothing, file sizes, duplicates across tools, and secret-like values without printing them.
+- `agent-rules-audit` skill: audits the rules a repository gives AI coding agents (`AGENTS.md`, `CLAUDE.md`, Cursor and Copilot rules, topic rule files, repository skills, permission settings) against a standard for loading tiers, `AGENTS.md` structure, placement, and writing. Phase 1 is read-only and ends with a report: every finding has evidence, options, and the exact planned wording. Phase 2 applies only the items the user picks and never commits. `scripts/audit_rules.py` (standard library, read-only) inventories rule files and checks stale paths and links, broken symlinks, globs that match nothing, file sizes, duplicates across tools, and secret-like values without printing them. It also inventories the Markdown files the root rule files link to.
 
 ### Changed
+- `AGENTS.md` follows the `agent-rules-audit` standard: five sections (what this is, commands, hard rules, read before working, keeping docs correct), one rule per line, and new rules for the answer language and for actions that need approval (commit, push, tag, version). Rules that the validator already enforces moved out.
+- `scripts/check.py` runs every check in CI order (validate, generated plugins, bundled templates, tests). `AGENTS.md`, `CONTRIBUTING.md`, and the skill authoring checklist point to it instead of each listing commands.
+- `CONTRIBUTING.md` no longer repeats the rules in `AGENTS.md` or the new-skill checklist in the authoring guide.
+- `.claude/settings.json` denies reading `.env` files and creating or pushing tags, because a `v*` tag publishes a release.
 - Plugin listing metadata (display names, keywords, OpenAI store text, bundle and marketplace descriptions) moved from `scripts/build_plugins.py` to `scripts/plugin_metadata.py`, the one file to edit when adding a skill.
 - Each plugin now has its own marketplace keywords; the bundle gets the union. Previously every plugin shared one list, so `architecture-requirements` was tagged `ui-ux` and `design-system`.
 
