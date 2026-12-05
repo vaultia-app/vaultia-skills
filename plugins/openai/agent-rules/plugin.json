@@ -1,11 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-rules",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "description": "Write, audit, and restructure the rules a repository gives AI coding agents.",
   "author": {
-    "name": "Vaultia"
+    "name": "Vaultia",
+    "url": "https://github.com/vaultia-app/vaultia-skills"
   },
+  "homepage": "https://github.com/vaultia-app/vaultia-skills",
+  "repository": "https://github.com/vaultia-app/vaultia-skills",
+  "license": "MIT",
   "keywords": [
     "agents-md",
     "claude-md",
@@ -30,7 +34,10 @@
           "Our AGENTS.md is too long; split it into topic files",
           "Make Cursor, Copilot, and Claude follow the same rules"
         ],
-        "screenshots": [],
+        "websiteURL": "https://github.com/vaultia-app/vaultia-skills",
+        "supportURL": "https://github.com/vaultia-app/vaultia-skills/issues",
+        "privacyPolicyURL": "https://github.com/vaultia-app/vaultia-skills/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/vaultia-app/vaultia-skills/blob/main/TERMS.md",
         "logo": "./assets/brand/logo-512.png",
         "composerIcon": "./assets/brand/composer-light-192.png",
         "composerIconDark": "./assets/brand/composer-dark-192.png",

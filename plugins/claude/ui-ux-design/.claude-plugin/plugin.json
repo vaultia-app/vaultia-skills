@@ -1,11 +1,15 @@
 {
   "name": "ui-ux-design",
   "displayName": "UI/UX Design",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "description": "Design and build user interface screens.",
   "author": {
-    "name": "Vaultia"
+    "name": "Vaultia",
+    "url": "https://github.com/vaultia-app/vaultia-skills"
   },
+  "homepage": "https://github.com/vaultia-app/vaultia-skills",
+  "repository": "https://github.com/vaultia-app/vaultia-skills",
+  "license": "MIT",
   "keywords": [
     "ui-ux",
     "design-system",

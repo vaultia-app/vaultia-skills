@@ -1,6 +1,6 @@
 {
   "name": "@vaultia/skills",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "description": "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, architecture requirements, and agent rules writing.",
   "keywords": [
     "agent-skills",

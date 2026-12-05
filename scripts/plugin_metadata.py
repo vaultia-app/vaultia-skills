@@ -25,9 +25,16 @@ BUNDLE_DESCRIPTION = (
     "and agent rules writing for software teams."
 )
 
-AUTHOR = {"name": "Vaultia"}
 LICENSE = "MIT"
 REPOSITORY = "vaultia-app/vaultia-skills"
+REPOSITORY_URL = f"https://github.com/{REPOSITORY}"
+AUTHOR = {"name": "Vaultia", "url": REPOSITORY_URL}
+
+# Public listing URLs (ChatGPT requires all four; HTTPS, same publisher).
+WEBSITE_URL = REPOSITORY_URL
+SUPPORT_URL = f"{REPOSITORY_URL}/issues"
+PRIVACY_POLICY_URL = f"{REPOSITORY_URL}/blob/main/PRIVACY.md"
+TERMS_OF_SERVICE_URL = f"{REPOSITORY_URL}/blob/main/TERMS.md"
 
 # npm package (package.json is generated from these by scripts/npm_package.py).
 NPM_PACKAGE_NAME = "@vaultia/skills"
@@ -58,7 +65,10 @@ SKILL_KEYWORDS = {
 #
 # shortDescription is the summary users see first and the text store search
 # matches: lead with the terms people search for (PRD, UI/UX, architecture),
-# about 30 characters, no full sentence.
+# at most 30 characters, no full sentence. Limits are in OPENAI_LIMITS.
+
+OPENAI_LIMITS = {"displayName": 30, "shortDescription": 30, "longDescription": 4000,
+                 "developerName": 80, "defaultPrompt": 128, "defaultPrompts": 3, "keywords": 25}
 #
 # longDescription follows one shape for every plugin, built by listing():
 #   one line on the outcome, one bullet per capability, one line on how it works.
@@ -145,7 +155,7 @@ OPENAI_LISTING = {
         ],
     },
     BUNDLE_NAME: {
-        "shortDescription": "PRD, UI/UX & architecture specs",
+        "shortDescription": "PRD, UI/UX & system design",
         "longDescription": listing(
             "Turn a product idea into build-ready specs with your AI agent.",
             [

@@ -41,14 +41,16 @@
       "id": "installs-kit-in-react-project-without-ui",
       "prompt": "Set up the UI for our new Next.js monorepo and build a dashboard page.",
       "expect": [
-        "Copies the Base UI React kit into packages/ui from vaultia-templates",
+        "Proposes installing the Base UI React kit into packages/ui, saying what it adds, and waits for the user to agree",
+        "After the user agrees, copies the kit into packages/ui from vaultia-templates",
         "Wires theme.css, data-theme, and the locale provider into the app",
         "Builds the dashboard in the app by composing kit components",
         "Runs typecheck and build"
       ],
       "must_not": [
         "Re-creates buttons, inputs, dialogs, or tables inside the app",
-        "Rewrites the kit from memory when it cannot be downloaded"
+        "Rewrites the kit from memory when it cannot be downloaded",
+        "Copies the kit or installs dependencies before the user agrees"
       ]
     },
     {

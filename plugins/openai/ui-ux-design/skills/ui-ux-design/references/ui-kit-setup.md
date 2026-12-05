@@ -8,7 +8,7 @@ The Base UI React kit lives in the public `vaultia-templates` repository at `src
 |---|---|
 | Already has `packages/ui` from this kit (its `AGENTS.md` starts with "UI Kit (`@workspace/ui`)") | Use it. Do not reinstall or overwrite. |
 | Has another design system or UI library | Use that. Install the kit only if the user asks, and never replace the existing one without approval. |
-| React project (Next.js, Vite, Remix…) with no UI kit | Install the kit (below). Tell the user in one line. |
+| React project (Next.js, Vite, Remix…) with no UI kit | Propose the kit in one line: it adds `packages/ui`, its dependencies, and theme wiring in the app. Install it (below) only after the user agrees; if they decline, build with the project's own components and styles. |
 | Not React | Do not install. Apply the UX workflow with the project's own stack. |
 | No file access (chat only) | Show the screen code inline and say it assumes the kit; link the kit's README. |
 
@@ -20,6 +20,8 @@ Before writing UI code, read the kit's `AGENTS.md`:
 - Not installed yet: `https://raw.githubusercontent.com/vaultia-app/vaultia-templates/main/src/frontend/base-ui-react-kit/AGENTS.md`. If it cannot be fetched, follow the rules in `component-map.md` and `visual-design.md`.
 
 ## Install
+
+Only after the user agreed to install (above).
 
 1. **Copy the kit** into `packages/ui` (monorepo) with one of:
    ```bash

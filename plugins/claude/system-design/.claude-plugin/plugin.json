@@ -1,11 +1,15 @@
 {
   "name": "system-design",
   "displayName": "System Design",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "description": "Create, refine, and review software architecture requirements and system design documents.",
   "author": {
-    "name": "Vaultia"
+    "name": "Vaultia",
+    "url": "https://github.com/vaultia-app/vaultia-skills"
   },
+  "homepage": "https://github.com/vaultia-app/vaultia-skills",
+  "repository": "https://github.com/vaultia-app/vaultia-skills",
+  "license": "MIT",
   "keywords": [
     "architecture",
     "software-design",
