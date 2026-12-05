@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- The release workflow publishes to npm again: `setup-node` sets `registry-url` back, without which npm cannot exchange the GitHub OIDC token and fails with `ENEEDAUTH`. The publish step prints the Node and npm versions.
+
 ## [1.0.0] - 2026-12-06
 
 First stable release, ready for the ChatGPT plugin directory.

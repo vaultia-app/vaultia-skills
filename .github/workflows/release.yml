@@ -40,9 +40,12 @@ jobs:
         with:
           python-version: "3.13"
 
+      # registry-url writes the .npmrc that npm needs to exchange the GitHub
+      # OIDC token for a publish token; without it npm fails with ENEEDAUTH.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
+          registry-url: "https://registry.npmjs.org"
 
       - name: Check tag, version, and changelog
         run: |
@@ -201,4 +204,5 @@ jobs:
             echo "$name@$version is already on npm; skipping."
             exit 0
           fi
+          echo "node $(node --version), npm $(npm --version)"
           npm publish --provenance --access public
