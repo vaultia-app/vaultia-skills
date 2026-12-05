@@ -8,11 +8,10 @@
   },
   "keywords": [
     "requirements",
+    "prd",
     "product-management",
-    "ui-ux",
-    "design-system",
-    "architecture",
-    "software-design"
+    "user-stories",
+    "acceptance-criteria"
   ],
   "extensions": {
     "com.openai": {

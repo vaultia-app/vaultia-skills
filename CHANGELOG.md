@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- Plugin listing metadata (display names, keywords, OpenAI store text, bundle and marketplace descriptions) moved from `scripts/build_plugins.py` to `scripts/plugin_metadata.py`, the one file to edit when adding a skill.
+- Each plugin now has its own marketplace keywords; the bundle gets the union. Previously every plugin shared one list, so `architecture-requirements` was tagged `ui-ux` and `design-system`.
+
+### Fixed
+- The Claude marketplace description now mentions UI/UX design.
+- `ui-ux-design` is listed as "UI/UX Design" instead of "UI UX Design".
+- `CONTRIBUTING.md` and the skill authoring guide list every file to update when adding a skill. New tests check that the README skill badge, skill lists, and plugin metadata match `skills/`.
+
 ## [0.4.3] - 2026-12-03
 
 ### Changed

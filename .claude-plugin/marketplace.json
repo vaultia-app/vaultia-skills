@@ -1,6 +1,6 @@
 {
   "name": "vaultia-skills",
-  "description": "Reusable AI Agent Skills for product and architecture requirements.",
+  "description": "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, and architecture requirements.",
   "owner": {
     "name": "Vaultia"
   },
@@ -16,12 +16,11 @@
       "version": "0.4.3",
       "category": "productivity",
       "keywords": [
-        "requirements",
-        "product-management",
-        "ui-ux",
-        "design-system",
         "architecture",
-        "software-design"
+        "software-design",
+        "system-design",
+        "adr",
+        "api-design"
       ]
     },
     {
@@ -33,27 +32,25 @@
       "category": "productivity",
       "keywords": [
         "requirements",
+        "prd",
         "product-management",
-        "ui-ux",
-        "design-system",
-        "architecture",
-        "software-design"
+        "user-stories",
+        "acceptance-criteria"
       ]
     },
     {
       "name": "ui-ux-design",
-      "displayName": "UI UX Design",
+      "displayName": "UI/UX Design",
       "source": "./plugins/claude/ui-ux-design",
       "description": "Design and build user interface screens.",
       "version": "0.4.3",
       "category": "productivity",
       "keywords": [
-        "requirements",
-        "product-management",
         "ui-ux",
         "design-system",
-        "architecture",
-        "software-design"
+        "react",
+        "tailwind-css",
+        "accessibility"
       ]
     },
     {
@@ -64,12 +61,21 @@
       "version": "0.4.3",
       "category": "productivity",
       "keywords": [
+        "architecture",
+        "software-design",
+        "system-design",
+        "adr",
+        "api-design",
         "requirements",
+        "prd",
         "product-management",
+        "user-stories",
+        "acceptance-criteria",
         "ui-ux",
         "design-system",
-        "architecture",
-        "software-design"
+        "react",
+        "tailwind-css",
+        "accessibility"
       ]
     }
   ]

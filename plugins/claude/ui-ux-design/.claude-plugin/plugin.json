@@ -1,18 +1,17 @@
 {
   "name": "ui-ux-design",
-  "displayName": "UI UX Design",
+  "displayName": "UI/UX Design",
   "version": "0.4.3",
   "description": "Design and build user interface screens.",
   "author": {
     "name": "Vaultia"
   },
   "keywords": [
-    "requirements",
-    "product-management",
     "ui-ux",
     "design-system",
-    "architecture",
-    "software-design"
+    "react",
+    "tailwind-css",
+    "accessibility"
   ],
   "icon": "./assets/brand/logo-512.png"
 }

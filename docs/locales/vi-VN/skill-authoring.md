@@ -38,6 +38,8 @@ description: What the skill does and when to use it.
 
 Không đặt cấu hình riêng của từng nền tảng (chọn model, cờ gọi skill) trong skill gốc; chúng thuộc về plugin được sinh ra.
 
+Thông tin hiển thị của plugin nằm trong `scripts/plugin_metadata.py`, không nằm trong skill: tên hiển thị (khi viết hoa tên skill theo kiểu mặc định bị sai), keywords trên marketplace và nội dung giới thiệu trên store của OpenAI. Mỗi skill mới cần một mục ở đó; test sẽ báo lỗi cho đến khi bạn thêm.
+
 ## Viết description
 
 Description là đoạn chữ duy nhất agent thấy khi quyết định có load skill hay không, nên nó quyết định việc kích hoạt.
@@ -164,4 +166,6 @@ Ca phủ định có giá trị nhất khi là *ca sát ranh giới*: prompt dù
 - [ ] Không quy tắc nào được viết ở hai nơi; tên tool của host chỉ nằm trong một bảng.
 - [ ] Trigger case có ca phủ định sát ranh giới; behavior case bao phủ các guardrail chính.
 - [ ] Đã test thủ công trên ít nhất một agent với prompt thực tế.
-- [ ] Đã cập nhật bảng skill trong `README.md` và mọi `docs/locales/<lang>/README.md`, và `CHANGELOG.md`.
+- [ ] Skill mới hoặc đổi tên: đã thêm keywords và nội dung store trong `scripts/plugin_metadata.py`; mô tả bundle ở đó vẫn bao quát mọi skill.
+- [ ] Skill mới hoặc đổi tên: đã cập nhật bảng skill và badge `skills-N` trong `README.md` và mọi `docs/locales/<lang>/README.md`, cùng danh sách skill trong mọi `installs-plugin.md`.
+- [ ] Đã cập nhật `CHANGELOG.md` dưới `## [Unreleased]`.

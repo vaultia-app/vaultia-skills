@@ -13,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import build_plugins  # noqa: E402
+import plugin_metadata  # noqa: E402
 import validate  # noqa: E402
 
 SKILLS = [p.name for p in validate.discover_skills()]
@@ -107,6 +108,49 @@ class BuildPluginsTest(unittest.TestCase):
         stale.mkdir(parents=True)
         build_plugins.build(self.out, version="9.9.9")
         self.assertFalse(stale.exists())
+
+
+    def test_keywords_are_per_skill(self) -> None:
+        bundle = load(self.out / "plugins" / "claude" / build_plugins.BUNDLE_NAME / ".claude-plugin" / "plugin.json")
+        for skill in SKILLS:
+            with self.subTest(skill=skill):
+                manifest = load(self.out / "plugins" / "claude" / skill / ".claude-plugin" / "plugin.json")
+                self.assertEqual(manifest["keywords"], plugin_metadata.skill_keywords(skill))
+                self.assertTrue(set(manifest["keywords"]) <= set(bundle["keywords"]))
+
+    def test_marketplace_entries_match_plugin_manifests(self) -> None:
+        market = load(self.out / ".claude-plugin" / "marketplace.json")
+        for entry in market["plugins"]:
+            with self.subTest(plugin=entry["name"]):
+                manifest = load(self.out / entry["source"] / ".claude-plugin" / "plugin.json")
+                for key in ("displayName", "description", "keywords"):
+                    self.assertEqual(entry[key], manifest[key], key)
+
+
+class MetadataTest(unittest.TestCase):
+    """Every skill has listing metadata, and no metadata points at a removed skill."""
+
+    def test_every_skill_has_metadata(self) -> None:
+        for skill in SKILLS:
+            with self.subTest(skill=skill):
+                self.assertIn(skill, plugin_metadata.SKILL_KEYWORDS, "add keywords in scripts/plugin_metadata.py")
+                self.assertIn(skill, plugin_metadata.OPENAI_LISTING, "add a listing in scripts/plugin_metadata.py")
+
+    def test_no_metadata_for_unknown_skills(self) -> None:
+        known = set(PLUGINS)
+        for table in ("SKILL_KEYWORDS", "OPENAI_LISTING", "DISPLAY_NAMES"):
+            for name in getattr(plugin_metadata, table):
+                with self.subTest(table=table, name=name):
+                    self.assertIn(name, known, f"{table} lists a skill that does not exist")
+
+    def test_display_name(self) -> None:
+        self.assertEqual(plugin_metadata.display_name("ui-ux-design"), "UI/UX Design")
+        self.assertEqual(plugin_metadata.display_name("product-requirements"), "Product Requirements")
+        self.assertEqual(plugin_metadata.display_name("api-design"), "API Design")
+
+    def test_unknown_skill_falls_back(self) -> None:
+        self.assertEqual(plugin_metadata.skill_keywords("new-skill"), ["new-skill"])
+        self.assertEqual(plugin_metadata.bundle_keywords(["a", "a"]), ["a"])
 
 
 class ZipTest(unittest.TestCase):

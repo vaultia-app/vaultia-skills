@@ -10,6 +10,7 @@ This repository contains reusable Agent Skills. Guidance for any AI agent workin
 - Write all source code comments, docstrings, workflow comments, developer-facing messages, and non-localized documentation in English. Localized documentation belongs under `docs/locales/`. Keep intentional multilingual test inputs and language-selection labels unchanged; they are data, not comments.
 - Shared document templates (for example the `docs/` starter kit) live in the public `vaultia-templates` repository; skills read them live from `main`. The bundled fallback copies (listed in `BUNDLES` in `scripts/sync_templates.py`) are generated: refresh them with `python3 scripts/sync_templates.py` (or `--source ../vaultia-templates`), never hand-edit them.
 - Generated (never hand-edit): `plugins/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `dist/`. Regenerate with `python3 scripts/build_plugins.py`.
+- Plugin display names, keywords, and store listing text live in `scripts/plugin_metadata.py`. A new or renamed skill needs an entry there.
 - After any change, run:
   ```bash
   python3 scripts/validate.py
