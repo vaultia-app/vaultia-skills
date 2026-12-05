@@ -2,11 +2,16 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vaultia-skills",
   "version": "0.4.3",
-  "description": "All Vaultia skills: product requirements, UI/UX design, and architecture requirements for software teams.",
+  "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules audits for software teams.",
   "author": {
     "name": "Vaultia"
   },
   "keywords": [
+    "agents-md",
+    "claude-md",
+    "agent-rules",
+    "ai-coding-agents",
+    "documentation",
     "architecture",
     "software-design",
     "system-design",
@@ -27,8 +32,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Vaultia",
-        "shortDescription": "Product, UI, and architecture",
-        "longDescription": "Skills for software teams. product-requirements turns an idea into a testable PRD (WHAT and WHY); ui-ux-design turns it into screens built with a ready-made Base UI React kit; architecture-requirements turns it into a system design with APIs, data models, non-functional requirements, and ADRs (HOW and CONSTRAINTS). They work step by step with you: they propose options, show diagrams, and ask only the decisions that matter.",
+        "shortDescription": "Specs, UI, and agent rules",
+        "longDescription": "Skills for software teams. product-requirements turns an idea into a testable PRD (WHAT and WHY); ui-ux-design turns it into screens built with a ready-made Base UI React kit; architecture-requirements turns it into a system design with APIs, data models, non-functional requirements, and ADRs (HOW and CONSTRAINTS); agent-rules-audit keeps the rules your AI coding agents follow short, true, and in one place. They work step by step with you: they propose options, show diagrams, and ask only the decisions that matter.",
         "developerName": "Vaultia",
         "category": "Productivity",
         "capabilities": [

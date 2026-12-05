@@ -158,10 +158,7 @@ Ca phủ định có giá trị nhất khi là *ca sát ranh giới*: prompt dù
 
 ## Checklist trước khi mở pull request
 
-- [ ] `python3 scripts/validate.py` chạy qua.
-- [ ] Đã chạy `python3 scripts/build_plugins.py`.
-- [ ] Template đi kèm đã đồng bộ: `python3 scripts/sync_templates.py --check`.
-- [ ] `python3 -m unittest discover -s tests` chạy qua.
+- [ ] Đã chạy `python3 scripts/build_plugins.py`, và `python3 scripts/check.py` chạy qua.
 - [ ] Mọi file được tham chiếu từ `SKILL.md` đều tồn tại.
 - [ ] Không quy tắc nào được viết ở hai nơi; tên tool của host chỉ nằm trong một bảng.
 - [ ] Trigger case có ca phủ định sát ranh giới; behavior case bao phủ các guardrail chính.
