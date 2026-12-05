@@ -5,7 +5,10 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Fixed
-- The release workflow publishes to npm again: `setup-node` sets `registry-url` back, without which npm cannot exchange the GitHub OIDC token and fails with `ENEEDAUTH`. The publish step prints the Node and npm versions.
+- npm publishing works again: `setup-node` sets `registry-url`, without which npm cannot exchange the GitHub OIDC token and fails with `ENEEDAUTH`.
+
+### Changed
+- npm publishing moved out of `release.yml` into its own workflow, `.github/workflows/publish-npm.yml`, so a failed publish can be retried alone. A `vX.Y.Z` tag runs it; to retry or backfill a tag, run it by hand from `main` with that tag. It checks out the tag, rechecks the version, generated files, and tests, and skips a version already on npm. The npm trusted publisher must now name `publish-npm.yml`.
 
 ## [1.0.0] - 2026-12-06
 
