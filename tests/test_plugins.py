@@ -145,7 +145,7 @@ class MetadataTest(unittest.TestCase):
 
     def test_display_name(self) -> None:
         self.assertEqual(plugin_metadata.display_name("ui-ux-design"), "UI/UX Design")
-        self.assertEqual(plugin_metadata.display_name("product-requirements"), "Product Requirements")
+        self.assertEqual(plugin_metadata.display_name("product-spec"), "Product Spec")
         self.assertEqual(plugin_metadata.display_name("api-design"), "API Design")
 
     def test_unknown_skill_falls_back(self) -> None:

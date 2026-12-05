@@ -1,6 +1,6 @@
 {
   "name": "vaultia-skills",
-  "description": "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, architecture requirements, and agent rules audits.",
+  "description": "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, architecture requirements, and agent rules writing.",
   "owner": {
     "name": "Vaultia"
   },
@@ -9,10 +9,10 @@
   },
   "plugins": [
     {
-      "name": "agent-rules-audit",
-      "displayName": "Agent Rules Audit",
-      "source": "./plugins/claude/agent-rules-audit",
-      "description": "Audit and restructure the rules and instructions a repository gives AI coding agents.",
+      "name": "agent-rules",
+      "displayName": "Agent Rules",
+      "source": "./plugins/claude/agent-rules",
+      "description": "Write, audit, and restructure the rules a repository gives AI coding agents.",
       "version": "0.4.3",
       "category": "productivity",
       "keywords": [
@@ -24,24 +24,9 @@
       ]
     },
     {
-      "name": "architecture-requirements",
-      "displayName": "Architecture Requirements",
-      "source": "./plugins/claude/architecture-requirements",
-      "description": "Create, refine, and review software architecture requirements and system design documents.",
-      "version": "0.4.3",
-      "category": "productivity",
-      "keywords": [
-        "architecture",
-        "software-design",
-        "system-design",
-        "adr",
-        "api-design"
-      ]
-    },
-    {
-      "name": "product-requirements",
-      "displayName": "Product Requirements",
-      "source": "./plugins/claude/product-requirements",
+      "name": "product-spec",
+      "displayName": "Product Spec",
+      "source": "./plugins/claude/product-spec",
       "description": "Create, refine, and review product requirements documents (PRDs) for software products and features.",
       "version": "0.4.3",
       "category": "productivity",
@@ -51,6 +36,21 @@
         "product-management",
         "user-stories",
         "acceptance-criteria"
+      ]
+    },
+    {
+      "name": "system-design",
+      "displayName": "System Design",
+      "source": "./plugins/claude/system-design",
+      "description": "Create, refine, and review software architecture requirements and system design documents.",
+      "version": "0.4.3",
+      "category": "productivity",
+      "keywords": [
+        "architecture",
+        "software-design",
+        "system-design",
+        "adr",
+        "api-design"
       ]
     },
     {
@@ -72,7 +72,7 @@
       "name": "vaultia-skills",
       "displayName": "Vaultia",
       "source": "./plugins/claude/vaultia-skills",
-      "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules audits for software teams.",
+      "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams.",
       "version": "0.4.3",
       "category": "productivity",
       "keywords": [
@@ -81,16 +81,16 @@
         "agent-rules",
         "ai-coding-agents",
         "documentation",
-        "architecture",
-        "software-design",
-        "system-design",
-        "adr",
-        "api-design",
         "requirements",
         "prd",
         "product-management",
         "user-stories",
         "acceptance-criteria",
+        "architecture",
+        "software-design",
+        "system-design",
+        "adr",
+        "api-design",
         "ui-ux",
         "design-system",
         "react",

@@ -1,6 +1,6 @@
 ---
 name: ui-ux-design
-description: Design and build user interface screens — screen maps, user flows, layouts, UI states, accessibility, and brand themes — as React screens with the Vaultia Base UI React kit (Base UI, Tailwind CSS v4, cva). Use when the user asks to design, wireframe, or build the UI of an admin portal, dashboard, landing page, or storefront; to turn a PRD or feature spec into screens; to set up the UI kit or a brand theme; or to review an existing UI for usability and accessibility. Not for backend work such as payment processing or checkout logic, product scope (use product-requirements), or system architecture (use architecture-requirements).
+description: Design and build user interface screens — screen maps, user flows, layouts, UI states, accessibility, and brand themes — as React screens with the Vaultia Base UI React kit (Base UI, Tailwind CSS v4, cva). Use when the user asks to design, wireframe, or build the UI of an admin portal, dashboard, landing page, or storefront; to turn a PRD or feature spec into screens; to set up the UI kit or a brand theme; or to review an existing UI for usability and accessibility. Not for backend work such as payment processing or checkout logic, product scope (use product-spec), or system architecture (use system-design).
 ---
 
 # UI/UX Design
@@ -28,7 +28,7 @@ Screens built on unexamined guesses look finished but encode the wrong flows.
 - Creating or changing a brand theme, dark mode, density, or typography.
 - Reviewing an existing UI for UX, consistency, and accessibility problems.
 
-Hand off when the work leaves the UI: unclear scope, users, or rules go to `product-requirements`; APIs, data storage, and system design go to `architecture-requirements`. Call the API through the app's existing data layer; never invent endpoints.
+Hand off when the work leaves the UI: unclear scope, users, or rules go to `product-spec`; APIs, data storage, and system design go to `system-design`. Call the API through the app's existing data layer; never invent endpoints.
 
 ## Workflow
 

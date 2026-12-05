@@ -1,0 +1,17 @@
+{
+  "name": "agent-rules",
+  "displayName": "Agent Rules",
+  "version": "0.4.3",
+  "description": "Write, audit, and restructure the rules a repository gives AI coding agents.",
+  "author": {
+    "name": "Vaultia"
+  },
+  "keywords": [
+    "agents-md",
+    "claude-md",
+    "agent-rules",
+    "ai-coding-agents",
+    "documentation"
+  ],
+  "icon": "./assets/brand/logo-512.png"
+}

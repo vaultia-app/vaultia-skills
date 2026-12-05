@@ -16,7 +16,7 @@ claude plugin marketplace add vaultia-app/vaultia-skills
 claude plugin install vaultia-skills@vaultia-skills
 ```
 
-Ngay trong session, bạn cũng có thể dùng `/plugin marketplace add …` và `/plugin install …`. Tên skill sẽ có tiền tố theo plugin (ví dụ: `/vaultia-skills:product-requirements`).
+Ngay trong session, bạn cũng có thể dùng `/plugin marketplace add …` và `/plugin install …`. Tên skill sẽ có tiền tố theo plugin (ví dụ: `/vaultia-skills:product-spec`).
 
 * **Cập nhật:** Chạy `claude plugin marketplace update vaultia-skills`, rồi mở session mới.
 * **Cài cho cả team:** Cấu hình sẵn trong `.claude/settings.json` của project:

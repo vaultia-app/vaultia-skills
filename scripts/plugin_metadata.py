@@ -15,14 +15,14 @@ from __future__ import annotations
 MARKETPLACE_NAME = "vaultia-skills"
 MARKETPLACE_DESCRIPTION = (
     "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, "
-    "architecture requirements, and agent rules audits."
+    "architecture requirements, and agent rules writing."
 )
 
 BUNDLE_NAME = "vaultia-skills"
 BUNDLE_DISPLAY_NAME = "Vaultia"
 BUNDLE_DESCRIPTION = (
     "All Vaultia skills: product requirements, UI/UX design, architecture requirements, "
-    "and agent rules audits for software teams."
+    "and agent rules writing for software teams."
 )
 
 AUTHOR = {"name": "Vaultia"}
@@ -41,22 +41,40 @@ ACRONYMS = {"ui": "UI", "ux": "UX", "api": "API", "prd": "PRD"}
 
 # Marketplace keywords per skill. The bundle gets the union, in skill order.
 SKILL_KEYWORDS = {
-    "product-requirements": ["requirements", "prd", "product-management", "user-stories", "acceptance-criteria"],
+    "product-spec": ["requirements", "prd", "product-management", "user-stories", "acceptance-criteria"],
     "ui-ux-design": ["ui-ux", "design-system", "react", "tailwind-css", "accessibility"],
-    "architecture-requirements": ["architecture", "software-design", "system-design", "adr", "api-design"],
-    "agent-rules-audit": ["agents-md", "claude-md", "agent-rules", "ai-coding-agents", "documentation"],
+    "system-design": ["architecture", "software-design", "system-design", "adr", "api-design"],
+    "agent-rules": ["agents-md", "claude-md", "agent-rules", "ai-coding-agents", "documentation"],
 }
 
 # Store listing text for OpenAI plugins (ChatGPT requires longDescription).
-# shortDescription stays short (~30 characters), like official plugins.
+#
+# shortDescription is the summary users see first and the text store search
+# matches: lead with the terms people search for (PRD, UI/UX, architecture),
+# about 30 characters, no full sentence.
+#
+# longDescription follows one shape for every plugin, built by listing():
+#   one line on the outcome, one bullet per capability, one line on how it works.
+HOW_IT_WORKS = "Works step by step with you: proposes options, shows diagrams, and asks only the decisions that matter."
+
+
+def listing(outcome: str, features: list[str], how: str = HOW_IT_WORKS) -> str:
+    """Plain-text store description: outcome, bulleted features, how it works."""
+    return "\n".join([outcome, *(f"• {feature}" for feature in features), how])
+
+
 OPENAI_LISTING = {
-    "product-requirements": {
-        "shortDescription": "Write and review PRDs",
-        "longDescription": (
-            "Turn a product idea, notes, or a feature request into a clear, testable product "
-            "requirements document: goals, target users, user journeys, functional requirements, "
-            "acceptance criteria, success metrics, scope, and rollout. Works step by step with you: "
-            "proposes options, shows a diagram, and asks one decision at a time before drafting."
+    "product-spec": {
+        "shortDescription": "PRD & product requirements",
+        "longDescription": listing(
+            "Turn a product idea, meeting notes, or a feature request into a clear, testable PRD.",
+            [
+                "Goals, target users, and user journeys",
+                "Functional requirements with acceptance criteria",
+                "Non-functional requirements and SLAs",
+                "Success metrics, scope, and rollout plan",
+                "Reviews an existing PRD and lists what is missing",
+            ],
         ),
         "defaultPrompt": [
             "Write a PRD for a personal expense tracking app",
@@ -64,30 +82,17 @@ OPENAI_LISTING = {
             "Review this PRD and list what is missing",
         ],
     },
-    "architecture-requirements": {
-        "shortDescription": "Design system architecture",
-        "longDescription": (
-            "Turn product requirements into an architecture document: drivers, components, APIs, "
-            "data models, integrations, security, performance, scalability, reliability, and "
-            "architecture decision records (ADRs). Works step by step with you: proposes a design, "
-            "shows a diagram, and asks one blocking decision at a time."
-        ),
-        "defaultPrompt": [
-            "Turn this PRD into a technical design",
-            "Propose an architecture for a personal expense tracking app",
-            "Review this architecture for gaps and risks",
-        ],
-    },
     "ui-ux-design": {
-        "shortDescription": "Design and build UI screens",
-        "longDescription": (
-            "Turn requirements into screens people can use. Pages are grouped by design intent: "
-            "polished, animated landing pages; clear, specific storefronts; and portals focused on "
-            "business logic and interaction. Plans screen maps, user flows, every UI state, "
-            "accessibility, and brand themes, then builds the screens "
-            "in React with a ready-made "
-            "Base UI and Tailwind CSS kit of about 60 components, so projects start from a complete "
-            "design system instead of from scratch. Also reviews existing UIs for usability problems."
+        "shortDescription": "UI/UX design & React screens",
+        "longDescription": listing(
+            "Turn requirements into screens people can use, for portals, landing pages, and storefronts.",
+            [
+                "Screen maps, user flows, and page layouts",
+                "Every UI state: loading, empty, error, and no permission",
+                "Accessibility and brand themes, including dark mode",
+                "React screens built with a Base UI and Tailwind CSS kit of about 60 components",
+                "Usability and accessibility reviews of existing UIs",
+            ],
         ),
         "defaultPrompt": [
             "Design the screens for this feature spec",
@@ -95,31 +100,53 @@ OPENAI_LISTING = {
             "Review this page for usability and accessibility",
         ],
     },
-    "agent-rules-audit": {
-        "shortDescription": "Audit agent rule files",
-        "longDescription": (
-            "Review the rules a repository gives AI coding agents (AGENTS.md, CLAUDE.md, Cursor and "
-            "Copilot rules, topic rule files, repository skills, and permission settings) and bring them "
-            "to one standard: a short AGENTS.md that every tool points to, topic files loaded by path, "
-            "procedures as skills, and deny rules for irreversible actions. Reports stale paths and "
-            "commands, missing essentials, conflicts, duplicates, and redundant content with evidence, "
-            "then applies only the fixes you choose."
+    "system-design": {
+        "shortDescription": "System architecture & ADRs",
+        "longDescription": listing(
+            "Turn product requirements into a technical design your team can build from.",
+            [
+                "Components, integrations, and deployment",
+                "API design and data models",
+                "Non-functional requirements: performance, security, scalability, reliability",
+                "Architecture decision records (ADRs) with trade-offs",
+                "Reviews an existing architecture for gaps and risks",
+            ],
         ),
         "defaultPrompt": [
-            "Audit the agent rules in this repository",
+            "Turn this PRD into a technical design",
+            "Propose an architecture for a personal expense tracking app",
+            "Review this architecture for gaps and risks",
+        ],
+    },
+    "agent-rules": {
+        "shortDescription": "AGENTS.md & agent rules",
+        "longDescription": listing(
+            "Write rules your AI coding agents follow: short, true, and in one place.",
+            [
+                "Creates a first AGENTS.md from your codebase and connects Claude, Cursor, and Copilot to it",
+                "Adds a rule in the right place, or suggests a tool check that enforces it instead",
+                "Audits existing rules for stale paths and commands, conflicts, and duplicates across tools",
+                "Restructures rules into a short AGENTS.md, topic files, and skills",
+                "Adds deny rules for irreversible actions such as reading secrets",
+            ],
+            "Shows the exact wording and its evidence first, then changes only what you approve.",
+        ),
+        "defaultPrompt": [
+            "Write an AGENTS.md for this repository",
             "Our AGENTS.md is too long; split it into topic files",
             "Make Cursor, Copilot, and Claude follow the same rules",
         ],
     },
     BUNDLE_NAME: {
-        "shortDescription": "Specs, UI, and agent rules",
-        "longDescription": (
-            "Skills for software teams. product-requirements turns an idea into a testable PRD (WHAT and "
-            "WHY); ui-ux-design turns it into screens built with a ready-made Base UI React kit; "
-            "architecture-requirements turns it into a system design with APIs, data models, "
-            "non-functional requirements, and ADRs (HOW and CONSTRAINTS); agent-rules-audit keeps the "
-            "rules your AI coding agents follow short, true, and in one place. They work step by step "
-            "with you: they propose options, show diagrams, and ask only the decisions that matter."
+        "shortDescription": "PRD, UI/UX & architecture specs",
+        "longDescription": listing(
+            "Turn a product idea into build-ready specs with your AI agent.",
+            [
+                "PRD: goals, users, journeys, requirements, acceptance criteria, success metrics",
+                "UI/UX design: screen maps, user flows, every UI state, React screens with a Base UI kit",
+                "Architecture: components, APIs, data models, non-functional requirements, ADRs",
+                "Agent rules: writes and audits AGENTS.md and other agent rules",
+            ],
         ),
         "defaultPrompt": [
             "Write a PRD for a personal expense tracking app",

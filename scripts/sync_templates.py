@@ -31,7 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES_REPO = "https://github.com/vaultia-app/vaultia-templates.git"
 SUPPORTED_SCHEMAS = {1}
 BUNDLES = {
-    "requirements/docs-starter": "skills/product-requirements/assets/docs-starter",
+    "requirements/docs-starter": "skills/product-spec/assets/docs-starter",
 }
 
 

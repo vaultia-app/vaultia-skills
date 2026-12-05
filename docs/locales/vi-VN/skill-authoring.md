@@ -32,7 +32,7 @@ description: What the skill does and when to use it.
 
 | Trường | Quy tắc |
 |---|---|
-| `name` | Bắt buộc. `kebab-case` chữ thường, ≤ 64 ký tự, trùng với tên thư mục. Dùng từ đầy đủ, không viết tắt khó hiểu (`product-requirements`, không phải `prd`). |
+| `name` | Bắt buộc. `kebab-case` chữ thường, ≤ 64 ký tự, trùng với tên thư mục. Đặt theo hoạt động hoặc sản phẩm mà người dùng quen gọi (`system-design`, `product-spec`), dùng từ đầy đủ, không viết tắt khó hiểu (`system-design`, không phải `sd`). |
 | `description` | Bắt buộc. ≤ 1024 ký tự, không có dấu ngoặc nhọn. |
 | `license`, `compatibility`, `metadata`, `allowed-tools` | Tùy chọn, theo đặc tả Agent Skills. |
 
@@ -46,7 +46,7 @@ Description là đoạn chữ duy nhất agent thấy khi quyết định có lo
 
 - Mở đầu bằng thứ skill tạo ra.
 - Liệt kê các cụm từ và tình huống nên kích hoạt skill ("Use when the user asks for a PRD, product spec, feature spec…").
-- Nêu skill gần nhất mà nó **không** xử lý và trỏ sang skill đúng ("Not for system design (use architecture-requirements)").
+- Nêu skill gần nhất mà nó **không** xử lý và trỏ sang skill đúng ("Not for system design or technical architecture (use system-design)").
 - Viết cụ thể và hơi rộng tay: agent thường kích hoạt skill ít hơn mức cần.
 
 ## SKILL.md là bộ điều hướng, không phải cẩm nang
@@ -82,7 +82,7 @@ Quy tắc viết ở hai nơi sớm muộn sẽ nói hai điều khác nhau.
 
 Các template tài liệu mà skill ghi vào project của người dùng (ví dụ bộ khung `docs/`) nằm ở repo public [vaultia-templates](https://github.com/vaultia-app/vaultia-templates), không nằm trong repo này. Muốn sửa thì sửa ở đó.
 
-- Skill đọc template trực tiếp từ `vaultia-templates@main`, nên mọi phiên bản đã cài đều dùng bản mới nhất. Skill giữ một bản copy đi kèm trong `assets/` và chỉ dùng nó khi không lấy được bản trực tiếp. File reference hướng dẫn agent cách lấy template (với `product-requirements` là `references/docs-structure.md`) nói rõ khi nào cần lấy, file nào bắt buộc phải có, và không bao giờ trộn file từ hai nguồn.
+- Skill đọc template trực tiếp từ `vaultia-templates@main`, nên mọi phiên bản đã cài đều dùng bản mới nhất. Skill giữ một bản copy đi kèm trong `assets/` và chỉ dùng nó khi không lấy được bản trực tiếp. File reference hướng dẫn agent cách lấy template (với `product-spec` là `references/docs-structure.md`) nói rõ khi nào cần lấy, file nào bắt buộc phải có, và không bao giờ trộn file từ hai nguồn.
 - Bản copy đi kèm là file sinh tự động, không sửa tay. Cập nhật bằng `python3 scripts/sync_templates.py`; template mới thì thêm một dòng vào `BUNDLES` trong script đó.
 - Vì skill bản cũ cũng đọc `main`, mọi thay đổi template phải theo quy tắc tương thích trong `README.md` của vaultia-templates.
 

@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "agent-rules-audit",
+      "name": "agent-rules",
       "source": {
         "source": "local",
-        "path": "./plugins/openai/agent-rules-audit"
+        "path": "./plugins/openai/agent-rules"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -17,10 +17,10 @@
       "category": "Productivity"
     },
     {
-      "name": "architecture-requirements",
+      "name": "product-spec",
       "source": {
         "source": "local",
-        "path": "./plugins/openai/architecture-requirements"
+        "path": "./plugins/openai/product-spec"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -29,10 +29,10 @@
       "category": "Productivity"
     },
     {
-      "name": "product-requirements",
+      "name": "system-design",
       "source": {
         "source": "local",
-        "path": "./plugins/openai/product-requirements"
+        "path": "./plugins/openai/system-design"
       },
       "policy": {
         "installation": "AVAILABLE",

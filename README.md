@@ -31,20 +31,20 @@
 
 | Skill | What it does | Answers |
 |---|---|---|
-| [`product-requirements`](skills/product-requirements/SKILL.md) | Product requirements documents (PRDs): goals, users, journeys, functional requirements, acceptance criteria, success metrics, scope, rollout | **WHAT / WHY** |
+| [`product-spec`](skills/product-spec/SKILL.md) | Product requirements documents (PRDs): goals, users, journeys, functional requirements, acceptance criteria, success metrics, scope, rollout | **WHAT / WHY** |
 | [`ui-ux-design`](skills/ui-ux-design/SKILL.md) | Screen maps, user flows, layouts, UI states, accessibility, brand themes, and UI screens using [vaultia-templates](https://github.com/vaultia-app/vaultia-templates) | **LOOK / FEEL** |
-| [`architecture-requirements`](skills/architecture-requirements/SKILL.md) | Architecture and system design: drivers, components, APIs, data models, NFRs, security, deployment, ADRs | **HOW / CONSTRAINTS** |
-| [`agent-rules-audit`](skills/agent-rules-audit/SKILL.md) | Audits the rules a repository gives AI coding agents (AGENTS.md, CLAUDE.md, Cursor and Copilot rules), reports problems with evidence, and applies the fixes you choose | **KEEP RULES TRUE** |
+| [`system-design`](skills/system-design/SKILL.md) | Architecture and system design: drivers, components, APIs, data models, NFRs, security, deployment, ADRs | **HOW / CONSTRAINTS** |
+| [`agent-rules`](skills/agent-rules/SKILL.md) | Writes and audits the rules a repository gives AI coding agents (AGENTS.md, CLAUDE.md, Cursor and Copilot rules): creates a first AGENTS.md, adds rules in the right place, and fixes stale or duplicated ones | **KEEP RULES TRUE** |
 
 ```text
 Product idea
-  → product-requirements       (WHAT / WHY)
-  → ui-ux-design               (LOOK / FEEL)
-  → architecture-requirements  (HOW / CONSTRAINTS)
+  → product-spec   (WHAT / WHY)
+  → ui-ux-design   (LOOK / FEEL)
+  → system-design  (HOW / CONSTRAINTS)
   → implementation
 ```
 
-Each skill also works standalone if you already have enough context. `agent-rules-audit` sits outside the pipeline: run it whenever the rules your agents follow need a check.
+Each skill also works standalone if you already have enough context. `agent-rules` sits outside the pipeline: use it whenever you write or check the rules your agents follow.
 
 ## Installation
 
@@ -62,9 +62,9 @@ Ask your agent in plain language:
 - *"Design the admin portal screens from this PRD."*
 - *"Turn this PRD into a technical design."*
 - *"Review this architecture for gaps and risks."*
-- *"Audit the agent rules in this repository."*
+- *"Write an AGENTS.md for this repository."*
 
-In Claude Code you can also call a skill directly, for example `/product-requirements`. To skip the questions and get a draft right away, say *"just write it"*.
+In Claude Code you can also call a skill directly, for example `/product-spec`. To skip the questions and get a draft right away, say *"just write it"*.
 
 ## Contributing
 

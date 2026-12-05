@@ -1,0 +1,26 @@
+{
+  "skill": "agent-rules",
+  "should_trigger": [
+    "Audit our AGENTS.md and CLAUDE.md and tell me what to fix.",
+    "Our agents keep ignoring the project rules. Can you review the rule files?",
+    "We have .cursorrules, copilot-instructions.md, and CLAUDE.md that all say different things. Clean this up.",
+    "AGENTS.md is 300 lines long. Split it into something agents will actually follow.",
+    "Standardize the agent instructions in this repo.",
+    "Rà lại toàn bộ rule cho agent trong repo này và đề xuất cách chuẩn hoá.",
+    "Kiểm tra AGENTS.md xem còn đường dẫn nào sai không.",
+    "Set up deny rules so agents can never read our .env files, and tidy up CLAUDE.md.",
+    "Create an AGENTS.md for this repository.",
+    "Add a rule so agents always use pnpm instead of npm.",
+    "Viết rule cho agent trong dự án này giúp tôi.",
+    "Set up CLAUDE.md and Cursor rules for this project."
+  ],
+  "should_not_trigger": [
+    "Review this pull request for bugs.",
+    "Write a PRD for a habit-tracking app.",
+    "Write an ADR for moving from REST to gRPC.",
+    "Fix the lint errors in src/app.ts.",
+    "Add an ESLint rule that bans default exports.",
+    "Review the README for typos.",
+    "Add a Prettier config so the code is formatted on save."
+  ]
+}
