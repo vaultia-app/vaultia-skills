@@ -1,7 +1,7 @@
 {
   "name": "product-spec",
   "displayName": "Product Spec",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "description": "Create, refine, and review product requirements documents (PRDs) for software products and features.",
   "author": {
     "name": "Vaultia"
