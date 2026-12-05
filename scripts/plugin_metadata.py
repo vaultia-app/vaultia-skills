@@ -26,6 +26,13 @@ BUNDLE_DESCRIPTION = (
 )
 
 AUTHOR = {"name": "Vaultia"}
+LICENSE = "MIT"
+REPOSITORY = "vaultia-app/vaultia-skills"
+
+# npm package (package.json is generated from these by scripts/npm_package.py).
+NPM_PACKAGE_NAME = "@vaultia/skills"
+NPM_COMMAND = "vaultia-skills"
+NPM_KEYWORDS = ["agent-skills", "skills", "claude-code", "codex", "cursor"]
 CLAUDE_CATEGORY = "productivity"
 OPENAI_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 OPENAI_CATEGORY = "Productivity"

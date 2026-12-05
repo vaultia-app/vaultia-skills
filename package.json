@@ -1,0 +1,61 @@
+{
+  "name": "@vaultia/skills",
+  "version": "0.5.1",
+  "description": "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, architecture requirements, and agent rules writing.",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "agents-md",
+    "claude-md",
+    "agent-rules",
+    "ai-coding-agents",
+    "documentation",
+    "requirements",
+    "prd",
+    "product-management",
+    "user-stories",
+    "acceptance-criteria",
+    "architecture",
+    "software-design",
+    "system-design",
+    "adr",
+    "api-design",
+    "ui-ux",
+    "design-system",
+    "react",
+    "tailwind-css",
+    "accessibility"
+  ],
+  "homepage": "https://github.com/vaultia-app/vaultia-skills#readme",
+  "bugs": {
+    "url": "https://github.com/vaultia-app/vaultia-skills/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vaultia-app/vaultia-skills.git"
+  },
+  "license": "MIT",
+  "author": "Vaultia",
+  "type": "commonjs",
+  "bin": {
+    "vaultia-skills": "cli/bin/vaultia-skills.js"
+  },
+  "files": [
+    "cli/bin/",
+    "cli/lib/",
+    "plugins/claude/vaultia-skills/skills/",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test cli/test/*.test.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

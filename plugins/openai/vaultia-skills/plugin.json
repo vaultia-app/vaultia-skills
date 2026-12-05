@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vaultia-skills",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams.",
   "author": {
     "name": "Vaultia"

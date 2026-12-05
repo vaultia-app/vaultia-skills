@@ -21,9 +21,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
       - name: Validate skills
         run: python scripts/validate.py
       - name: Check generated plugins are up to date
         run: python scripts/build_plugins.py --check
       - name: Run tests
         run: python -m unittest discover -s tests -v
+      - name: Run CLI tests
+        run: node --test "cli/test/*.test.js"
+      - name: Check the npm package contents
+        run: npm pack --dry-run

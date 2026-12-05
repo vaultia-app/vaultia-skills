@@ -6,7 +6,7 @@ Thanks for improving Vaultia Skills. Bug reports and ideas are welcome in [Issue
 
 Fork the repository, regularly sync your fork with upstream `main` to stay up to date, and create a branch from `main` before making changes. Every change goes through a pull request with passing CI.
 
-Requires Python 3.10+ (standard library only, no third-party dependencies).
+Requires Python 3.10+ and Node.js 22+ (no third-party dependencies). Node.js runs the tests of the npm CLI in `cli/`.
 
 ## Make the change
 

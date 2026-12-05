@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v0.5.0-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v0.5.0"></a>
+  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v0.5.1-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v0.5.1"></a>
   <a href="skills"><img src="https://img.shields.io/badge/skills-4-2EA043?style=for-the-badge&labelColor=3a3a3a" alt="Skills: 4"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/works_with-Claude_Code_%C2%B7_Codex_%C2%B7_ChatGPT_%C2%B7_Cursor-6E40C9?style=for-the-badge&labelColor=3a3a3a" alt="Works with Claude Code, Codex, ChatGPT, Cursor"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-D9A400?style=for-the-badge&labelColor=3a3a3a&logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/license-TBD-8A8A8A?style=for-the-badge&labelColor=3a3a3a" alt="License: TBD">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8A8A8A?style=for-the-badge&labelColor=3a3a3a" alt="License: MIT"></a>
 </p>
 
 <p align="center">
@@ -53,6 +53,12 @@ Install Vaultia Skills as a plugin on your platform—see the [plugin installati
 * [Claude (Web, Desktop, Claude Code)](docs/locales/en-US/install-claude.md)
 * [Codex CLI & ChatGPT](docs/locales/en-US/install-codex-chatgpt.md)
 
+Or copy the skills straight into Claude Code, Codex, or Cursor with npm—see [Install with npm](docs/locales/en-US/install-npm.md):
+
+```bash
+npx @vaultia/skills install
+```
+
 ## Usage
 
 Ask your agent in plain language:
@@ -72,4 +78,4 @@ Issues and pull requests are welcome. See the [skill authoring guide](docs/local
 
 ## License
 
-Not yet chosen. A license will be added before the first public release.
+[MIT](LICENSE).

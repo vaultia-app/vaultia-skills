@@ -10,6 +10,7 @@ Generated output (never edit by hand):
   plugins/openai/<plugin>/assets/brand/...             icons from the brand kit
   .claude-plugin/marketplace.json                      Claude Code marketplace
   .agents/plugins/marketplace.json                     Codex / ChatGPT marketplace
+  package.json                                         npm package for the CLI (see npm_package.py)
   dist/skills/<skill>.zip                              (--zip) skill upload (claude.ai)
   dist/plugins/<display-name>.zip                      (--zip) plugin upload for both ChatGPT / Codex
                                                        and Claude Desktop / claude.ai
@@ -41,6 +42,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import validate  # noqa: E402
+from npm_package import npm_manifest  # noqa: E402
 
 from plugin_metadata import (  # noqa: E402
     AUTHOR,
@@ -73,6 +75,7 @@ GENERATED_PATHS = (
     Path("plugins"),
     Path(".claude-plugin") / "marketplace.json",
     Path(".agents") / "plugins" / "marketplace.json",
+    Path("package.json"),
 )
 
 
@@ -265,6 +268,8 @@ def build(out: Path, skills_root: Path = validate.SKILLS_DIR, version: str | Non
             for spec in plugins
         ],
     })
+
+    write_json(out / "package.json", npm_manifest(version, plugins[-1]["keywords"]))
     return plugins
 
 
@@ -383,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
     for spec in plugins:
         skills = ", ".join(p.name for p in spec["skills"])
         print(f"built {spec['name']}  [{skills}]")
-    print("wrote .claude-plugin/marketplace.json and .agents/plugins/marketplace.json")
+    print("wrote .claude-plugin/marketplace.json, .agents/plugins/marketplace.json, and package.json")
     if args.zip:
         for archive in build_zips(REPO_ROOT) + build_plugin_zips(REPO_ROOT):
             print(f"zipped {archive.relative_to(REPO_ROOT)}")
