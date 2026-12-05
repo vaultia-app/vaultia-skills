@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- The README shows an npm version badge linking to `@vaultia/skills`.
+
 ## [0.5.1] - 2026-12-06
 
 ### Added
