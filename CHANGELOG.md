@@ -4,20 +4,19 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-### Changed
-- Renamed skills to the activity users know: `product-requirements` is now `product-spec`, and `architecture-requirements` is now `system-design`. `ui-ux-design` keeps its name. Update calls such as `/vaultia-skills:product-requirements` to `/vaultia-skills:product-spec`.
+## [0.5.0] - 2026-12-06
 
 ### Added
 - `agent-rules` skill: writes and audits the rules a repository gives AI coding agents (`AGENTS.md`, `CLAUDE.md`, Cursor and Copilot rules, topic rule files, repository skills, permission settings) against a standard for loading tiers, `AGENTS.md` structure, placement, and writing. Three modes, each proposing first and applying only the items the user picks: **Create** proposes a first `AGENTS.md` drafted from the codebase; **Add a rule** proposes where a rule belongs, a tool check that could enforce it instead, and which conflicting rules it replaces; **Audit** reports findings with evidence, options, and the exact planned wording. The propose step changes no file; nothing is ever committed. `scripts/audit_rules.py` (standard library, read-only) inventories rule files and checks stale paths and links, broken symlinks, globs that match nothing, file sizes, duplicates across tools, and secret-like values without printing them. It also inventories the Markdown files the root rule files link to.
+- `scripts/check.py` runs every check in CI order (validate, generated plugins, bundled templates, tests). `AGENTS.md`, `CONTRIBUTING.md`, and the skill authoring checklist point to it instead of each listing commands.
+- `.claude/settings.json` denies reading `.env` files and creating or pushing tags, because a `v*` tag publishes a release.
 
 ### Changed
+- **Breaking:** skills are renamed to the activity users know: `product-requirements` is now `product-spec`, and `architecture-requirements` is now `system-design`. `ui-ux-design` keeps its name. Update calls such as `/vaultia-skills:product-requirements` to `/vaultia-skills:product-spec`.
 - `AGENTS.md` follows the `agent-rules` standard: five sections (what this is, commands, hard rules, read before working, keeping docs correct), one rule per line, and new rules for the answer language and for actions that need approval (commit, push, tag, version). Rules that the validator already enforces moved out.
-- `scripts/check.py` runs every check in CI order (validate, generated plugins, bundled templates, tests). `AGENTS.md`, `CONTRIBUTING.md`, and the skill authoring checklist point to it instead of each listing commands.
 - `CONTRIBUTING.md` no longer repeats the rules in `AGENTS.md` or the new-skill checklist in the authoring guide.
-- `.claude/settings.json` denies reading `.env` files and creating or pushing tags, because a `v*` tag publishes a release.
 - Plugin listing metadata (display names, keywords, OpenAI store text, bundle and marketplace descriptions) moved from `scripts/build_plugins.py` to `scripts/plugin_metadata.py`, the one file to edit when adding a skill.
-- Each plugin now has its own marketplace keywords; the bundle gets the union. Previously every plugin shared one list, so `system-design` was tagged `ui-ux` and `design-system`.
-
+- Each plugin now has its own marketplace keywords; the bundle gets the union. Previously every plugin shared one list, so `architecture-requirements` was tagged `ui-ux` and `design-system`.
 - Store listings share one shape: a keyword-first summary (PRD, UI/UX, architecture) of about 30 characters, and a description with one outcome line, one bullet per capability, and one line on how the skill works.
 
 ### Fixed
