@@ -3,10 +3,10 @@
 [English](../en-US/installs-plugin.md) · **Tiếng Việt**
 
 Cài Vaultia Skills dạng plugin để dùng trọn bộ các skill:
-* `product-requirements`
+* `product-spec`
 * `ui-ux-design`
-* `architecture-requirements`
-* `agent-rules-audit`
+* `system-design`
+* `agent-rules`
 
 ## Chọn nền tảng của bạn
 

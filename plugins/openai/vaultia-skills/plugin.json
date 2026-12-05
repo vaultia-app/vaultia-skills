@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vaultia-skills",
   "version": "0.4.3",
-  "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules audits for software teams.",
+  "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams.",
   "author": {
     "name": "Vaultia"
   },
@@ -12,16 +12,16 @@
     "agent-rules",
     "ai-coding-agents",
     "documentation",
-    "architecture",
-    "software-design",
-    "system-design",
-    "adr",
-    "api-design",
     "requirements",
     "prd",
     "product-management",
     "user-stories",
     "acceptance-criteria",
+    "architecture",
+    "software-design",
+    "system-design",
+    "adr",
+    "api-design",
     "ui-ux",
     "design-system",
     "react",
@@ -32,8 +32,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Vaultia",
-        "shortDescription": "Specs, UI, and agent rules",
-        "longDescription": "Skills for software teams. product-requirements turns an idea into a testable PRD (WHAT and WHY); ui-ux-design turns it into screens built with a ready-made Base UI React kit; architecture-requirements turns it into a system design with APIs, data models, non-functional requirements, and ADRs (HOW and CONSTRAINTS); agent-rules-audit keeps the rules your AI coding agents follow short, true, and in one place. They work step by step with you: they propose options, show diagrams, and ask only the decisions that matter.",
+        "shortDescription": "PRD, UI/UX & architecture specs",
+        "longDescription": "Turn a product idea into build-ready specs with your AI agent.\n• PRD: goals, users, journeys, requirements, acceptance criteria, success metrics\n• UI/UX design: screen maps, user flows, every UI state, React screens with a Base UI kit\n• Architecture: components, APIs, data models, non-functional requirements, ADRs\n• Agent rules: writes and audits AGENTS.md and other agent rules\nWorks step by step with you: proposes options, shows diagrams, and asks only the decisions that matter.",
         "developerName": "Vaultia",
         "category": "Productivity",
         "capabilities": [

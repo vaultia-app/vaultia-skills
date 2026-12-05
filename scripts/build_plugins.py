@@ -277,7 +277,7 @@ def codex_manifest(portable: dict) -> dict:
 
 
 def plugin_zip_name(portable: dict) -> str:
-    """Upload file name from the display name: "Vaultia" -> vaultia, "Product Requirements" -> product-requirements."""
+    """Upload file name from the display name: "Vaultia" -> vaultia, "Product Spec" -> product-spec."""
     display = portable["extensions"]["com.openai"]["interface"]["displayName"]
     return re.sub(r"[^a-z0-9]+", "-", display.lower()).strip("-")
 

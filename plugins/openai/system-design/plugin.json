@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "system-design",
+  "version": "0.4.3",
+  "description": "Create, refine, and review software architecture requirements and system design documents.",
+  "author": {
+    "name": "Vaultia"
+  },
+  "keywords": [
+    "architecture",
+    "software-design",
+    "system-design",
+    "adr",
+    "api-design"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "System Design",
+        "shortDescription": "System architecture & ADRs",
+        "longDescription": "Turn product requirements into a technical design your team can build from.\n• Components, integrations, and deployment\n• API design and data models\n• Non-functional requirements: performance, security, scalability, reliability\n• Architecture decision records (ADRs) with trade-offs\n• Reviews an existing architecture for gaps and risks\nWorks step by step with you: proposes options, shows diagrams, and asks only the decisions that matter.",
+        "developerName": "Vaultia",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Turn this PRD into a technical design",
+          "Propose an architecture for a personal expense tracking app",
+          "Review this architecture for gaps and risks"
+        ],
+        "screenshots": [],
+        "logo": "./assets/brand/logo-512.png",
+        "composerIcon": "./assets/brand/composer-light-192.png",
+        "composerIconDark": "./assets/brand/composer-dark-192.png",
+        "brandColor": "#141414",
+        "brandColorDark": "#FFC533"
+      }
+    }
+  }
+}

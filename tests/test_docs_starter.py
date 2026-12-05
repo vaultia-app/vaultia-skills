@@ -1,4 +1,4 @@
-"""Checks for the product-requirements docs starter kit (assets/docs-starter/).
+"""Checks for the product-spec docs starter kit (assets/docs-starter/).
 
 The bundled kit is synced from vaultia-templates (scripts/sync_templates.py).
 
@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SKILL = REPO_ROOT / "skills" / "product-requirements"
+SKILL = REPO_ROOT / "skills" / "product-spec"
 STARTER = SKILL / "assets" / "docs-starter"
 
 REQUIRED = [

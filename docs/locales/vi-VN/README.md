@@ -31,20 +31,20 @@
 
 | Skill | Làm gì | Trả lời câu hỏi |
 |---|---|---|
-| [`product-requirements`](../../../skills/product-requirements/SKILL.md) | Tài liệu yêu cầu sản phẩm (PRD): mục tiêu, người dùng, hành trình, yêu cầu chức năng, tiêu chí chấp nhận, chỉ số thành công, phạm vi, kế hoạch phát hành | **CÁI GÌ / TẠI SAO** |
+| [`product-spec`](../../../skills/product-spec/SKILL.md) | Tài liệu yêu cầu sản phẩm (PRD): mục tiêu, người dùng, hành trình, yêu cầu chức năng, tiêu chí chấp nhận, chỉ số thành công, phạm vi, kế hoạch phát hành | **CÁI GÌ / TẠI SAO** |
 | [`ui-ux-design`](../../../skills/ui-ux-design/SKILL.md) | Sơ đồ màn hình, user flow, bố cục, các trạng thái giao diện, accessibility, theme thương hiệu và màn hình mẫu từ [vaultia-templates](https://github.com/vaultia-app/vaultia-templates) | **TRÔNG RA SAO / DÙNG THẾ NÀO** |
-| [`architecture-requirements`](../../../skills/architecture-requirements/SKILL.md) | Kiến trúc và thiết kế hệ thống: yếu tố dẫn dắt, thành phần, API, mô hình dữ liệu, NFR, bảo mật, triển khai, ADR | **NHƯ THẾ NÀO / RÀNG BUỘC** |
-| [`agent-rules-audit`](../../../skills/agent-rules-audit/SKILL.md) | Rà soát bộ rule mà repo đưa cho AI agent (AGENTS.md, CLAUDE.md, rule của Cursor và Copilot), báo lỗi kèm bằng chứng và chỉ sửa những mục bạn chọn | **GIỮ RULE LUÔN ĐÚNG** |
+| [`system-design`](../../../skills/system-design/SKILL.md) | Kiến trúc và thiết kế hệ thống: yếu tố dẫn dắt, thành phần, API, mô hình dữ liệu, NFR, bảo mật, triển khai, ADR | **NHƯ THẾ NÀO / RÀNG BUỘC** |
+| [`agent-rules`](../../../skills/agent-rules/SKILL.md) | Viết và rà soát bộ rule mà repo đưa cho AI agent (AGENTS.md, CLAUDE.md, rule của Cursor và Copilot): tạo AGENTS.md đầu tiên, thêm rule vào đúng chỗ, sửa rule đã cũ hoặc bị trùng | **GIỮ RULE LUÔN ĐÚNG** |
 
 ```text
 Ý tưởng sản phẩm
-  → product-requirements       (CÁI GÌ / TẠI SAO)
-  → ui-ux-design               (TRÔNG RA SAO / DÙNG THẾ NÀO)
-  → architecture-requirements  (NHƯ THẾ NÀO / RÀNG BUỘC)
+  → product-spec   (CÁI GÌ / TẠI SAO)
+  → ui-ux-design   (TRÔNG RA SAO / DÙNG THẾ NÀO)
+  → system-design  (NHƯ THẾ NÀO / RÀNG BUỘC)
   → triển khai
 ```
 
-Mỗi skill cũng có thể dùng độc lập nếu bạn đã có sẵn đủ thông tin đầu vào. `agent-rules-audit` nằm ngoài chuỗi trên: chạy bất cứ khi nào bộ rule cho agent cần được kiểm tra lại.
+Mỗi skill cũng có thể dùng độc lập nếu bạn đã có sẵn đủ thông tin đầu vào. `agent-rules` nằm ngoài chuỗi trên: dùng bất cứ khi nào bạn viết hoặc cần kiểm tra lại bộ rule cho agent.
 
 ## Cài đặt
 
@@ -64,7 +64,7 @@ Cứ hỏi agent bằng ngôn ngữ tự nhiên, tiếng Việt cũng được:
 - *"Review kiến trúc này xem còn thiếu gì và có rủi ro gì."*
 - *"Rà lại toàn bộ rule cho agent trong repo này."*
 
-Trong Claude Code bạn cũng có thể gọi trực tiếp, ví dụ `/product-requirements`. Muốn bỏ qua phần hỏi đáp để có bản nháp ngay thì nói *"viết luôn"*.
+Trong Claude Code bạn cũng có thể gọi trực tiếp, ví dụ `/product-spec`. Muốn bỏ qua phần hỏi đáp để có bản nháp ngay thì nói *"viết luôn"*.
 
 ## Đóng góp
 

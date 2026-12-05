@@ -16,7 +16,7 @@ claude plugin marketplace add vaultia-app/vaultia-skills
 claude plugin install vaultia-skills@vaultia-skills
 ```
 
-Inside an active session, `/plugin marketplace add …` and `/plugin install …` work the same way. Skills are namespaced by plugin (for example, `/vaultia-skills:product-requirements`).
+Inside an active session, `/plugin marketplace add …` and `/plugin install …` work the same way. Skills are namespaced by plugin (for example, `/vaultia-skills:product-spec`).
 
 * **Update:** Run `claude plugin marketplace update vaultia-skills`, then start a new session.
 * **Team setup:** Preconfigure the marketplace in your project's `.claude/settings.json`:
