@@ -6,6 +6,7 @@ Cài Vaultia Skills dạng plugin để dùng trọn bộ các skill:
 * `product-requirements`
 * `ui-ux-design`
 * `architecture-requirements`
+* `agent-rules-audit`
 
 ## Chọn nền tảng của bạn
 

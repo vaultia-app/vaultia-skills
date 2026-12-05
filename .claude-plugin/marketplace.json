@@ -1,6 +1,6 @@
 {
   "name": "vaultia-skills",
-  "description": "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, and architecture requirements.",
+  "description": "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, architecture requirements, and agent rules audits.",
   "owner": {
     "name": "Vaultia"
   },
@@ -8,6 +8,21 @@
     "version": "0.4.3"
   },
   "plugins": [
+    {
+      "name": "agent-rules-audit",
+      "displayName": "Agent Rules Audit",
+      "source": "./plugins/claude/agent-rules-audit",
+      "description": "Audit and restructure the rules and instructions a repository gives AI coding agents.",
+      "version": "0.4.3",
+      "category": "productivity",
+      "keywords": [
+        "agents-md",
+        "claude-md",
+        "agent-rules",
+        "ai-coding-agents",
+        "documentation"
+      ]
+    },
     {
       "name": "architecture-requirements",
       "displayName": "Architecture Requirements",
@@ -57,10 +72,15 @@
       "name": "vaultia-skills",
       "displayName": "Vaultia",
       "source": "./plugins/claude/vaultia-skills",
-      "description": "All Vaultia skills: product requirements, UI/UX design, and architecture requirements for software teams.",
+      "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules audits for software teams.",
       "version": "0.4.3",
       "category": "productivity",
       "keywords": [
+        "agents-md",
+        "claude-md",
+        "agent-rules",
+        "ai-coding-agents",
+        "documentation",
         "architecture",
         "software-design",
         "system-design",

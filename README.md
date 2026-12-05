@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v0.4.3-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v0.4.3"></a>
-  <a href="skills"><img src="https://img.shields.io/badge/skills-3-2EA043?style=for-the-badge&labelColor=3a3a3a" alt="Skills: 3"></a>
+  <a href="skills"><img src="https://img.shields.io/badge/skills-4-2EA043?style=for-the-badge&labelColor=3a3a3a" alt="Skills: 4"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/works_with-Claude_Code_%C2%B7_Codex_%C2%B7_ChatGPT_%C2%B7_Cursor-6E40C9?style=for-the-badge&labelColor=3a3a3a" alt="Works with Claude Code, Codex, ChatGPT, Cursor"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-D9A400?style=for-the-badge&labelColor=3a3a3a&logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/license-TBD-8A8A8A?style=for-the-badge&labelColor=3a3a3a" alt="License: TBD">
@@ -34,6 +34,7 @@
 | [`product-requirements`](skills/product-requirements/SKILL.md) | Product requirements documents (PRDs): goals, users, journeys, functional requirements, acceptance criteria, success metrics, scope, rollout | **WHAT / WHY** |
 | [`ui-ux-design`](skills/ui-ux-design/SKILL.md) | Screen maps, user flows, layouts, UI states, accessibility, brand themes, and UI screens using [vaultia-templates](https://github.com/vaultia-app/vaultia-templates) | **LOOK / FEEL** |
 | [`architecture-requirements`](skills/architecture-requirements/SKILL.md) | Architecture and system design: drivers, components, APIs, data models, NFRs, security, deployment, ADRs | **HOW / CONSTRAINTS** |
+| [`agent-rules-audit`](skills/agent-rules-audit/SKILL.md) | Audits the rules a repository gives AI coding agents (AGENTS.md, CLAUDE.md, Cursor and Copilot rules), reports problems with evidence, and applies the fixes you choose | **KEEP RULES TRUE** |
 
 ```text
 Product idea
@@ -43,7 +44,7 @@ Product idea
   → implementation
 ```
 
-Each skill also works standalone if you already have enough context.
+Each skill also works standalone if you already have enough context. `agent-rules-audit` sits outside the pipeline: run it whenever the rules your agents follow need a check.
 
 ## Installation
 
@@ -61,6 +62,7 @@ Ask your agent in plain language:
 - *"Design the admin portal screens from this PRD."*
 - *"Turn this PRD into a technical design."*
 - *"Review this architecture for gaps and risks."*
+- *"Audit the agent rules in this repository."*
 
 In Claude Code you can also call a skill directly, for example `/product-requirements`. To skip the questions and get a draft right away, say *"just write it"*.
 

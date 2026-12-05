@@ -15,14 +15,14 @@ from __future__ import annotations
 MARKETPLACE_NAME = "vaultia-skills"
 MARKETPLACE_DESCRIPTION = (
     "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, "
-    "and architecture requirements."
+    "architecture requirements, and agent rules audits."
 )
 
 BUNDLE_NAME = "vaultia-skills"
 BUNDLE_DISPLAY_NAME = "Vaultia"
 BUNDLE_DESCRIPTION = (
-    "All Vaultia skills: product requirements, UI/UX design, and architecture requirements "
-    "for software teams."
+    "All Vaultia skills: product requirements, UI/UX design, architecture requirements, "
+    "and agent rules audits for software teams."
 )
 
 AUTHOR = {"name": "Vaultia"}
@@ -44,6 +44,7 @@ SKILL_KEYWORDS = {
     "product-requirements": ["requirements", "prd", "product-management", "user-stories", "acceptance-criteria"],
     "ui-ux-design": ["ui-ux", "design-system", "react", "tailwind-css", "accessibility"],
     "architecture-requirements": ["architecture", "software-design", "system-design", "adr", "api-design"],
+    "agent-rules-audit": ["agents-md", "claude-md", "agent-rules", "ai-coding-agents", "documentation"],
 }
 
 # Store listing text for OpenAI plugins (ChatGPT requires longDescription).
@@ -94,14 +95,31 @@ OPENAI_LISTING = {
             "Review this page for usability and accessibility",
         ],
     },
+    "agent-rules-audit": {
+        "shortDescription": "Audit agent rule files",
+        "longDescription": (
+            "Review the rules a repository gives AI coding agents (AGENTS.md, CLAUDE.md, Cursor and "
+            "Copilot rules, topic rule files, repository skills, and permission settings) and bring them "
+            "to one standard: a short AGENTS.md that every tool points to, topic files loaded by path, "
+            "procedures as skills, and deny rules for irreversible actions. Reports stale paths and "
+            "commands, missing essentials, conflicts, duplicates, and redundant content with evidence, "
+            "then applies only the fixes you choose."
+        ),
+        "defaultPrompt": [
+            "Audit the agent rules in this repository",
+            "Our AGENTS.md is too long; split it into topic files",
+            "Make Cursor, Copilot, and Claude follow the same rules",
+        ],
+    },
     BUNDLE_NAME: {
-        "shortDescription": "Product, UI, and architecture",
+        "shortDescription": "Specs, UI, and agent rules",
         "longDescription": (
             "Skills for software teams. product-requirements turns an idea into a testable PRD (WHAT and "
             "WHY); ui-ux-design turns it into screens built with a ready-made Base UI React kit; "
             "architecture-requirements turns it into a system design with APIs, data models, "
-            "non-functional requirements, and ADRs (HOW and CONSTRAINTS). They work step by step with "
-            "you: they propose options, show diagrams, and ask only the decisions that matter."
+            "non-functional requirements, and ADRs (HOW and CONSTRAINTS); agent-rules-audit keeps the "
+            "rules your AI coding agents follow short, true, and in one place. They work step by step "
+            "with you: they propose options, show diagrams, and ask only the decisions that matter."
         ),
         "defaultPrompt": [
             "Write a PRD for a personal expense tracking app",

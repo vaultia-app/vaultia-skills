@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- `agent-rules-audit` skill: audits the rules a repository gives AI coding agents (`AGENTS.md`, `CLAUDE.md`, Cursor and Copilot rules, topic rule files, repository skills, permission settings) against a standard for loading tiers, `AGENTS.md` structure, placement, and writing. Phase 1 is read-only and ends with a report: every finding has evidence, options, and the exact planned wording. Phase 2 applies only the items the user picks and never commits. `scripts/audit_rules.py` (standard library, read-only) inventories rule files and checks stale paths and links, broken symlinks, globs that match nothing, file sizes, duplicates across tools, and secret-like values without printing them.
+
 ### Changed
 - Plugin listing metadata (display names, keywords, OpenAI store text, bundle and marketplace descriptions) moved from `scripts/build_plugins.py` to `scripts/plugin_metadata.py`, the one file to edit when adding a skill.
 - Each plugin now has its own marketplace keywords; the bundle gets the union. Previously every plugin shared one list, so `architecture-requirements` was tagged `ui-ux` and `design-system`.
