@@ -7,12 +7,21 @@
     "name": "Vaultia"
   },
   "keywords": [
+    "architecture",
+    "software-design",
+    "system-design",
+    "adr",
+    "api-design",
     "requirements",
+    "prd",
     "product-management",
+    "user-stories",
+    "acceptance-criteria",
     "ui-ux",
     "design-system",
-    "architecture",
-    "software-design"
+    "react",
+    "tailwind-css",
+    "accessibility"
   ],
   "extensions": {
     "com.openai": {

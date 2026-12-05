@@ -38,6 +38,8 @@ description: What the skill does and when to use it.
 
 Keep platform-specific settings (model choice, invocation flags) out of the canonical skill; they belong in generated plugin packages.
 
+Plugin listing details live in `scripts/plugin_metadata.py`, not in the skill: the display name (when title-casing the skill name is wrong), marketplace keywords, and the OpenAI store text. Add an entry there for every new skill; a test fails until you do.
+
 ## Writing the description
 
 The description is the only text an agent sees when deciding whether to load the skill, so it carries the triggering.
@@ -164,4 +166,6 @@ Negative cases are most valuable when they are *near misses*: prompts that share
 - [ ] No rule is stated in two places; host tool names appear in one table only.
 - [ ] Trigger cases include near-miss negatives; behavior cases cover the key guardrails.
 - [ ] Tested by hand in at least one agent with a realistic prompt.
-- [ ] Skill tables in `README.md` and each `docs/locales/<lang>/README.md`, and `CHANGELOG.md`, updated.
+- [ ] New or renamed skill: keywords and store listing added in `scripts/plugin_metadata.py`; the bundle description there still describes every skill.
+- [ ] New or renamed skill: skill table and `skills-N` badge in `README.md` and each `docs/locales/<lang>/README.md`, and the skill list in each `installs-plugin.md`, updated.
+- [ ] `CHANGELOG.md` updated under `## [Unreleased]`.

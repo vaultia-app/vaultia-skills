@@ -13,6 +13,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+SKILL_NAMES = sorted(p.parent.name for p in (REPO_ROOT / "skills").glob("*/SKILL.md"))
 LOCALES = REPO_ROOT / "docs" / "locales"
 SOURCE = LOCALES / "en-US"
 ROOT_README = REPO_ROOT / "README.md"
@@ -92,6 +93,31 @@ class ReadmeBadgeTest(unittest.TestCase):
             with self.subTest(readme=str(readme.relative_to(REPO_ROOT))):
                 self.assertIn(f"/badge/release-v{version}-", readme.read_text(encoding="utf-8"),
                               "update the release badge to the version in pyproject.toml")
+
+    def test_skills_badge_matches_skill_count(self) -> None:
+        for readme in [ROOT_README] + [locale / "README.md" for locale in translations()]:
+            with self.subTest(readme=str(readme.relative_to(REPO_ROOT))):
+                self.assertIn(f"/badge/skills-{len(SKILL_NAMES)}-", readme.read_text(encoding="utf-8"),
+                              "update the skills badge to the number of skills in skills/")
+
+
+class SkillListTest(unittest.TestCase):
+    """Docs that list the skills name every skill in skills/."""
+
+    def docs_listing_skills(self) -> list[Path]:
+        docs = [ROOT_README]
+        for locale in translations():
+            docs.append(locale / "README.md")
+        for locale in [SOURCE, *translations()]:
+            docs.append(locale / "installs-plugin.md")
+        return [doc for doc in docs if doc.is_file()]
+
+    def test_every_skill_is_listed(self) -> None:
+        for doc in self.docs_listing_skills():
+            text = doc.read_text(encoding="utf-8")
+            for skill in SKILL_NAMES:
+                with self.subTest(doc=str(doc.relative_to(REPO_ROOT)), skill=skill):
+                    self.assertIn(f"`{skill}`", text, "list the skill in this doc")
 
 
 class LocalLinksTest(unittest.TestCase):

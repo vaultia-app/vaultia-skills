@@ -15,10 +15,16 @@ Requires Python 3.10+ (standard library only, no third-party dependencies).
    ```bash
    python3 scripts/validate.py
    python3 scripts/build_plugins.py      # regenerates plugins/, commit the result
+   python3 scripts/sync_templates.py --check
    python3 -m unittest discover -s tests
    ```
 3. Try the skill in at least one agent (Claude Code, Codex, or Cursor) using the prompts in its `tests/trigger-cases.json` and `tests/behavior-cases.json`.
-4. If you added or renamed a skill, update the skill table in `README.md` and each `docs/locales/<lang>/README.md`.
+4. If you added or renamed a skill, also update:
+   - `scripts/plugin_metadata.py`: keywords, store listing, and the bundle description.
+   - The skill table and `skills-N` badge in `README.md` and each `docs/locales/<lang>/README.md`.
+   - The skill list in each `docs/locales/<lang>/installs-plugin.md`.
+
+   The tests fail if any of these is missing.
 5. Add a line under `## [Unreleased]` in `CHANGELOG.md`.
 
 ## Open the pull request

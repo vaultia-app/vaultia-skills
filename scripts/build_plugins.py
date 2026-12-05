@@ -15,6 +15,7 @@ Generated output (never edit by hand):
                                                        and Claude Desktop / claude.ai
 
 One plugin is built per skill, plus a bundle plugin containing every skill.
+Display names, keywords, and store listing text live in plugin_metadata.py.
 
 Usage:
   python3 scripts/build_plugins.py           # regenerate plugins and marketplaces
@@ -41,80 +42,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import validate  # noqa: E402
 
-MARKETPLACE_NAME = "vaultia-skills"
-BUNDLE_NAME = "vaultia-skills"
-BUNDLE_DISPLAY_NAME = "Vaultia"
-BUNDLE_DESCRIPTION = "All Vaultia skills: product requirements, UI/UX design, and architecture requirements for software teams."
-AUTHOR = {"name": "Vaultia"}
-OPENAI_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
-OPENAI_CATEGORY = "Productivity"
-OPENAI_CAPABILITIES = ["Interactive", "Write"]
-
-# Store listing text for OpenAI plugins (ChatGPT requires longDescription).
-# shortDescription stays short (~30 characters), like official plugins.
-OPENAI_LISTING = {
-    "product-requirements": {
-        "shortDescription": "Write and review PRDs",
-        "longDescription": (
-            "Turn a product idea, notes, or a feature request into a clear, testable product "
-            "requirements document: goals, target users, user journeys, functional requirements, "
-            "acceptance criteria, success metrics, scope, and rollout. Works step by step with you: "
-            "proposes options, shows a diagram, and asks one decision at a time before drafting."
-        ),
-        "defaultPrompt": [
-            "Write a PRD for a personal expense tracking app",
-            "Turn these meeting notes into requirements with acceptance criteria",
-            "Review this PRD and list what is missing",
-        ],
-    },
-    "architecture-requirements": {
-        "shortDescription": "Design system architecture",
-        "longDescription": (
-            "Turn product requirements into an architecture document: drivers, components, APIs, "
-            "data models, integrations, security, performance, scalability, reliability, and "
-            "architecture decision records (ADRs). Works step by step with you: proposes a design, "
-            "shows a diagram, and asks one blocking decision at a time."
-        ),
-        "defaultPrompt": [
-            "Turn this PRD into a technical design",
-            "Propose an architecture for a personal expense tracking app",
-            "Review this architecture for gaps and risks",
-        ],
-    },
-    "ui-ux-design": {
-        "shortDescription": "Design and build UI screens",
-        "longDescription": (
-            "Turn requirements into screens people can use. Pages are grouped by design intent: "
-            "polished, animated landing pages; clear, specific storefronts; and portals focused on "
-            "business logic and interaction. Plans screen maps, user flows, every UI state, "
-            "accessibility, and brand themes, then builds the screens "
-            "in React with a ready-made "
-            "Base UI and Tailwind CSS kit of about 60 components, so projects start from a complete "
-            "design system instead of from scratch. Also reviews existing UIs for usability problems."
-        ),
-        "defaultPrompt": [
-            "Design the screens for this feature spec",
-            "Build a landing page for our app launch",
-            "Review this page for usability and accessibility",
-        ],
-    },
-}
-OPENAI_LISTING[BUNDLE_NAME] = {
-    "shortDescription": "Product, UI, and architecture",
-    "longDescription": (
-        "Skills for software teams. product-requirements turns an idea into a testable PRD (WHAT and "
-        "WHY); ui-ux-design turns it into screens built with a ready-made Base UI React kit; "
-        "architecture-requirements turns it into a system design with APIs, data models, "
-        "non-functional requirements, and ADRs (HOW and CONSTRAINTS). They work step by step with "
-        "you: they propose options, show diagrams, and ask only the decisions that matter."
-    ),
-    "defaultPrompt": [
-        "Write a PRD for a personal expense tracking app",
-        "Design the screens for this feature spec",
-        "Turn this PRD into a technical design",
-    ],
-}
-KEYWORDS = ["requirements", "product-management", "ui-ux", "design-system", "architecture", "software-design"]
+from plugin_metadata import (  # noqa: E402
+    AUTHOR,
+    BUNDLE_DESCRIPTION,
+    BUNDLE_DISPLAY_NAME,
+    BUNDLE_NAME,
+    CLAUDE_CATEGORY,
+    MARKETPLACE_DESCRIPTION,
+    MARKETPLACE_NAME,
+    OPENAI_CAPABILITIES,
+    OPENAI_CATEGORY,
+    OPENAI_LISTING,
+    OPENAI_PLUGIN_SCHEMA,
+    bundle_keywords,
+    display_name,
+    skill_keywords,
+)
 
 # OpenAI plugin branding: `interface-snippet.json` lists the interface fields
 # (logo, composer icons, brand colors); each "./assets/brand/<file>" it names is
@@ -153,13 +96,6 @@ def short_description(description: str) -> str:
     return text + "."
 
 
-ACRONYMS = {"ui": "UI", "ux": "UX", "api": "API"}
-
-
-def title_case(name: str) -> str:
-    return " ".join(ACRONYMS.get(word, word.capitalize()) for word in name.split("-"))
-
-
 # ---------------------------------------------------------------- writers
 
 def write_json(path: Path, data: dict) -> None:
@@ -171,15 +107,14 @@ def copy_skill(skill_dir: Path, destination: Path) -> None:
     shutil.copytree(skill_dir, destination, ignore=shutil.ignore_patterns(*EXCLUDED_FROM_DISTRIBUTION))
 
 
-def claude_manifest(name: str, display_name: str, description: str, version: str,
-                    icon: str | None = None) -> dict:
+def claude_manifest(spec: dict, version: str, icon: str | None = None) -> dict:
     manifest = {
-        "name": name,
-        "displayName": display_name,
+        "name": spec["name"],
+        "displayName": spec["display_name"],
         "version": version,
-        "description": description,
+        "description": spec["description"],
         "author": AUTHOR,
-        "keywords": KEYWORDS,
+        "keywords": spec["keywords"],
     }
     if icon:
         # Read by Anthropic's plugin directory only; Claude Code ignores it.
@@ -204,20 +139,20 @@ def openai_branding(root: Path = REPO_ROOT) -> tuple[dict, list[Path]]:
     return interface, files
 
 
-def openai_manifest(name: str, display_name: str, description: str, version: str,
-                    branding: dict | None = None) -> dict:
-    listing = OPENAI_LISTING.get(name, {})
+def openai_manifest(spec: dict, version: str, branding: dict | None = None) -> dict:
+    description = spec["description"]
+    listing = OPENAI_LISTING.get(spec["name"], {})
     return {
         "$schema": OPENAI_PLUGIN_SCHEMA,
-        "name": name,
+        "name": spec["name"],
         "version": version,
         "description": description,
         "author": AUTHOR,
-        "keywords": KEYWORDS,
+        "keywords": spec["keywords"],
         "extensions": {
             "com.openai": {
                 "interface": {
-                    "displayName": display_name,
+                    "displayName": spec["display_name"],
                     "shortDescription": listing.get("shortDescription", description),
                     "longDescription": listing.get("longDescription", description),
                     "developerName": AUTHOR["name"],
@@ -239,14 +174,16 @@ def plan_plugins(skill_dirs: list[Path]) -> list[dict]:
         meta = read_skill(skill_dir)
         plugins.append({
             "name": meta["name"],
-            "display_name": title_case(meta["name"]),
+            "display_name": display_name(meta["name"]),
             "description": short_description(meta["description"]),
+            "keywords": skill_keywords(meta["name"]),
             "skills": [skill_dir],
         })
     plugins.append({
         "name": BUNDLE_NAME,
         "display_name": BUNDLE_DISPLAY_NAME,
         "description": BUNDLE_DESCRIPTION,
+        "keywords": bundle_keywords([p["name"] for p in plugins]),
         "skills": skill_dirs,
     })
     return plugins
@@ -272,12 +209,12 @@ def build(out: Path, skills_root: Path = validate.SKILLS_DIR, version: str | Non
 
     plugins = plan_plugins(skill_dirs)
     for spec in plugins:
-        name, description = spec["name"], spec["description"]
+        name = spec["name"]
 
         claude_dir = plugins_root / "claude" / name
         claude_icon = branding.get("logo")
         write_json(claude_dir / ".claude-plugin" / "plugin.json",
-                   claude_manifest(name, spec["display_name"], description, version, claude_icon))
+                   claude_manifest(spec, version, claude_icon))
         if claude_icon:
             source = next(f for f in brand_files if f.name == Path(claude_icon).name)
             target = claude_dir / claude_icon
@@ -286,7 +223,7 @@ def build(out: Path, skills_root: Path = validate.SKILLS_DIR, version: str | Non
 
         openai_dir = plugins_root / "openai" / name
         write_json(openai_dir / "plugin.json",
-                   openai_manifest(name, spec["display_name"], description, version, branding))
+                   openai_manifest(spec, version, branding))
         for source in brand_files:
             target = openai_dir / "assets" / "brand" / source.name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -298,7 +235,7 @@ def build(out: Path, skills_root: Path = validate.SKILLS_DIR, version: str | Non
 
     write_json(out / ".claude-plugin" / "marketplace.json", {
         "name": MARKETPLACE_NAME,
-        "description": "Reusable AI Agent Skills for product and architecture requirements.",
+        "description": MARKETPLACE_DESCRIPTION,
         "owner": AUTHOR,
         "metadata": {"version": version},
         "plugins": [
@@ -308,8 +245,8 @@ def build(out: Path, skills_root: Path = validate.SKILLS_DIR, version: str | Non
                 "source": f"./plugins/claude/{spec['name']}",
                 "description": spec["description"],
                 "version": version,
-                "category": "productivity",
-                "keywords": KEYWORDS,
+                "category": CLAUDE_CATEGORY,
+                "keywords": spec["keywords"],
             }
             for spec in plugins
         ],
