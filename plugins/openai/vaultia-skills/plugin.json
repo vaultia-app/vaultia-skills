@@ -1,11 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vaultia-skills",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams.",
   "author": {
-    "name": "Vaultia"
+    "name": "Vaultia",
+    "url": "https://github.com/vaultia-app/vaultia-skills"
   },
+  "homepage": "https://github.com/vaultia-app/vaultia-skills",
+  "repository": "https://github.com/vaultia-app/vaultia-skills",
+  "license": "MIT",
   "keywords": [
     "agents-md",
     "claude-md",
@@ -32,7 +36,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Vaultia",
-        "shortDescription": "PRD, UI/UX & architecture specs",
+        "shortDescription": "PRD, UI/UX & system design",
         "longDescription": "Turn a product idea into build-ready specs with your AI agent.\n• PRD: goals, users, journeys, requirements, acceptance criteria, success metrics\n• UI/UX design: screen maps, user flows, every UI state, React screens with a Base UI kit\n• Architecture: components, APIs, data models, non-functional requirements, ADRs\n• Agent rules: writes and audits AGENTS.md and other agent rules\nWorks step by step with you: proposes options, shows diagrams, and asks only the decisions that matter.",
         "developerName": "Vaultia",
         "category": "Productivity",
@@ -45,7 +49,10 @@
           "Design the screens for this feature spec",
           "Turn this PRD into a technical design"
         ],
-        "screenshots": [],
+        "websiteURL": "https://github.com/vaultia-app/vaultia-skills",
+        "supportURL": "https://github.com/vaultia-app/vaultia-skills/issues",
+        "privacyPolicyURL": "https://github.com/vaultia-app/vaultia-skills/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/vaultia-app/vaultia-skills/blob/main/TERMS.md",
         "logo": "./assets/brand/logo-512.png",
         "composerIcon": "./assets/brand/composer-light-192.png",
         "composerIconDark": "./assets/brand/composer-dark-192.png",

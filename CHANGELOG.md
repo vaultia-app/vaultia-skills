@@ -4,7 +4,19 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
+First stable release, ready for the ChatGPT plugin directory.
+
+### Added
+- `PRIVACY.md` and `TERMS.md`. Vaultia Skills collects no data; the skills run inside the user's own assistant.
+- OpenAI plugin manifests list the website, support, privacy policy, and terms of service URLs that the ChatGPT directory requires. Claude and OpenAI manifests now carry `license`, `homepage`, and `repository`; `author` has a URL.
+- Tests check the ChatGPT listing limits (`OPENAI_LIMITS` in `scripts/plugin_metadata.py`): 30 characters for the display name and short description, 3 unique default prompts of at most 128 characters, and at most 25 keywords.
+
 ### Changed
+- **Behavior:** `ui-ux-design` now proposes installing the Base UI React kit and waits for the user to agree before it copies the kit or adds dependencies. Before, it installed the kit in a React project without a UI kit and told the user afterwards.
+- The bundle's short description is now "PRD, UI/UX & system design". The old text was 31 characters, over the limit of 30.
+- OpenAI manifests no longer include the empty `screenshots` field, which the plugin schema does not document.
 - The README shows an npm version badge linking to `@vaultia/skills`.
 
 ## [0.5.1] - 2026-12-06

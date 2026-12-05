@@ -35,7 +35,7 @@ Hand off when the work leaves the UI: unclear scope, users, or rules go to `prod
 1. **Gather context.** Read the request and any PRD, feature spec, actors, workflows, and glossary. In a codebase, detect the framework, package manager, monorepo layout, and whether a UI kit or design system already exists (`packages/ui`, `components/ui`, a `tailwind` config, an `AGENTS.md` for UI).
 2. **Classify each page** as landing page, storefront, or portal with `references/surfaces.md`. Its rules take precedence over the general defaults in the other references.
 3. **Plan the UX** with `references/ux-planning.md`: screen map, the flow for each journey, and the states of each screen. Show it to the user with one diagram and ask only the decisions that block the design.
-4. **Set up the kit** if the project has none, following `references/ui-kit-setup.md`. If the project already has a design system, use it and skip this step.
+4. **Set up the kit** if the project has none and the user agrees to it, following `references/ui-kit-setup.md`. If the project already has a design system, use it and skip this step.
 5. **Read the kit rules.** Read the project's `packages/ui/AGENTS.md` (or the kit's live copy, see `references/ui-kit-setup.md`) before writing UI code.
 6. **Choose components and layout** with `references/component-map.md` and the typical pages in `references/surfaces.md`: map each part of each screen to an existing kit component, at the polish and interaction level of its surface. Add a kit component only when no composition works.
 7. **Apply the visual design** with `references/visual-design.md`: hierarchy, spacing, color through semantic tokens, and a brand theme when the user has one.
@@ -47,7 +47,7 @@ Hand off when the work leaves the UI: unclear scope, users, or rules go to `prod
 
 - A screen map and user flows for the feature (in the conversation; saved to `docs/04-ui/` when the project uses the standard `docs/` structure)
 - Working React screens built from kit components, in the app's own folders
-- The kit installed in `packages/ui` with its theme and locale wired into the app, when it was missing
+- The kit installed in `packages/ui` with its theme and locale wired into the app, when it was missing and the user agreed
 - A brand theme generated from tokens, when requested
 - For reviews: findings ranked Blocking → Important → Minor, each with the screen, the problem, and the fix
 

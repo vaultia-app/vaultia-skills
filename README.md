@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v0.5.1-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v0.5.1"></a>
+  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v1.0.0"></a>
   <a href="https://www.npmjs.com/package/@vaultia/skills"><img src="https://img.shields.io/npm/v/@vaultia/skills?style=for-the-badge&labelColor=3a3a3a&color=CB3837&logo=npm" alt="npm @vaultia/skills"></a>
   <a href="skills"><img src="https://img.shields.io/badge/skills-4-2EA043?style=for-the-badge&labelColor=3a3a3a" alt="Skills: 4"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/works_with-Claude_Code_%C2%B7_Codex_%C2%B7_ChatGPT_%C2%B7_Cursor-6E40C9?style=for-the-badge&labelColor=3a3a3a" alt="Works with Claude Code, Codex, ChatGPT, Cursor"></a>
@@ -79,4 +79,4 @@ Issues and pull requests are welcome. See the [skill authoring guide](docs/local
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). See also the [privacy policy](PRIVACY.md) and [terms of service](TERMS.md).

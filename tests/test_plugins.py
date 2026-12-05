@@ -153,6 +153,55 @@ class MetadataTest(unittest.TestCase):
         self.assertEqual(plugin_metadata.bundle_keywords(["a", "a"]), ["a"])
 
 
+class OpenAIListingLimitsTest(unittest.TestCase):
+    """Generated OpenAI manifests stay within the ChatGPT directory limits."""
+
+    LIMITS = plugin_metadata.OPENAI_LIMITS
+    URL_FIELDS = ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL")
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls._tmp = tempfile.TemporaryDirectory()
+        out = Path(cls._tmp.name)
+        build_plugins.build(out, version="9.9.9")
+        cls.manifests = {name: load(out / "plugins" / "openai" / name / "plugin.json") for name in PLUGINS}
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls._tmp.cleanup()
+
+    def test_text_lengths(self) -> None:
+        for name, manifest in self.manifests.items():
+            interface = manifest["extensions"]["com.openai"]["interface"]
+            for field in ("displayName", "shortDescription", "longDescription", "developerName"):
+                with self.subTest(plugin=name, field=field):
+                    self.assertLessEqual(len(interface[field]), self.LIMITS[field])
+            with self.subTest(plugin=name, field="defaultPrompt"):
+                prompts = interface["defaultPrompt"]
+                self.assertLessEqual(len(prompts), self.LIMITS["defaultPrompts"])
+                self.assertEqual(len(prompts), len(set(prompts)), "prompts must be unique")
+                for prompt in prompts:
+                    self.assertLessEqual(len(prompt), self.LIMITS["defaultPrompt"])
+            with self.subTest(plugin=name, field="keywords"):
+                self.assertLessEqual(len(manifest["keywords"]), self.LIMITS["keywords"])
+
+    def test_public_urls_and_license(self) -> None:
+        for name, manifest in self.manifests.items():
+            interface = manifest["extensions"]["com.openai"]["interface"]
+            self.assertEqual(manifest["license"], plugin_metadata.LICENSE)
+            for field in self.URL_FIELDS:
+                with self.subTest(plugin=name, field=field):
+                    self.assertTrue(interface[field].startswith("https://"))
+                    self.assertLessEqual(len(interface[field]), 1024)
+
+    def test_policy_pages_exist(self) -> None:
+        prefix = f"{plugin_metadata.REPOSITORY_URL}/blob/main/"
+        for url in (plugin_metadata.PRIVACY_POLICY_URL, plugin_metadata.TERMS_OF_SERVICE_URL):
+            with self.subTest(url=url):
+                self.assertTrue(url.startswith(prefix))
+                self.assertTrue((REPO_ROOT / url.removeprefix(prefix)).is_file(), f"missing {url}")
+
+
 class ZipTest(unittest.TestCase):
     def test_zip_layout(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

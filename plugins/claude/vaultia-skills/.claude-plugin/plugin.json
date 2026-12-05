@@ -1,11 +1,15 @@
 {
   "name": "vaultia-skills",
   "displayName": "Vaultia",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams.",
   "author": {
-    "name": "Vaultia"
+    "name": "Vaultia",
+    "url": "https://github.com/vaultia-app/vaultia-skills"
   },
+  "homepage": "https://github.com/vaultia-app/vaultia-skills",
+  "repository": "https://github.com/vaultia-app/vaultia-skills",
+  "license": "MIT",
   "keywords": [
     "agents-md",
     "claude-md",

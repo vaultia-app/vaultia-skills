@@ -1,11 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-ux-design",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "description": "Design and build user interface screens.",
   "author": {
-    "name": "Vaultia"
+    "name": "Vaultia",
+    "url": "https://github.com/vaultia-app/vaultia-skills"
   },
+  "homepage": "https://github.com/vaultia-app/vaultia-skills",
+  "repository": "https://github.com/vaultia-app/vaultia-skills",
+  "license": "MIT",
   "keywords": [
     "ui-ux",
     "design-system",
@@ -30,7 +34,10 @@
           "Build a landing page for our app launch",
           "Review this page for usability and accessibility"
         ],
-        "screenshots": [],
+        "websiteURL": "https://github.com/vaultia-app/vaultia-skills",
+        "supportURL": "https://github.com/vaultia-app/vaultia-skills/issues",
+        "privacyPolicyURL": "https://github.com/vaultia-app/vaultia-skills/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/vaultia-app/vaultia-skills/blob/main/TERMS.md",
         "logo": "./assets/brand/logo-512.png",
         "composerIcon": "./assets/brand/composer-light-192.png",
         "composerIconDark": "./assets/brand/composer-dark-192.png",

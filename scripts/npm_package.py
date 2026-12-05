@@ -18,7 +18,8 @@ from plugin_metadata import (
     NPM_COMMAND,
     NPM_KEYWORDS,
     NPM_PACKAGE_NAME,
-    REPOSITORY,
+    SUPPORT_URL,
+    REPOSITORY_URL,
 )
 
 CLI_ENTRY = "cli/bin/vaultia-skills.js"
@@ -34,9 +35,9 @@ def npm_manifest(version: str, keywords: list[str]) -> dict:
         "version": version,
         "description": MARKETPLACE_DESCRIPTION,
         "keywords": list(dict.fromkeys(NPM_KEYWORDS + keywords)),
-        "homepage": f"https://github.com/{REPOSITORY}#readme",
-        "bugs": {"url": f"https://github.com/{REPOSITORY}/issues"},
-        "repository": {"type": "git", "url": f"git+https://github.com/{REPOSITORY}.git"},
+        "homepage": f"{REPOSITORY_URL}#readme",
+        "bugs": {"url": SUPPORT_URL},
+        "repository": {"type": "git", "url": f"git+{REPOSITORY_URL}.git"},
         "license": LICENSE,
         "author": AUTHOR["name"],
         "type": "commonjs",

@@ -50,12 +50,18 @@ from plugin_metadata import (  # noqa: E402
     BUNDLE_DISPLAY_NAME,
     BUNDLE_NAME,
     CLAUDE_CATEGORY,
+    LICENSE,
     MARKETPLACE_DESCRIPTION,
     MARKETPLACE_NAME,
     OPENAI_CAPABILITIES,
     OPENAI_CATEGORY,
     OPENAI_LISTING,
     OPENAI_PLUGIN_SCHEMA,
+    PRIVACY_POLICY_URL,
+    REPOSITORY_URL,
+    SUPPORT_URL,
+    TERMS_OF_SERVICE_URL,
+    WEBSITE_URL,
     bundle_keywords,
     display_name,
     skill_keywords,
@@ -117,6 +123,9 @@ def claude_manifest(spec: dict, version: str, icon: str | None = None) -> dict:
         "version": version,
         "description": spec["description"],
         "author": AUTHOR,
+        "homepage": WEBSITE_URL,
+        "repository": REPOSITORY_URL,
+        "license": LICENSE,
         "keywords": spec["keywords"],
     }
     if icon:
@@ -151,6 +160,9 @@ def openai_manifest(spec: dict, version: str, branding: dict | None = None) -> d
         "version": version,
         "description": description,
         "author": AUTHOR,
+        "homepage": WEBSITE_URL,
+        "repository": REPOSITORY_URL,
+        "license": LICENSE,
         "keywords": spec["keywords"],
         "extensions": {
             "com.openai": {
@@ -162,7 +174,10 @@ def openai_manifest(spec: dict, version: str, branding: dict | None = None) -> d
                     "category": OPENAI_CATEGORY,
                     "capabilities": OPENAI_CAPABILITIES,
                     "defaultPrompt": listing.get("defaultPrompt", []),
-                    "screenshots": [],
+                    "websiteURL": WEBSITE_URL,
+                    "supportURL": SUPPORT_URL,
+                    "privacyPolicyURL": PRIVACY_POLICY_URL,
+                    "termsOfServiceURL": TERMS_OF_SERVICE_URL,
                     **(branding or {}),
                 }
             }

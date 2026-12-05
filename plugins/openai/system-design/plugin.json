@@ -1,11 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "system-design",
-  "version": "0.5.1",
+  "version": "1.0.0",
   "description": "Create, refine, and review software architecture requirements and system design documents.",
   "author": {
-    "name": "Vaultia"
+    "name": "Vaultia",
+    "url": "https://github.com/vaultia-app/vaultia-skills"
   },
+  "homepage": "https://github.com/vaultia-app/vaultia-skills",
+  "repository": "https://github.com/vaultia-app/vaultia-skills",
+  "license": "MIT",
   "keywords": [
     "architecture",
     "software-design",
@@ -30,7 +34,10 @@
           "Propose an architecture for a personal expense tracking app",
           "Review this architecture for gaps and risks"
         ],
-        "screenshots": [],
+        "websiteURL": "https://github.com/vaultia-app/vaultia-skills",
+        "supportURL": "https://github.com/vaultia-app/vaultia-skills/issues",
+        "privacyPolicyURL": "https://github.com/vaultia-app/vaultia-skills/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/vaultia-app/vaultia-skills/blob/main/TERMS.md",
         "logo": "./assets/brand/logo-512.png",
         "composerIcon": "./assets/brand/composer-light-192.png",
         "composerIconDark": "./assets/brand/composer-dark-192.png",
