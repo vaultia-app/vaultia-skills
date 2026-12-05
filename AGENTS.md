@@ -3,14 +3,14 @@
 Reusable Agent Skills for software teams, packaged as plugins for Claude, Codex, and ChatGPT. Answer the user in their language; write files in English, except translations in `docs/locales/<lang>/`.
 
 ## Commands
-- `python3 scripts/build_plugins.py` regenerates `plugins/` and both marketplace files after any change under `skills/` or to `scripts/plugin_metadata.py`.
+- `python3 scripts/build_plugins.py` regenerates `plugins/`, both marketplace files, and `package.json` after any change under `skills/` or to `scripts/plugin_metadata.py`.
 - `python3 scripts/check.py` validates skills, checks generated plugins and bundled templates, and runs the tests. Done means it exits 0.
 
 ## Hard rules
-- Edit skills only in `skills/<skill-name>/`. Never hand-edit `plugins/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, or `dist/`: they are generated.
+- Edit skills only in `skills/<skill-name>/`. Never hand-edit `plugins/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `package.json`, or `dist/`: they are generated.
 - Never hand-edit the bundled template copies listed in `BUNDLES` in `scripts/sync_templates.py`: change the template in `vaultia-templates`, then run `python3 scripts/sync_templates.py`.
-- Declare plugin display names, keywords, and store text only in `scripts/plugin_metadata.py`.
-- Scripts use the Python standard library only, unless the user agrees to a dependency.
+- Declare plugin display names, keywords, store text, and npm package details only in `scripts/plugin_metadata.py`.
+- Scripts use the Python standard library only, and the npm CLI in `cli/` uses Node.js built-in modules only, unless the user agrees to a dependency.
 - Keep multilingual test prompts and language labels as they are: they are data.
 - Never read, print, or commit secrets, credentials, `.env` files, or private product data.
 - Ask before committing, pushing, creating a tag, or changing `version` in `pyproject.toml`: a `v*` tag publishes a release.

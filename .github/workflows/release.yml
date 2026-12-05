@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # npm trusted publishing (OIDC) and provenance
 
 concurrency:
   group: release-${{ inputs.tag || github.ref_name }}
@@ -38,6 +39,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
 
       - name: Check tag, version, and changelog
         run: |
@@ -69,6 +74,9 @@ jobs:
 
       - name: Run tests
         run: python -m unittest discover -s tests -v
+
+      - name: Run CLI tests
+        run: node --test "cli/test/*.test.js"
 
       - name: Build the plugin zip
         run: |
@@ -174,3 +182,23 @@ jobs:
 
           # 3. Publish only once every asset is attached.
           gh release edit "$tag" --draft=false --latest
+
+      # Runs last, so the GitHub release exists even if npm is unavailable;
+      # rerunning the workflow then publishes only what is missing.
+      # Authenticates with npm trusted publishing: no token is stored. The
+      # trusted publisher on npmjs.com must name this repository, release.yml,
+      # and the "release" environment.
+      - name: Publish to npm
+        run: |
+          set -euo pipefail
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$RELEASE_TAG" ]; then
+            echo "::error::package.json version $version does not match $RELEASE_TAG"
+            exit 1
+          fi
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already on npm; skipping."
+            exit 0
+          fi
+          npm publish --provenance --access public
