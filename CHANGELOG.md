@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-06
+
+### Changed
+- The Claude marketplace uses the `developer-tools` category instead of `productivity`, matching the Developer Tools category of the OpenAI listings.
+
 ## [1.0.1] - 2026-12-06
 
 ### Fixed

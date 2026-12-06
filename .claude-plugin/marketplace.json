@@ -6,7 +6,7 @@
     "url": "https://github.com/vaultia-app/vaultia-skills"
   },
   "metadata": {
-    "version": "1.0.1"
+    "version": "1.0.2"
   },
   "plugins": [
     {
@@ -14,8 +14,8 @@
       "displayName": "Agent Rules",
       "source": "./plugins/claude/agent-rules",
       "description": "Write, audit, and restructure the rules a repository gives AI coding agents.",
-      "version": "1.0.1",
-      "category": "productivity",
+      "version": "1.0.2",
+      "category": "developer-tools",
       "keywords": [
         "agents-md",
         "claude-md",
@@ -29,8 +29,8 @@
       "displayName": "Product Spec",
       "source": "./plugins/claude/product-spec",
       "description": "Create, refine, and review product requirements documents (PRDs) for software products and features.",
-      "version": "1.0.1",
-      "category": "productivity",
+      "version": "1.0.2",
+      "category": "developer-tools",
       "keywords": [
         "requirements",
         "prd",
@@ -44,8 +44,8 @@
       "displayName": "System Design",
       "source": "./plugins/claude/system-design",
       "description": "Create, refine, and review software architecture requirements and system design documents.",
-      "version": "1.0.1",
-      "category": "productivity",
+      "version": "1.0.2",
+      "category": "developer-tools",
       "keywords": [
         "architecture",
         "software-design",
@@ -59,8 +59,8 @@
       "displayName": "UI/UX Design",
       "source": "./plugins/claude/ui-ux-design",
       "description": "Design and build user interface screens.",
-      "version": "1.0.1",
-      "category": "productivity",
+      "version": "1.0.2",
+      "category": "developer-tools",
       "keywords": [
         "ui-ux",
         "design-system",
@@ -74,8 +74,8 @@
       "displayName": "Vaultia",
       "source": "./plugins/claude/vaultia-skills",
       "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams.",
-      "version": "1.0.1",
-      "category": "productivity",
+      "version": "1.0.2",
+      "category": "developer-tools",
       "keywords": [
         "agents-md",
         "claude-md",
