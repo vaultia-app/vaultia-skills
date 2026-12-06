@@ -42,7 +42,7 @@ NPM_COMMAND = "vaultia-skills"
 NPM_KEYWORDS = ["agent-skills", "skills", "claude-code", "codex", "cursor"]
 CLAUDE_CATEGORY = "productivity"
 OPENAI_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
-OPENAI_CATEGORY = "Productivity"
+OPENAI_CATEGORY = "Developer Tools"
 OPENAI_CAPABILITIES = ["Interactive", "Write"]
 
 # Display names that title-casing the skill name gets wrong.
@@ -155,9 +155,11 @@ OPENAI_LISTING = {
         ],
     },
     BUNDLE_NAME: {
-        "shortDescription": "PRD, UI/UX & system design",
+        "shortDescription": "Software specs & coding rules",
         "longDescription": listing(
-            "Turn a product idea into build-ready specs with your AI agent.",
+            "Developer tools for software teams working with AI coding agents. "
+            "Plan software features, build React UI screens, design system architecture, "
+            "and maintain repository instructions for coding agents.",
             [
                 "PRD: goals, users, journeys, requirements, acceptance criteria, success metrics",
                 "UI/UX design: screen maps, user flows, every UI state, React screens with a Base UI kit",

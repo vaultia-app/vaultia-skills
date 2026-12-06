@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-rules",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write, audit, and restructure the rules a repository gives AI coding agents.",
   "author": {
     "name": "Vaultia",
@@ -24,7 +24,7 @@
         "shortDescription": "AGENTS.md & agent rules",
         "longDescription": "Write rules your AI coding agents follow: short, true, and in one place.\n• Creates a first AGENTS.md from your codebase and connects Claude, Cursor, and Copilot to it\n• Adds a rule in the right place, or suggests a tool check that enforces it instead\n• Audits existing rules for stale paths and commands, conflicts, and duplicates across tools\n• Restructures rules into a short AGENTS.md, topic files, and skills\n• Adds deny rules for irreversible actions such as reading secrets\nShows the exact wording and its evidence first, then changes only what you approve.",
         "developerName": "Vaultia",
-        "category": "Productivity",
+        "category": "Developer Tools",
         "capabilities": [
           "Interactive",
           "Write"

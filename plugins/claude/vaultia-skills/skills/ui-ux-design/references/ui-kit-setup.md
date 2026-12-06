@@ -12,29 +12,32 @@ The Base UI React kit lives in the public `vaultia-templates` repository at `src
 | Not React | Do not install. Apply the UX workflow with the project's own stack. |
 | No file access (chat only) | Show the screen code inline and say it assumes the kit; link the kit's README. |
 
+## Pinned source
+
+Use this source for both the kit code and its rules:
+
+- Repository: `https://github.com/vaultia-app/vaultia-templates`
+- Commit: `7f87d1eb4b087b4917f4ede62eb46c125a6ac932`
+- Archive: `https://codeload.github.com/vaultia-app/vaultia-templates/tar.gz/7f87d1eb4b087b4917f4ede62eb46c125a6ac932`
+- Archive SHA-256: `0107daa54752745db463dcba247fdc8761ee0c1fab961f2ab330e70c0fbd3f42`
+
+Download the archive into a temporary directory and verify its SHA-256 before extracting or using its contents. On a mismatch or unavailable source, stop setup and report the problem; do not fall back to a branch, tag, mirror, or latest package. Updating this pin requires reviewing the new kit and updating the digest together.
+
 ## Read the kit rules
 
 Before writing UI code, read the kit's `AGENTS.md`:
 
 - Installed kit: `packages/ui/AGENTS.md` (the project's copy is the source of truth).
-- Not installed yet: `https://raw.githubusercontent.com/vaultia-app/vaultia-templates/main/src/frontend/base-ui-react-kit/AGENTS.md`. If it cannot be fetched, follow the rules in `component-map.md` and `visual-design.md`.
+- Not installed yet: read `src/frontend/base-ui-react-kit/AGENTS.md` from the verified archive above. For planning without the archive, follow `component-map.md` and `visual-design.md`; do not claim the kit is installed.
 
 ## Install
 
 Only after the user agreed to install (above).
 
-1. **Copy the kit** into `packages/ui` (monorepo) with one of:
-   ```bash
-   npx degit vaultia-app/vaultia-templates/src/frontend/base-ui-react-kit packages/ui
-   ```
-   ```bash
-   git clone --depth 1 https://github.com/vaultia-app/vaultia-templates.git <tmp>
-   cp -R <tmp>/src/frontend/base-ui-react-kit packages/ui
-   ```
-   If neither works (no network or no shell), stop and ask the user to copy it; do not rewrite the kit from memory.
+1. **Copy the kit** from `src/frontend/base-ui-react-kit` in the verified archive into a new `packages/ui` directory (monorepo). Inspect the kit's package manifest and scripts before running its code. If `packages/ui` already exists, return to the decision table above. If download or extraction is unavailable, stop setup and ask the user to provide the pinned archive for verification; do not rewrite the kit from memory.
 2. **Package name.** Keep `@workspace/ui`, or rename it to the project scope (for example `@acme/ui`) by replacing `@workspace/ui` across `packages/ui` and the app.
 3. **TypeScript config.** If the monorepo has a shared tsconfig, make `packages/ui/tsconfig.json` extend it and keep its `paths`.
-4. **Dependencies.** Add `"@workspace/ui": "workspace:*"` to the app. Make sure the app has `tailwindcss` v4, `@tailwindcss/postcss` (or the Vite plugin), and `tw-animate-css`. Install with the project's package manager.
+4. **Dependencies.** Add `"@workspace/ui": "workspace:*"` to the app. Make sure the app has `tailwindcss` v4, `@tailwindcss/postcss` (or the Vite plugin), and `tw-animate-css`. Reuse the project's locked versions where compatible; resolve new dependencies to exact versions and retain the resulting lockfile. Review lifecycle scripts before allowing them to execute. Install with the project's package manager.
 5. **Styles.** In the app's Tailwind entry CSS:
    ```css
    @import 'tailwindcss';

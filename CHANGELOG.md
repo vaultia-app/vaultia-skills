@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-06
+
+### Fixed
+- OpenAI plugin listings use the Developer Tools category to match their software planning, UI implementation, architecture, and coding-agent workflows.
+- UI kit setup uses a commit-pinned archive with SHA-256 verification for both code and rules, replacing mutable downloads and the unpinned `degit` runner. Setup stops on verification failure and reviews package scripts before execution.
+- npm publishing works again: `setup-node` sets `registry-url`, without which npm cannot exchange the GitHub OIDC token and fails with `ENEEDAUTH`.
+
+### Changed
+- Clarified the Vaultia listing subtitle and description to identify its software-team audience and development workflows within the Developer Tools category.
+- npm publishing moved out of `release.yml` into its own workflow, `.github/workflows/publish-npm.yml`, so a failed publish can be retried alone. A `vX.Y.Z` tag runs it; to retry or backfill a tag, run it by hand from `main` with that tag. It checks out the tag, rechecks the version, generated files, and tests, and skips a version already on npm. The npm trusted publisher must now name `publish-npm.yml`.
+
 ## [1.0.0] - 2026-12-06
 
 First stable release, ready for the ChatGPT plugin directory.

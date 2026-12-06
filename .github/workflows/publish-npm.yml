@@ -1,0 +1,87 @@
+name: Publish npm
+
+# Publishes @vaultia/skills to npm, separately from the GitHub release
+# (release.yml), so a failed npm publish can be retried on its own.
+#
+#   - Pushing a vX.Y.Z tag runs it automatically.
+#   - To retry or backfill, run it by hand from main with the tag
+#     (Actions > Publish npm > Run workflow). It checks out that tag, so it
+#     publishes exactly the tagged code, with this workflow from main.
+#
+# Authenticates with npm trusted publishing (OIDC); no token is stored. The
+# trusted publisher on npmjs.com must name this repository, publish-npm.yml,
+# and the "release" environment. A version already on npm is skipped.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish (e.g. v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing (OIDC) and provenance
+
+concurrency:
+  group: publish-npm-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'vaultia-app/vaultia-skills' && github.actor == 'chitrung252' && github.triggering_actor == 'chitrung252' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    environment: release
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Check tag format
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a release tag in vX.Y.Z format"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      # registry-url writes the .npmrc that npm needs to exchange the GitHub
+      # OIDC token for a publish token; without it npm fails with ENEEDAUTH.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Check tag, version, and changelog
+        run: python scripts/release_notes.py --check-tag "$RELEASE_TAG"
+
+      - name: Check generated files and run tests
+        run: |
+          python scripts/build_plugins.py --check
+          python -m unittest discover -s tests
+          node --test "cli/test/*.test.js"
+
+      - name: Publish to npm
+        run: |
+          set -euo pipefail
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$RELEASE_TAG" ]; then
+            echo "::error::package.json version $version does not match $RELEASE_TAG"
+            exit 1
+          fi
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already on npm; nothing to do."
+            exit 0
+          fi
+          echo "node $(node --version), npm $(npm --version)"
+          npm publish --provenance --access public
