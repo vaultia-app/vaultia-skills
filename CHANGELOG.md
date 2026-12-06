@@ -6,10 +6,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [1.0.2] - 2026-12-06
 
-v1.0.1 was prepared but never tagged; its changes ship in this release.
+### Changed
+- The Claude marketplace uses the `developer-tools` category instead of `productivity`, matching the Developer Tools category of the OpenAI listings.
+
+## [1.0.1] - 2026-12-06
 
 ### Fixed
-- All plugin listings use the Developer Tools category: `Developer Tools` in OpenAI manifests and `developer-tools` in the Claude marketplace (was `productivity`), to match their software planning, UI implementation, architecture, and coding-agent workflows.
+- OpenAI plugin listings use the Developer Tools category to match their software planning, UI implementation, architecture, and coding-agent workflows.
 - UI kit setup uses a commit-pinned archive with SHA-256 verification for both code and rules, replacing mutable downloads and the unpinned `degit` runner. Setup stops on verification failure and reviews package scripts before execution.
 - npm publishing works again: `setup-node` sets `registry-url`, without which npm cannot exchange the GitHub OIDC token and fails with `ENEEDAUTH`.
 
