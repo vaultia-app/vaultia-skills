@@ -1,7 +1,7 @@
 {
   "name": "agent-rules",
   "displayName": "Agent Rules",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write, audit, and restructure the rules a repository gives AI coding agents.",
   "author": {
     "name": "Vaultia",

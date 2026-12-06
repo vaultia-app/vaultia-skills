@@ -36,7 +36,7 @@ Hand off when the work leaves the UI: unclear scope, users, or rules go to `prod
 2. **Classify each page** as landing page, storefront, or portal with `references/surfaces.md`. Its rules take precedence over the general defaults in the other references.
 3. **Plan the UX** with `references/ux-planning.md`: screen map, the flow for each journey, and the states of each screen. Show it to the user with one diagram and ask only the decisions that block the design.
 4. **Set up the kit** if the project has none and the user agrees to it, following `references/ui-kit-setup.md`. If the project already has a design system, use it and skip this step.
-5. **Read the kit rules.** Read the project's `packages/ui/AGENTS.md` (or the kit's live copy, see `references/ui-kit-setup.md`) before writing UI code.
+5. **Read the kit rules.** Read the project's `packages/ui/AGENTS.md` (or the kit's pinned copy, see `references/ui-kit-setup.md`) before writing UI code.
 6. **Choose components and layout** with `references/component-map.md` and the typical pages in `references/surfaces.md`: map each part of each screen to an existing kit component, at the polish and interaction level of its surface. Add a kit component only when no composition works.
 7. **Apply the visual design** with `references/visual-design.md`: hierarchy, spacing, color through semantic tokens, and a brand theme when the user has one.
 8. **Build the screens** in the app (not in the kit): pages, sections, and feature components that compose kit components and receive data through props or the app's data layer.
