@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-12-07
+## [1.0.3] - 2026-12-07
 
 ### Changed
 - **Breaking:** the `agent-rules` skill is renamed to `agent-tools`, because it now sets up both the rules agents follow and the tools that help them. Update calls such as `/vaultia-skills:agent-rules` to `/vaultia-skills:agent-tools`, and reinstall the standalone plugin as `agent-tools`.
