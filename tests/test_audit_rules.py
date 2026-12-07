@@ -1,4 +1,4 @@
-"""Tests for skills/agent-rules/scripts/audit_rules.py, on small fixture repositories."""
+"""Tests for skills/agent-tools/scripts/audit_rules.py, on small fixture repositories."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO_ROOT / "skills" / "agent-rules" / "scripts"))
+sys.path.insert(0, str(REPO_ROOT / "skills" / "agent-tools" / "scripts"))
 
 import audit_rules  # noqa: E402
 

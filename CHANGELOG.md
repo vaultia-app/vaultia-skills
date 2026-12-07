@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-07
+
+### Changed
+- **Breaking:** the `agent-rules` skill is renamed to `agent-tools`, because it now sets up both the rules agents follow and the tools that help them. Update calls such as `/vaultia-skills:agent-rules` to `/vaultia-skills:agent-tools`, and reinstall the standalone plugin as `agent-tools`.
+
+### Added
+- `agent-tools` recommends agent tools by capability (code graph index, library docs by version, structural search and replace, browser verification) when a repository signal shows the need, with the benefit stated as fewer tokens or fewer mistakes. It never installs a tool, and it writes a tool's rule only once the tool is configured. The catalog is `references/tools.md`; `AGENTS.md` gains an optional "Agent tools" section.
+- `scripts/audit_rules.py` lists the MCP servers a repository configures (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.codex/config.toml`), by name only, never their settings.
+- Audits flag test or check commands that print full logs on success, and propose a quiet reporter with the full log written to a file.
+
 ## [1.0.2] - 2026-12-06
 
 ### Changed

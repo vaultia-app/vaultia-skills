@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.2-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v1.0.2"></a>
+  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v2.0.0-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v2.0.0"></a>
   <a href="https://www.npmjs.com/package/@vaultia/skills"><img src="https://img.shields.io/npm/v/@vaultia/skills?style=for-the-badge&labelColor=3a3a3a&color=CB3837&logo=npm" alt="npm @vaultia/skills"></a>
   <a href="skills"><img src="https://img.shields.io/badge/skills-4-2EA043?style=for-the-badge&labelColor=3a3a3a" alt="Skills: 4"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/works_with-Claude_Code_%C2%B7_Codex_%C2%B7_ChatGPT_%C2%B7_Cursor-6E40C9?style=for-the-badge&labelColor=3a3a3a" alt="Works with Claude Code, Codex, ChatGPT, Cursor"></a>
@@ -35,7 +35,7 @@
 | [`product-spec`](skills/product-spec/SKILL.md) | Product requirements documents (PRDs): goals, users, journeys, functional requirements, acceptance criteria, success metrics, scope, rollout | **WHAT / WHY** |
 | [`ui-ux-design`](skills/ui-ux-design/SKILL.md) | Screen maps, user flows, layouts, UI states, accessibility, brand themes, and UI screens using [vaultia-templates](https://github.com/vaultia-app/vaultia-templates) | **LOOK / FEEL** |
 | [`system-design`](skills/system-design/SKILL.md) | Architecture and system design: drivers, components, APIs, data models, NFRs, security, deployment, ADRs | **HOW / CONSTRAINTS** |
-| [`agent-rules`](skills/agent-rules/SKILL.md) | Writes and audits the rules a repository gives AI coding agents (AGENTS.md, CLAUDE.md, Cursor and Copilot rules): creates a first AGENTS.md, adds rules in the right place, fixes stale or duplicated ones, and recommends agent tools such as CodeGraph and Context7 | **KEEP RULES TRUE** |
+| [`agent-tools`](skills/agent-tools/SKILL.md) | Writes and audits the rules a repository gives AI coding agents (AGENTS.md, CLAUDE.md, Cursor and Copilot rules): creates a first AGENTS.md, adds rules in the right place, fixes stale or duplicated ones, and recommends agent tools such as CodeGraph and Context7 | **KEEP RULES TRUE** |
 
 ```text
 Product idea
@@ -45,7 +45,7 @@ Product idea
   → implementation
 ```
 
-Each skill also works standalone if you already have enough context. `agent-rules` sits outside the pipeline: use it whenever you write or check the rules your agents follow.
+Each skill also works standalone if you already have enough context. `agent-tools` sits outside the pipeline: use it whenever you write or check the rules your agents follow.
 
 ## Installation
 

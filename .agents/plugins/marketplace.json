@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "agent-rules",
+      "name": "agent-tools",
       "source": {
         "source": "local",
-        "path": "./plugins/openai/agent-rules"
+        "path": "./plugins/openai/agent-tools"
       },
       "policy": {
         "installation": "AVAILABLE",

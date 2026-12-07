@@ -58,7 +58,7 @@ SKILL_KEYWORDS = {
     "product-spec": ["requirements", "prd", "product-management", "user-stories", "acceptance-criteria"],
     "ui-ux-design": ["ui-ux", "design-system", "react", "tailwind-css", "accessibility"],
     "system-design": ["architecture", "software-design", "system-design", "adr", "api-design"],
-    "agent-rules": ["agents-md", "claude-md", "agent-rules", "ai-coding-agents", "documentation"],
+    "agent-tools": ["agents-md", "claude-md", "agent-rules", "ai-coding-agents", "mcp"],
 }
 
 # Store listing text for OpenAI plugins (ChatGPT requires longDescription).
@@ -135,8 +135,8 @@ OPENAI_LISTING = {
             "Review this architecture for gaps and risks",
         ],
     },
-    "agent-rules": {
-        "shortDescription": "AGENTS.md & agent rules",
+    "agent-tools": {
+        "shortDescription": "Agent rules & tools",
         "longDescription": listing(
             "Write rules your AI coding agents follow: short, true, and in one place.",
             [
@@ -145,13 +145,14 @@ OPENAI_LISTING = {
                 "Audits existing rules for stale paths and commands, conflicts, and duplicates across tools",
                 "Restructures rules into a short AGENTS.md, topic files, and skills",
                 "Adds deny rules for irreversible actions such as reading secrets",
+                "Recommends agent tools such as a code graph or library docs when the repository shows the need",
             ],
             "Shows the exact wording and its evidence first, then changes only what you approve.",
         ),
         "defaultPrompt": [
             "Write an AGENTS.md for this repository",
             "Our AGENTS.md is too long; split it into topic files",
-            "Make Cursor, Copilot, and Claude follow the same rules",
+            "Which agent tools should this repository set up?",
         ],
     },
     BUNDLE_NAME: {

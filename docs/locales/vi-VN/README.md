@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.2-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v1.0.2"></a>
+  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v2.0.0-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v2.0.0"></a>
   <a href="https://www.npmjs.com/package/@vaultia/skills"><img src="https://img.shields.io/npm/v/@vaultia/skills?style=for-the-badge&labelColor=3a3a3a&color=CB3837&logo=npm" alt="npm @vaultia/skills"></a>
   <a href="../../../skills"><img src="https://img.shields.io/badge/skills-4-2EA043?style=for-the-badge&labelColor=3a3a3a" alt="Skills: 4"></a>
   <a href="#cài-đặt"><img src="https://img.shields.io/badge/works_with-Claude_Code_%C2%B7_Codex_%C2%B7_ChatGPT_%C2%B7_Cursor-6E40C9?style=for-the-badge&labelColor=3a3a3a" alt="Works with Claude Code, Codex, ChatGPT, Cursor"></a>
@@ -35,7 +35,7 @@
 | [`product-spec`](../../../skills/product-spec/SKILL.md) | Tài liệu yêu cầu sản phẩm (PRD): mục tiêu, người dùng, hành trình, yêu cầu chức năng, tiêu chí chấp nhận, chỉ số thành công, phạm vi, kế hoạch phát hành | **CÁI GÌ / TẠI SAO** |
 | [`ui-ux-design`](../../../skills/ui-ux-design/SKILL.md) | Sơ đồ màn hình, user flow, bố cục, các trạng thái giao diện, accessibility, theme thương hiệu và màn hình mẫu từ [vaultia-templates](https://github.com/vaultia-app/vaultia-templates) | **TRÔNG RA SAO / DÙNG THẾ NÀO** |
 | [`system-design`](../../../skills/system-design/SKILL.md) | Kiến trúc và thiết kế hệ thống: yếu tố dẫn dắt, thành phần, API, mô hình dữ liệu, NFR, bảo mật, triển khai, ADR | **NHƯ THẾ NÀO / RÀNG BUỘC** |
-| [`agent-rules`](../../../skills/agent-rules/SKILL.md) | Viết và rà soát bộ rule mà repo đưa cho AI agent (AGENTS.md, CLAUDE.md, rule của Cursor và Copilot): tạo AGENTS.md đầu tiên, thêm rule vào đúng chỗ, sửa rule đã cũ hoặc bị trùng, gợi ý công cụ cho agent như CodeGraph và Context7 | **GIỮ RULE LUÔN ĐÚNG** |
+| [`agent-tools`](../../../skills/agent-tools/SKILL.md) | Viết và rà soát bộ rule mà repo đưa cho AI agent (AGENTS.md, CLAUDE.md, rule của Cursor và Copilot): tạo AGENTS.md đầu tiên, thêm rule vào đúng chỗ, sửa rule đã cũ hoặc bị trùng, gợi ý công cụ cho agent như CodeGraph và Context7 | **GIỮ RULE LUÔN ĐÚNG** |
 
 ```text
 Ý tưởng sản phẩm
@@ -45,7 +45,7 @@
   → triển khai
 ```
 
-Mỗi skill cũng có thể dùng độc lập nếu bạn đã có sẵn đủ thông tin đầu vào. `agent-rules` nằm ngoài chuỗi trên: dùng bất cứ khi nào bạn viết hoặc cần kiểm tra lại bộ rule cho agent.
+Mỗi skill cũng có thể dùng độc lập nếu bạn đã có sẵn đủ thông tin đầu vào. `agent-tools` nằm ngoài chuỗi trên: dùng bất cứ khi nào bạn viết hoặc cần kiểm tra lại bộ rule cho agent.
 
 ## Cài đặt
 
