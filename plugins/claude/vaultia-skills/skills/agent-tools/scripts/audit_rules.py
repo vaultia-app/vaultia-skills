@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""Inventory and mechanically check the agent rule files of a repository.
+
+Read-only: never writes, moves, or deletes anything, and never prints a
+secret's value (only its file and line).
+
+What it reports (JSON on stdout):
+  inventory   every agent rule or instruction file found, with line counts, plus
+              the Markdown files the root rule files link to (kind "linked")
+  findings    mechanical problems, each with a category, file, line, and detail
+  protection  whether Claude Code settings deny anything or define hooks
+  mcp_servers the MCP servers the repository configures, by name only
+
+Findings are evidence for the audit, not the whole audit: the agent still
+judges missing rules, conflicts, and writing quality. Path checks are
+heuristic: a `missing-path` finding means "verify", not "wrong".
+
+Usage:
+  python3 audit_rules.py [repo-root]          # default: current directory
+  python3 audit_rules.py [repo-root] --pretty
+
+Standard library only. Keep the limits below in sync with references/standard.md.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+from mcp_servers import mcp_servers
+
+AGENTS_MD_MAX_LINES = 60
+RULE_FILE_MAX_LINES = 100
+DUPLICATE_MIN_CHARS = 40
+
+SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "dist", "build", "__pycache__", ".next", "target", "vendor"}
+
+# Files that load into an agent's context, by repository-relative pattern.
+# A pattern ending in "/" means "every .md/.mdc file under that folder".
+RULE_FILE_NAMES = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", ".cursorrules", ".windsurfrules"}
+RULE_FOLDERS = (".claude/rules/", ".claude/skills/", ".cursor/rules/", ".windsurf/rules/",
+                ".github/instructions/", "docs/rules/")
+RULE_FILES = (".github/copilot-instructions.md",)
+SETTINGS_FILES = (".claude/settings.json", ".claude/settings.local.json")
+# Human docs that often carry agent rules too: inventoried, not size-checked.
+CONTEXT_FILE_PATTERN = re.compile(r"^(README|CONTRIBUTING)[^/]*\.md$", re.I)
+
+FENCE = re.compile(r"^\s*(```|~~~)")
+MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+BACKTICK = re.compile(r"`([^`\n]+)`")
+PATH_TOKEN = re.compile(r"^@?[\w.\-/]+$")
+FILE_EXTENSIONS = {"md", "mdc", "py", "js", "ts", "tsx", "jsx", "json", "toml", "yml", "yaml", "sh", "txt",
+                   "css", "html", "go", "rs", "java", "kt", "swift", "rb", "php", "cs", "sql", "env", "lock"}
+SECRET_PATTERNS = (
+    ("aws-access-key", re.compile(r"AKIA[0-9A-Z]{16}")),
+    ("private-key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    ("github-token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}")),
+    ("api-key", re.compile(r"\bsk-[A-Za-z0-9_\-]{20,}")),
+    ("assigned-secret", re.compile(r"(?i)\b(password|secret|token|api[_-]?key)\s*[:=]\s*['\"][^'\"\s<>]{8,}['\"]")),
+)
+HINT_PATTERNS = (
+    ("date", re.compile(r"\b20\d\d-\d\d-\d\d\b")),
+    ("version-number", re.compile(r"\bv?\d+\.\d+\.\d+\b")),
+    ("status-marker", re.compile(r"\b(TODO|WIP|FIXME)\b|(?i:\b(not yet|in progress)\b)|^\s*[-*] \[[ xX]\]")),
+)
+
+
+# ---------------------------------------------------------------- discovery
+
+def walk_files(root: Path):
+    """Yield repository-relative POSIX paths, skipping vendored and build folders."""
+    for current, dirs, files in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+        for name in sorted(files):
+            yield (Path(current) / name).relative_to(root).as_posix()
+
+
+def classify(rel: str) -> str | None:
+    """Return the kind of an agent-facing file, or None if it is not one."""
+    name = rel.rsplit("/", 1)[-1]
+    if rel in SETTINGS_FILES:
+        return "settings"
+    if name in RULE_FILE_NAMES or rel in RULE_FILES:
+        return "rule"
+    if rel.endswith((".md", ".mdc")) and any(rel.startswith(f) for f in RULE_FOLDERS):
+        return "rule"
+    if "/" not in rel and CONTEXT_FILE_PATTERN.match(name):
+        return "context"
+    return None
+
+
+def read_lines(path: Path) -> list[str]:
+    try:
+        return path.read_text(encoding="utf-8").splitlines()
+    except (UnicodeDecodeError, OSError):
+        return []
+
+
+def make_entry(root: Path, rel: str, kind: str) -> dict:
+    path = root / rel
+    entry = {"path": rel, "kind": kind, "lines": len(read_lines(path))}
+    if path.is_symlink():
+        entry["symlink_to"] = os.readlink(path)
+    return entry
+
+
+def linked_docs(root: Path, sources: list[str]) -> list[str]:
+    """Markdown files inside the repository that the given files link to or @-import."""
+    found: list[str] = []
+    for rel in sources:
+        source = root / rel
+        for _, text in unfenced(read_lines(source)):
+            targets = MARKDOWN_LINK.findall(text) + BACKTICK.findall(text)
+            if text.strip().startswith("@"):
+                targets.append(text.strip()[1:])
+            for target in targets:
+                target = target.strip().split("#", 1)[0]
+                if "://" in target or not target.endswith(".md"):
+                    continue
+                path = (source.parent / target).resolve()
+                if not path.is_file() or root not in path.parents:
+                    continue
+                linked = path.relative_to(root).as_posix()
+                if linked not in found:
+                    found.append(linked)
+    return found
+
+
+def inventory(root: Path, all_files: list[str]) -> list[dict]:
+    """Agent-facing files, then the docs the root rule files point agents to."""
+    entries = [make_entry(root, rel, kind) for rel in all_files if (kind := classify(rel))]
+    known = {e["path"] for e in entries}
+    roots = [rel for rel in ("AGENTS.md", "CLAUDE.md", "GEMINI.md") if rel in known]
+    for rel in linked_docs(root, roots):
+        if rel not in known:
+            entries.append(make_entry(root, rel, "linked"))
+            known.add(rel)
+    return entries
+
+
+# ---------------------------------------------------------------- checks
+
+def finding(category: str, check: str, path: str, line: int | None, detail: str) -> dict:
+    return {"category": category, "check": check, "path": path, "line": line, "detail": detail}
+
+
+def unfenced(lines: list[str]):
+    """Yield (line number, text) for lines outside fenced code blocks."""
+    fenced = False
+    for number, text in enumerate(lines, 1):
+        if FENCE.match(text):
+            fenced = not fenced
+            continue
+        if not fenced:
+            yield number, text
+
+
+def looks_like_path(token: str) -> bool:
+    if not PATH_TOKEN.match(token) or token.startswith(("-", "/", "~")) or "://" in token:
+        return False
+    if token.startswith(".") and "/" not in token:
+        return False  # bare dotfile names (`.env`) are usually gitignored, so absence proves nothing
+    stem = token.rstrip("/").rsplit("/", 1)[-1]
+    has_extension = "." in stem and stem.rsplit(".", 1)[-1].lower() in FILE_EXTENSIONS
+    return has_extension or ("/" in token and token.endswith("/"))
+
+
+class PathIndex:
+    """Every file name and every path suffix in the repository, for fast lookup."""
+
+    def __init__(self, all_files: list[str]) -> None:
+        self.suffixes: set[str] = set()
+        for rel in all_files:
+            parts = rel.split("/")
+            for start in range(len(parts)):
+                for end in range(start + 1, len(parts) + 1):
+                    self.suffixes.add("/".join(parts[start:end]))
+
+    def contains(self, token: str) -> bool:
+        return token in self.suffixes
+
+
+def path_exists(token: str, source: Path, root: Path, index: PathIndex) -> bool:
+    """True if the token names a file or folder, relative to the source, the root, or any folder.
+
+    The last case accepts paths written relative to a subproject (`tests/cases.json`
+    inside a per-package rule), at the cost of missing some stale paths.
+    """
+    token = token.lstrip("@").rstrip("/")
+    if (source.parent / token).exists() or (root / token).exists():
+        return True
+    return index.contains(token)
+
+
+def check_sizes(entries: list[dict]) -> list[dict]:
+    found = []
+    for entry in entries:
+        if entry["kind"] != "rule":
+            continue
+        rel, lines = entry["path"], entry["lines"]
+        if rel == "AGENTS.md" and lines > AGENTS_MD_MAX_LINES:
+            found.append(finding("structure", "agents-md-too-long", rel, None,
+                                 f"{lines} lines (limit ~{AGENTS_MD_MAX_LINES})"))
+        elif lines > RULE_FILE_MAX_LINES:
+            found.append(finding("writing", "file-too-long", rel, None,
+                                 f"{lines} lines (limit ~{RULE_FILE_MAX_LINES})"))
+    return found
+
+
+def check_root_files(root: Path, entries: list[dict]) -> list[dict]:
+    found = []
+    paths = {e["path"] for e in entries}
+    if "AGENTS.md" not in paths:
+        found.append(finding("structure", "agents-md-missing", "AGENTS.md", None, "no AGENTS.md at the root"))
+    for rel in sorted(p for p in paths if p.rsplit("/", 1)[-1] == "CLAUDE.md"):
+        extra = [n for n, t in enumerate(read_lines(root / rel), 1)
+                 if t.strip() and not t.strip().startswith("@")]
+        if extra:
+            found.append(finding("structure", "claude-md-not-pointer", rel, extra[0],
+                                 f"{len(extra)} line(s) besides @-imports; expected only @AGENTS.md"))
+    return found
+
+
+def check_references(root: Path, entries: list[dict], index: PathIndex) -> list[dict]:
+    found = []
+    for entry in entries:
+        if entry["kind"] == "settings":
+            continue
+        source = root / entry["path"]
+        for number, text in unfenced(read_lines(source)):
+            for target in MARKDOWN_LINK.findall(text):
+                if "://" in target or target.startswith(("#", "mailto:")):
+                    continue
+                clean = target.split("#", 1)[0]
+                if clean and not (source.parent / clean).exists():
+                    found.append(finding("stale", "broken-link", entry["path"], number, target))
+            for token in BACKTICK.findall(text):
+                token = token.strip()
+                if looks_like_path(token) and not path_exists(token, source, root, index):
+                    found.append(finding("stale", "missing-path", entry["path"], number, token))
+    return found
+
+
+def check_symlinks(root: Path, entries: list[dict]) -> list[dict]:
+    return [finding("structure", "broken-symlink", e["path"], None, e["symlink_to"])
+            for e in entries if "symlink_to" in e and not (root / e["path"]).exists()]
+
+
+def frontmatter_paths(lines: list[str]) -> list[str]:
+    """Globs from a `paths:` (Claude), `globs:` (Cursor), or `applyTo:` (Copilot) frontmatter key."""
+    if not lines or lines[0].strip() != "---":
+        return []
+    globs: list[str] = []
+    collecting = False
+    for text in lines[1:]:
+        if text.strip() == "---":
+            break
+        key, _, value = text.partition(":")
+        if not text.startswith((" ", "\t", "-")):
+            collecting = key.strip() in {"paths", "globs", "applyTo"}
+            if collecting and value.strip():
+                globs += [g.strip(" '\"") for g in value.strip(" []").split(",") if g.strip(" '\"")]
+        elif collecting and text.strip().startswith("-"):
+            globs.append(text.strip()[1:].strip(" '\""))
+    return globs
+
+
+def check_globs(root: Path, entries: list[dict]) -> list[dict]:
+    found = []
+    for entry in entries:
+        if entry["kind"] != "rule":
+            continue
+        for pattern in frontmatter_paths(read_lines(root / entry["path"])):
+            if not any(root.glob(pattern)):
+                found.append(finding("stale", "glob-matches-nothing", entry["path"], None, pattern))
+    return found
+
+
+def normalize(text: str) -> str:
+    text = re.sub(r"^[\s>*\-+\d.)]+", "", text)
+    text = re.sub(r"[*_`]", "", text)
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def check_duplicates(root: Path, entries: list[dict]) -> list[dict]:
+    seen: dict[str, tuple[str, int]] = {}
+    found = []
+    for entry in entries:
+        if entry["kind"] == "settings":
+            continue
+        for number, text in unfenced(read_lines(root / entry["path"])):
+            key = normalize(text)
+            if len(key) < DUPLICATE_MIN_CHARS:
+                continue
+            first = seen.setdefault(key, (entry["path"], number))
+            if first[0] != entry["path"]:
+                found.append(finding("conflict", "duplicate-line", entry["path"], number,
+                                     f"same as {first[0]}:{first[1]}"))
+    return found
+
+
+def check_content(root: Path, entries: list[dict]) -> list[dict]:
+    found = []
+    for entry in entries:
+        if entry["kind"] == "settings":
+            continue
+        for number, text in enumerate(read_lines(root / entry["path"]), 1):
+            for label, pattern in SECRET_PATTERNS:
+                if pattern.search(text):
+                    found.append(finding("protection", "secret-like-value", entry["path"], number,
+                                         f"{label} (value not shown)"))
+            if entry["kind"] != "rule":
+                continue
+            for label, pattern in HINT_PATTERNS:
+                match = pattern.search(text)
+                if match:
+                    found.append(finding("writing", f"hint-{label}", entry["path"], number, match.group(0)))
+    return found
+
+
+def protection(root: Path) -> dict:
+    result = {"settings_files": [], "deny_rules": 0, "hooks": []}
+    for rel in SETTINGS_FILES:
+        path = root / rel
+        if not path.is_file():
+            continue
+        result["settings_files"].append(rel)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        result["deny_rules"] += len(data.get("permissions", {}).get("deny", []))
+        result["hooks"] += sorted(data.get("hooks", {}))
+    return result
+
+
+# ---------------------------------------------------------------- main
+
+def audit(root: Path) -> dict:
+    root = root.resolve()
+    all_files = list(walk_files(root))
+    index = PathIndex(all_files)
+    entries = inventory(root, all_files)
+    findings = (check_root_files(root, entries) + check_sizes(entries) + check_symlinks(root, entries)
+                + check_references(root, entries, index) + check_globs(root, entries)
+                + check_duplicates(root, entries) + check_content(root, entries))
+    return {
+        "root": str(root),
+        "inventory": entries,
+        "total_lines": sum(e["lines"] for e in entries),
+        "findings": findings,
+        "protection": protection(root),
+        "mcp_servers": mcp_servers(root),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Inventory and check agent rule files (read-only).")
+    parser.add_argument("root", nargs="?", default=".", type=Path, help="repository root (default: .)")
+    parser.add_argument("--pretty", action="store_true", help="indent the JSON output")
+    args = parser.parse_args(argv)
+    if not args.root.is_dir():
+        print(f"not a directory: {args.root}", file=sys.stderr)
+        return 2
+    print(json.dumps(audit(args.root), indent=2 if args.pretty else None, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -6,9 +6,9 @@ const test = require('node:test');
 const { parseArgs } = require('../lib/args');
 
 test('command, skills, and flags', () => {
-  const options = parseArgs(['install', 'product-spec', 'agent-rules', '-g', '--force', '--dry-run']);
+  const options = parseArgs(['install', 'product-spec', 'agent-tools', '-g', '--force', '--dry-run']);
   assert.equal(options.command, 'install');
-  assert.deepEqual(options.skills, ['product-spec', 'agent-rules']);
+  assert.deepEqual(options.skills, ['product-spec', 'agent-tools']);
   assert.equal(options.global, true);
   assert.equal(options.force, true);
   assert.equal(options.dryRun, true);
