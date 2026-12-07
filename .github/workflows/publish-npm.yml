@@ -48,6 +48,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: refs/tags/${{ env.RELEASE_TAG }}
+          fetch-depth: 0 # main's history, to check the tag is on main
           persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -62,10 +63,19 @@ jobs:
           registry-url: "https://registry.npmjs.org"
 
       - name: Check tag, version, and changelog
-        run: python scripts/release_notes.py --check-tag "$RELEASE_TAG"
+        run: |
+          set -euo pipefail
+          python scripts/release_notes.py --check-tag "$RELEASE_TAG"
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$RELEASE_TAG is not on main"
+            exit 1
+          fi
 
+      # The same checks as release.yml, except the templates check, which
+      # depends on vaultia-templates@main rather than on the tagged code.
       - name: Check generated files and run tests
         run: |
+          python scripts/validate.py
           python scripts/build_plugins.py --check
           python -m unittest discover -s tests
           node --test "cli/test/*.test.js"

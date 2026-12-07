@@ -3,7 +3,8 @@ name: Release
 # Push a tag such as v0.2.4 to publish a GitHub release:
 #   git tag v0.2.4 && git push origin v0.2.4
 # The tag must match `version` in pyproject.toml, and CHANGELOG.md must have a
-# "## [0.2.4]" section; it becomes the release notes.
+# "## [0.2.4]" section; it becomes the release notes. The tagged commit must be
+# on main.
 # The same tag also publishes the npm package, in publish-npm.yml.
 
 on:
@@ -62,12 +63,29 @@ jobs:
               exit 1
             fi
           fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$RELEASE_TAG is not on main"
+            exit 1
+          fi
 
       - name: Validate skills
         run: python scripts/validate.py
 
+      # vaultia-templates@main moves on its own, so once the tag exists a
+      # mismatch only warns: the tag may already be on npm, and failing here
+      # would leave it without a GitHub release. validate.yml blocks drift
+      # before tagging.
       - name: Check bundled templates match vaultia-templates@main
-        run: python scripts/sync_templates.py --check
+        run: |
+          if python scripts/sync_templates.py --check; then
+            exit 0
+          fi
+          if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            echo "::warning::Bundled templates differ from vaultia-templates@main; releasing the tagged copy"
+            exit 0
+          fi
+          echo "::error::Bundled templates differ from vaultia-templates@main; run scripts/sync_templates.py before tagging"
+          exit 1
 
       - name: Check generated plugins are up to date
         run: python scripts/build_plugins.py --check
@@ -180,5 +198,12 @@ jobs:
             done
           done
 
-          # 3. Publish only once every asset is attached.
-          gh release edit "$tag" --draft=false --latest
+          # 3. Publish only once every asset is attached. Re-releasing an older
+          #    tag must not take "Latest" from a newer one.
+          highest=$(git tag -l 'v*.*.*' --sort=-v:refname | head -n 1)
+          if [ "$tag" = "$highest" ]; then
+            latest=true
+          else
+            latest=false
+          fi
+          gh release edit "$tag" --draft=false --latest="$latest"
