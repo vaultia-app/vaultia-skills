@@ -22,6 +22,7 @@ Always offer the written rule as an option too, so the user can choose it after 
 | Most work in the repository | One line in the matching `AGENTS.md` section |
 | One code area or one kind of task | The topic file that owns it; propose a new one only if none exists, plus its line in "Read before working" |
 | A multi-step procedure | A repository skill, not a rule |
+| Using an agent tool, such as CodeGraph or Context7 | The "Agent tools" section of `AGENTS.md`, as `tool-recommendations.md` describes |
 
 ## 3. Check it against existing rules
 

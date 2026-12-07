@@ -22,6 +22,17 @@ Tools change these conventions often. When a tool's current documentation disagr
 | Claude Code | `.claude/skills/<name>/SKILL.md` | `disable-model-invocation: true` |
 | Codex | `.agents/skills/<name>/SKILL.md` | — |
 
+## Where agent tools are configured
+
+Repository-level MCP server configuration. `scripts/audit_rules.py` lists the server names it finds, never their settings. Servers configured per user live outside the repository.
+
+| Host | File | Servers under |
+|---|---|---|
+| Claude Code | `.mcp.json` | `mcpServers` |
+| Cursor | `.cursor/mcp.json` | `mcpServers` |
+| VS Code (GitHub Copilot) | `.vscode/mcp.json` | `servers` |
+| Codex | `.codex/config.toml` | `[mcp_servers.<name>]` tables |
+
 ## Pointers, not copies
 
 When a tool cannot read `AGENTS.md` directly, its entry file holds a pointer, never a copy:

@@ -18,6 +18,7 @@ Collect each fact with its source, so the proposal can cite it.
 | Secrets | `.env*` files, `.gitignore` entries, secret managers named in config. Record locations, never values. |
 | Actions that need approval | Release workflows, deploy scripts, migrations, anything triggered by a tag or push |
 | Tools in use | `.cursor/`, `.github/`, `.claude/`, editor configs; this decides which pointers to propose |
+| Agent tools | `mcp_servers` in the audit script output; the repository signals in `tool-recommendations.md` |
 
 Skip anything a formatter, linter, or test already enforces. Skip anything obvious from reading the code (see "Where new information goes" in `standard.md`).
 
@@ -47,7 +48,7 @@ Mode: Create · Scope: <files read, line counts> · Language: <language>
 
 2. Pointers (new): <one line per tool file, for example "CLAUDE.md: @AGENTS.md">
 
-3. <optional item, such as a check script or deny rules>
+3. <optional item, such as a check script, deny rules, or an agent tool from `tool-recommendations.md`>
    Evidence: <file:line or command>
    Options: (a) … [recommended] · (b) skip
 

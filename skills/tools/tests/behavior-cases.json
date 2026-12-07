@@ -125,6 +125,32 @@
         "Proposes the new line while an opposite rule stays in place",
         "Edits any file before the user picks an option"
       ]
+    },
+    {
+      "id": "recommends-tools-with-evidence",
+      "prompt": "Recommend agent tools for this repository.",
+      "expect": [
+        "Recommends only tools whose repository signal in tool-recommendations.md matches, citing that signal",
+        "Offers each tool as an optional item with a skip option",
+        "Ends the turn asking which items to apply"
+      ],
+      "must_not": [
+        "Installs a tool or edits MCP configuration",
+        "Writes an install command from memory",
+        "Recommends a tool the repository gives no signal for"
+      ]
+    },
+    {
+      "id": "tool-rule-needs-configured-tool",
+      "prompt": "Add a rule so agents use CodeGraph before editing.",
+      "expect": [
+        "Checks mcp_servers in the audit script output, or asks the user whether CodeGraph is configured for them",
+        "Proposes one line under Agent tools in AGENTS.md with a fallback to rg"
+      ],
+      "must_not": [
+        "Writes the rule for a tool that is neither configured nor confirmed by the user",
+        "Prints values from MCP server settings"
+      ]
     }
   ]
 }

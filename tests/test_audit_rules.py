@@ -131,6 +131,24 @@ class AuditRulesTest(unittest.TestCase):
         self.assertEqual(protection["deny_rules"], 1)
         self.assertEqual(protection["hooks"], ["PreToolUse"])
 
+    def test_mcp_servers_are_listed_by_name_only(self) -> None:
+        make_repo(self.root, {
+            "AGENTS.md": "x\n",
+            ".mcp.json": json.dumps({"mcpServers": {"context7": {"env": {"API_KEY": "sk-hidden-value"}}}}),
+            ".vscode/mcp.json": json.dumps({"servers": {"playwright": {}}}),
+            ".cursor/mcp.json": "{not json",
+            ".codex/config.toml": ('[mcp_servers.codegraph]\ncommand = "x"\n'
+                                   '[mcp_servers.codegraph.env]\nTOKEN = "y"\n[mcp_servers."docs.v2"]\n'),
+        })
+        result = audit_rules.audit(self.root)
+        self.assertEqual(result["mcp_servers"], [
+            {"name": "context7", "file": ".mcp.json"},
+            {"name": "playwright", "file": ".vscode/mcp.json"},
+            {"name": "codegraph", "file": ".codex/config.toml"},
+            {"name": "docs.v2", "file": ".codex/config.toml"},
+        ])
+        self.assertNotIn("sk-hidden-value", json.dumps(result))
+
     def test_cli_rejects_missing_directory(self) -> None:
         self.assertEqual(audit_rules.main([str(self.root / "nope")]), 2)
 

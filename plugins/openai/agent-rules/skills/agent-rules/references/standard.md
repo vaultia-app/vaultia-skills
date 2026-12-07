@@ -25,7 +25,7 @@ If the repository already has a convention for topic files or working notes, kee
 
 ## AGENTS.md skeleton
 
-Five sections, in this order:
+Five sections, plus one optional section, in this order:
 
 1. **What this is:** one to three sentences on the project, and the language to answer the user in.
 2. **Commands:** the single build or test entry point, and a definition of done that can be checked from command output.
@@ -34,8 +34,9 @@ Five sections, in this order:
    - the single place where colors, strings, IDs, and config are declared;
    - secrets: never read, print, or commit them;
    - actions that need the user's approval first: commit, push, installing packages, deleting data.
-4. **Read before working:** one line per topic file, saying when to read it.
-5. **Keeping docs correct:**
+4. **Agent tools** (only when tools are configured): one line per tool, as in `tool-recommendations.md`.
+5. **Read before working:** one line per topic file, saying when to read it.
+6. **Keeping docs correct:**
    - one fact in one place;
    - a code change updates the rule it affects in the same change;
    - a link to `docs/rules/README.md` on how to write rules.
@@ -75,7 +76,7 @@ Check in this order and stop at the first match:
 5. **A multi-step procedure?** A repository skill.
 6. **A mistake cannot be undone** (leaked secret, lost data)? Write the rule and also block it with a permission deny rule or a hook (see `rule-locations.md`).
 
-Add a rule only when there is evidence that agents repeat a mistake, not as a precaution.
+Add a rule only when there is evidence that agents repeat a mistake, not as a precaution. The one exception is a rule for a configured agent tool: `tool-recommendations.md`.
 
 ## Writing rules
 

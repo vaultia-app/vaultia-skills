@@ -12,7 +12,9 @@
     "Create an AGENTS.md for this repository.",
     "Add a rule so agents always use pnpm instead of npm.",
     "Viết rule cho agent trong dự án này giúp tôi.",
-    "Set up CLAUDE.md and Cursor rules for this project."
+    "Set up CLAUDE.md and Cursor rules for this project.",
+    "Which agent tools like CodeGraph or Context7 should we set up for this repo, and add rules for them?",
+    "Thêm rule để agent dùng Context7 khi tra API thư viện."
   ],
   "should_not_trigger": [
     "Review this pull request for bugs.",
@@ -21,6 +23,7 @@
     "Fix the lint errors in src/app.ts.",
     "Add an ESLint rule that bans default exports.",
     "Review the README for typos.",
-    "Add a Prettier config so the code is formatted on save."
+    "Add a Prettier config so the code is formatted on save.",
+    "Install ripgrep on my laptop."
   ]
 }

@@ -25,6 +25,7 @@ The rule says something false about the current code.
 - Paths, functions, commands, or scripts that no longer exist (`missing-path`, `broken-link`).
 - Globs that match nothing (`glob-matches-nothing`).
 - Commands that fail when run, or that the build files do not define.
+- Agent tools that are neither in `mcp_servers` nor confirmed by the user. Ask first: a server configured per user is invisible to the script.
 
 Evidence: the file or command you checked, for example "`package.json` has no `lint` script".
 

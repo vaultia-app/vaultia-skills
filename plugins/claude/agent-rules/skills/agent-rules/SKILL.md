@@ -1,6 +1,6 @@
 ---
 name: agent-rules
-description: Write, audit, and restructure the rules a repository gives AI coding agents — AGENTS.md, CLAUDE.md, .cursor/rules, .github/copilot-instructions.md, topic rule files, repository skills, and permission settings. Proposes a short AGENTS.md drafted from the codebase for a repository that has none, proposes where a new rule belongs without duplicating or contradicting existing ones, and audits existing rules for stale paths and commands, missing essentials, conflicts, duplicates across tools, and unprotected irreversible actions. Always proposes first with evidence and exact wording, then applies only what the user picks. Use when the user asks to write, create, set up, add to, review, audit, clean up, standardize, shorten, or reorganize AGENTS.md, CLAUDE.md, Cursor or Copilot rules, or agent instructions, or asks why agents ignore the project rules. Not for linter or formatter rules, reviewing application code, or product or architecture documents (use product-spec or system-design).
+description: Write, audit, and restructure the rules a repository gives AI coding agents — AGENTS.md, CLAUDE.md, Cursor and Copilot rules, topic rule files, repository skills, and permission settings. Drafts a short AGENTS.md from the codebase for a repository without one, places a new rule without duplicating or contradicting existing ones, audits rules for stale paths, missing essentials, conflicts, duplicates, and unprotected irreversible actions, and recommends agent tools such as CodeGraph and Context7 when the code shows the need. Proposes first with evidence and exact wording, then applies only what the user picks. Use when the user asks to write, set up, add to, review, audit, clean up, standardize, shorten, or reorganize AGENTS.md, CLAUDE.md, Cursor or Copilot rules, or agent instructions, asks why agents ignore the project rules, or asks which agent tools to set up. Not for linter or formatter rules, reviewing application code, or product or architecture documents (use product-spec or system-design).
 compatibility: Needs read access to the repository files, and write access to apply changes. In chat-only hosts, it reviews or drafts rule files the user pastes.
 ---
 
@@ -45,6 +45,7 @@ Not for linter, formatter, or CI rules, and not for reviewing application code: 
    - **Create:** `references/create-rules.md`.
    - **Add a rule:** `references/add-rule.md`.
    - **Audit:** classify findings with `references/finding-categories.md`, and write the report as in `references/audit-report.md`.
+   - **Every mode:** add optional agent-tool items when the repository signals in `references/tool-recommendations.md` match.
 6. **Stop.** End with the line asking which items to apply.
 
 ### Apply
@@ -62,7 +63,8 @@ Not for linter, formatter, or CI rules, and not for reviewing application code: 
   - pointers or symlinks for each tool;
   - topic rule files and a rules README;
   - repository skills;
-  - deny rules or hooks.
+  - deny rules or hooks;
+  - an "Agent tools" section in `AGENTS.md`.
 
   Then a summary of what changed and what was skipped.
 
@@ -70,7 +72,8 @@ Not for linter, formatter, or CI rules, and not for reviewing application code: 
 
 - **Propose, then stop.** No file is created or changed before the user picks items. A proposal they have not read is not approval.
 - **Apply only what was chosen.** Changes outside the selection turn a reviewable change into a surprise.
-- **Evidence or nothing.** Every fact in a rule comes from the code, a command result, or the user. Propose a new rule only for a real, repeated problem, not as a precaution.
+- **Evidence or nothing.** Every fact in a rule comes from the code, a command result, or the user. Propose a new rule only for a real, repeated problem, not as a precaution. A rule for an agent tool is the exception, and only once the tool is configured.
+- **Never install tools.** Recommend them with evidence; the user installs them.
 - **Never delete what the user has not approved.** History and unfinished work move to working-notes folders.
 - **Never read, print, or change secret values.** Report the location only, and recommend rotating a leaked secret.
 - **Never commit, push, or stage** until the user asks.
@@ -87,5 +90,6 @@ Not for linter, formatter, or CI rules, and not for reviewing application code: 
 | `references/finding-categories.md` | Audit: classifying findings |
 | `references/audit-report.md` | Audit report, and the summary after applying in any mode |
 | `references/apply-changes.md` | Apply, in any mode |
+| `references/tool-recommendations.md` | Every mode: recommending an agent tool or writing its rule |
 | `references/rule-locations.md` | Inventorying by hand, and wiring tools, skills, symlinks, or deny rules |
 | `scripts/audit_rules.py` | Every mode: inventory when proposing, verification after applying |

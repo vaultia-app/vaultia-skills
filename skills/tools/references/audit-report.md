@@ -35,6 +35,9 @@ Scope: <files read, with line counts> · <total lines> lines · Proposed languag
 ## Protection
 ...
 
+## Agent tools
+<optional recommendations from `tool-recommendations.md`, each with its repository signal as evidence>
+
 Choose items to apply (for example "1, 3, 4b", "all recommended"), or "none".
 ```
 

@@ -9,6 +9,7 @@ What it reports (JSON on stdout):
               the Markdown files the root rule files link to (kind "linked")
   findings    mechanical problems, each with a category, file, line, and detail
   protection  whether Claude Code settings deny anything or define hooks
+  mcp_servers the MCP servers the repository configures, by name only
 
 Findings are evidence for the audit, not the whole audit: the agent still
 judges missing rules, conflicts, and writing quality. Path checks are
@@ -29,6 +30,8 @@ import os
 import re
 import sys
 from pathlib import Path
+
+from mcp_servers import mcp_servers
 
 AGENTS_MD_MAX_LINES = 60
 RULE_FILE_MAX_LINES = 100
@@ -351,6 +354,7 @@ def audit(root: Path) -> dict:
         "total_lines": sum(e["lines"] for e in entries),
         "findings": findings,
         "protection": protection(root),
+        "mcp_servers": mcp_servers(root),
     }
 
 

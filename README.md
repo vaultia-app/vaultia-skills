@@ -35,7 +35,7 @@
 | [`product-spec`](skills/product-spec/SKILL.md) | Product requirements documents (PRDs): goals, users, journeys, functional requirements, acceptance criteria, success metrics, scope, rollout | **WHAT / WHY** |
 | [`ui-ux-design`](skills/ui-ux-design/SKILL.md) | Screen maps, user flows, layouts, UI states, accessibility, brand themes, and UI screens using [vaultia-templates](https://github.com/vaultia-app/vaultia-templates) | **LOOK / FEEL** |
 | [`system-design`](skills/system-design/SKILL.md) | Architecture and system design: drivers, components, APIs, data models, NFRs, security, deployment, ADRs | **HOW / CONSTRAINTS** |
-| [`agent-rules`](skills/agent-rules/SKILL.md) | Writes and audits the rules a repository gives AI coding agents (AGENTS.md, CLAUDE.md, Cursor and Copilot rules): creates a first AGENTS.md, adds rules in the right place, and fixes stale or duplicated ones | **KEEP RULES TRUE** |
+| [`agent-rules`](skills/agent-rules/SKILL.md) | Writes and audits the rules a repository gives AI coding agents (AGENTS.md, CLAUDE.md, Cursor and Copilot rules): creates a first AGENTS.md, adds rules in the right place, fixes stale or duplicated ones, and recommends agent tools such as CodeGraph and Context7 | **KEEP RULES TRUE** |
 
 ```text
 Product idea
