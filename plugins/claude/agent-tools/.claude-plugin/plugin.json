@@ -1,7 +1,7 @@
 {
   "name": "agent-tools",
   "displayName": "Agent Tools",
-  "version": "2.0.0",
+  "version": "1.0.3",
   "description": "Write, audit, and restructure the rules a repository gives AI coding agents.",
   "author": {
     "name": "Vaultia",

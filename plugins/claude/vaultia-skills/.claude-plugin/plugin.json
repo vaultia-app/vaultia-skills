@@ -1,7 +1,7 @@
 {
   "name": "vaultia-skills",
   "displayName": "Vaultia",
-  "version": "2.0.0",
+  "version": "1.0.3",
   "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams.",
   "author": {
     "name": "Vaultia",
