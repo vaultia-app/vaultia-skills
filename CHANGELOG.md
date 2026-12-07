@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- Release workflows publish only tags on `main`. The Validate workflow checks bundled templates against `vaultia-templates@main`, so drift fails before a release is tagged. Once a tag exists, the release only warns about drift, so the GitHub release cannot fail after npm has published. Re-releasing an older tag no longer marks it as the latest release, and npm publishing also runs `validate.py`.
+
 ## [1.0.3] - 2026-12-07
 
 ### Changed

@@ -26,6 +26,11 @@ jobs:
           node-version: "24"
       - name: Validate skills
         run: python scripts/validate.py
+      # Catches template drift before a release tag, not after: release.yml
+      # only warns about it once the tag exists.
+      - name: Check bundled templates match vaultia-templates@main
+        if: matrix.python-version == '3.13'
+        run: python scripts/sync_templates.py --check
       - name: Check generated plugins are up to date
         run: python scripts/build_plugins.py --check
       - name: Run tests
