@@ -6,7 +6,7 @@
     "url": "https://github.com/vaultia-app/vaultia-skills"
   },
   "metadata": {
-    "version": "1.0.3"
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -14,7 +14,7 @@
       "displayName": "Agent Tools",
       "source": "./plugins/claude/agent-tools",
       "description": "Write, audit, and restructure the rules a repository gives AI coding agents.",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "category": "developer-tools",
       "keywords": [
         "agents-md",
@@ -29,7 +29,7 @@
       "displayName": "Product Spec",
       "source": "./plugins/claude/product-spec",
       "description": "Create, refine, and review product requirements documents (PRDs) for software products and features.",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "category": "developer-tools",
       "keywords": [
         "requirements",
@@ -44,7 +44,7 @@
       "displayName": "System Design",
       "source": "./plugins/claude/system-design",
       "description": "Create, refine, and review software architecture requirements and system design documents.",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "category": "developer-tools",
       "keywords": [
         "architecture",
@@ -59,7 +59,7 @@
       "displayName": "UI/UX Design",
       "source": "./plugins/claude/ui-ux-design",
       "description": "Design and build user interface screens.",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "category": "developer-tools",
       "keywords": [
         "ui-ux",
@@ -74,7 +74,7 @@
       "displayName": "Vaultia",
       "source": "./plugins/claude/vaultia-skills",
       "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams.",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "category": "developer-tools",
       "keywords": [
         "agents-md",
