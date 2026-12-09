@@ -17,9 +17,9 @@ The Base UI React kit lives in the public `vaultia-templates` repository at `src
 Use this source for both the kit code and its rules:
 
 - Repository: `https://github.com/vaultia-app/vaultia-templates`
-- Commit: `7f87d1eb4b087b4917f4ede62eb46c125a6ac932`
-- Archive: `https://codeload.github.com/vaultia-app/vaultia-templates/tar.gz/7f87d1eb4b087b4917f4ede62eb46c125a6ac932`
-- Archive SHA-256: `0107daa54752745db463dcba247fdc8761ee0c1fab961f2ab330e70c0fbd3f42`
+- Commit: `5183a34898c79d4e043f9eeb940525214ef2506a`
+- Archive: `https://codeload.github.com/vaultia-app/vaultia-templates/tar.gz/5183a34898c79d4e043f9eeb940525214ef2506a`
+- Archive SHA-256: `8e5162746df9f37c1622ad4d423f660a27631f57e3a14d9b88cac90699fb223a`
 
 Download the archive into a temporary directory and verify its SHA-256 before extracting or using its contents. On a mismatch or unavailable source, stop setup and report the problem; do not fall back to a branch, tag, mirror, or latest package. Updating this pin requires reviewing the new kit and updating the digest together.
 
