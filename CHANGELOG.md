@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Changed
 - Refresh the verified Base UI archive pin to vaultia-templates v0.3.0.
 - Release workflows publish only tags on `main`. The Validate workflow checks bundled templates against `vaultia-templates@main`, so drift fails before a release is tagged. Once a tag exists, the release only warns about drift, so the GitHub release cannot fail after npm has published. Re-releasing an older tag no longer marks it as the latest release, and npm publishing also runs `validate.py`.
