@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-16
+
 ### Changed
 - The skill authoring guide adds what goes in a skill (only what the agent does not know, freedom matched to fragility, no human-facing docs), keeps trigger conditions in the description only, asks for realistic trigger prompts and checkable behavior expectations, and adds a loop for improving a skill from real runs against a baseline.
 - `product-spec`, `system-design`, and `ui-ux-design` replace their "When to use" section with "Scope and handoffs", since the body loads only after the skill triggers. `ui-ux-design` names dark mode, density, and typography in its description.
@@ -11,7 +13,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `system-design` gains behavior cases and more realistic and near-miss trigger cases.
 - `scripts/validate.py` rejects human-facing docs at a skill root and warns on a "When to use" body section, reference files not linked from `SKILL.md`, references over 100 lines without `## Contents`, and references over 2,000 words.
 - Every generated plugin folder, plugin zip, and skill zip now includes the MIT `LICENSE`, which the license requires in every copy.
-- `ui-ux-design` pins the UI kit to vaultia-templates `51ba9b5`, which adds the kit's MIT `LICENSE` and `THIRD_PARTY_NOTICES.md` (shadcn/ui notice), and keeps both files when it copies the kit. The kit code is unchanged.
+- `ui-ux-design` pins the UI kit to vaultia-templates v0.3.1 (`09b7320`), which adds the kit's MIT `LICENSE` and `THIRD_PARTY_NOTICES.md` (shadcn/ui notice), and keeps both files when it copies the kit. The kit code is unchanged.
 - `PRIVACY.md` lists the requests the skills make: template files from `raw.githubusercontent.com`, the pinned UI kit archive from `codeload.github.com` (only after the user agrees to install it), and the kit's dependencies from the project's package registry. `TERMS.md` states the license of the templates and UI kit the skills copy into a project.
 
 ## [1.1.1] - 2026-12-16
