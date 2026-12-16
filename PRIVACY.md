@@ -6,7 +6,7 @@ This policy covers the Vaultia Skills plugin for ChatGPT, Codex, and Claude, and
 
 ## What Vaultia collects
 
-Nothing. Vaultia Skills is a set of instructions and template files that run inside the AI assistant you already use. Vaultia operates no server for it, and it sends no analytics, telemetry, or usage data to Vaultia.
+Nothing. Vaultia Skills is a set of instructions and template files that run inside the AI assistant you already use. Vaultia operates no server for it, and it sends no analytics, telemetry, or usage data to Vaultia. Because Vaultia collects no personal data, it shares none, retains none, and has none to delete.
 
 ## What happens to your content
 
