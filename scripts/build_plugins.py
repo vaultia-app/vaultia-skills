@@ -76,6 +76,8 @@ PLUGIN_BRAND_PREFIX = "./assets/brand/"
 
 # Skill content that is not shipped inside plugins or zips.
 EXCLUDED_FROM_DISTRIBUTION = ("tests", "__pycache__", ".DS_Store")
+# The MIT notice must travel with every distributed copy: each plugin and skill zip gets it.
+LICENSE_FILE = REPO_ROOT / "LICENSE"
 
 GENERATED_PATHS = (
     Path("plugins"),
@@ -250,6 +252,8 @@ def build(out: Path, skills_root: Path = validate.SKILLS_DIR, version: str | Non
         for skill_dir in spec["skills"]:
             copy_skill(skill_dir, claude_dir / "skills" / skill_dir.name)
             copy_skill(skill_dir, openai_dir / "skills" / skill_dir.name)
+        for plugin_dir in (claude_dir, openai_dir):
+            shutil.copyfile(LICENSE_FILE, plugin_dir / "LICENSE")
 
     write_json(out / ".claude-plugin" / "marketplace.json", {
         "name": MARKETPLACE_NAME,
@@ -345,6 +349,7 @@ def build_zips(out: Path, skills_root: Path = validate.SKILLS_DIR) -> list[Path]
                 if path.is_dir() or any(part in EXCLUDED_FROM_DISTRIBUTION for part in rel.parts):
                     continue
                 zf.write(path, Path(skill_dir.name) / rel)
+            zf.write(LICENSE_FILE, Path(skill_dir.name) / "LICENSE")
         archives.append(archive)
     return archives
 

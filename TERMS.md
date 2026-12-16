@@ -1,12 +1,14 @@
 # Terms of Service
 
-Last updated: 2026-12-06
+Last updated: 2026-12-16
 
 These terms cover the Vaultia Skills plugin for ChatGPT, Codex, and Claude, and the `@vaultia/skills` npm package ("Vaultia Skills"), published by Vaultia.
 
 ## License
 
 Vaultia Skills is free and open source under the [MIT License](LICENSE). You may use, copy, modify, and share it under that license.
+
+The templates and the UI kit that the skills copy into your project come from [vaultia-templates](https://github.com/vaultia-app/vaultia-templates), also under the MIT License. Parts of the UI kit are adapted from third-party open-source projects; their notices are in the kit's `THIRD_PARTY_NOTICES.md`. Keep the kit's `LICENSE` and `THIRD_PARTY_NOTICES.md` when you copy or share it.
 
 ## Your responsibility
 

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- Every generated plugin folder, plugin zip, and skill zip now includes the MIT `LICENSE`, which the license requires in every copy.
+- `PRIVACY.md` lists the requests the skills make: template files from `raw.githubusercontent.com`, the pinned UI kit archive from `codeload.github.com` (only after the user agrees to install it), and the kit's dependencies from the project's package registry. `TERMS.md` states the license of the templates and UI kit the skills copy into a project.
+
 ## [1.1.1] - 2026-12-16
 
 ### Changed

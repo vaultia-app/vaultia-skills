@@ -244,6 +244,7 @@ class ZipTest(unittest.TestCase):
                 with zipfile.ZipFile(archive) as zf:
                     names = zf.namelist()
                 self.assertIn(f"{archive.stem}/SKILL.md", names)
+                self.assertIn(f"{archive.stem}/LICENSE", names)
                 self.assertTrue(all(n.startswith(f"{archive.stem}/") for n in names))
                 self.assertFalse(any("/tests/" in n for n in names))
 
@@ -268,6 +269,7 @@ class PluginZipTest(unittest.TestCase):
                     self.assertTrue(interface[key].strip(), key)
                 self.assertTrue(interface["defaultPrompt"])
                 self.assertNotIn("plugin.json", names)
+                self.assertIn("LICENSE", names)
                 self.assertTrue(any(n.startswith("skills/") and n.endswith("/SKILL.md") for n in names))
                 logo = manifest["interface"]["logo"].removeprefix("./")
                 self.assertIn(logo, names)
