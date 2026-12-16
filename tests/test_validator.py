@@ -111,6 +111,45 @@ class ValidateSkillTest(unittest.TestCase):
         md = "---\nname: sample-skill\ndescription: Something.\n---\n"
         self.assertIn("SKILL.md body is empty", self.errors("sample-skill", md))
 
+    def warnings(self, dirname: str, skill_md: str, files: dict[str, str] | None = None) -> list[str]:
+        return validate.validate_skill(make_skill(self.root, dirname, skill_md, files)).warnings
+
+    def test_readme_in_skill_folder_is_an_error(self) -> None:
+        errors = self.errors("sample-skill", VALID, {"references/guide.md": "x", "README.md": "x"})
+        self.assertTrue(any("README.md does not belong" in e for e in errors))
+
+    def test_readme_inside_assets_is_allowed(self) -> None:
+        files = {"references/guide.md": "x", "assets/starter/README.md": "x"}
+        self.assertEqual(self.errors("sample-skill", VALID, files), [])
+
+    def test_when_to_use_section_warns(self) -> None:
+        md = VALID + "\n## When to use\n\n- Testing.\n"
+        warnings = self.warnings("sample-skill", md, {"references/guide.md": "x"})
+        self.assertTrue(any("'When to use'" in w for w in warnings))
+
+    def test_long_reference_needs_contents(self) -> None:
+        long_text = "# Guide\n\n" + "## Part\n\nline\n" * 40
+        warnings = self.warnings("sample-skill", VALID, {"references/guide.md": long_text})
+        self.assertTrue(any("'## Contents'" in w for w in warnings))
+        with_toc = "# Guide\n\n## Contents\n\n- Part\n\n" + "## Part\n\nline\n" * 40
+        md = VALID.replace("name: sample-skill", "name: toc-skill")
+        self.assertEqual(self.warnings("toc-skill", md, {"references/guide.md": with_toc}), [])
+
+    def test_long_template_needs_no_contents(self) -> None:
+        files = {"references/guide.md": "x", "references/report-template.md": "line\n" * 150}
+        md = VALID + "Fill in `references/report-template.md`.\n"
+        self.assertEqual(self.warnings("sample-skill", md, files), [])
+
+    def test_unlinked_reference_warns(self) -> None:
+        files = {"references/guide.md": "x", "references/orphan.md": "x"}
+        warnings = self.warnings("sample-skill", VALID, files)
+        self.assertEqual(warnings, ["references/orphan.md is not linked from SKILL.md; name it in the step that needs it"])
+
+    def test_reference_word_limit_warns(self) -> None:
+        files = {"references/guide.md": "word " * 2100}
+        warnings = self.warnings("sample-skill", VALID, files)
+        self.assertTrue(any("2100 words" in w for w in warnings))
+
     def test_quoted_and_nested_frontmatter(self) -> None:
         md = VALID.replace(
             "name: sample-skill",

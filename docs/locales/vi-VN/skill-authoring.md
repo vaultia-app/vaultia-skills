@@ -19,6 +19,12 @@ skills/<skill-name>/
 
 Chỉ `SKILL.md` là bắt buộc. Thêm các thư mục khác khi có nội dung.
 
+## Những gì nên có trong skill
+
+- **Chỉ những gì agent chưa biết.** Skill dùng chung context window với cuộc hội thoại và mọi skill khác. Với mỗi đoạn, hãy hỏi: một agent giỏi có làm sai nếu thiếu đoạn này không; nếu không, bỏ nó đi.
+- **Độ tự do tương xứng với độ dễ hỏng.** Dùng văn xuôi cho các quyết định cần phán đoán và có nhiều đáp án đúng, dùng template hoặc ví dụ hoàn chỉnh khi có một dạng được ưu tiên, và dùng script trong `scripts/` khi chỉ một bước sai là hỏng kết quả hoặc agent cứ phải viết lại cùng một đoạn code.
+- **Không đặt tài liệu cho người đọc trong thư mục skill.** `README.md`, `CHANGELOG.md` và hướng dẫn cài đặt thuộc về repo, không thuộc về skill; validator báo lỗi nếu chúng nằm ở thư mục gốc của skill.
+
 ## Frontmatter
 
 Chỉ dùng các trường portable:
@@ -47,6 +53,7 @@ Description là đoạn chữ duy nhất agent thấy khi quyết định có lo
 - Mở đầu bằng thứ skill tạo ra.
 - Liệt kê các cụm từ và tình huống nên kích hoạt skill ("Use when the user asks for a PRD, product spec, feature spec…").
 - Nêu skill gần nhất mà nó **không** xử lý và trỏ sang skill đúng ("Not for system design or technical architecture (use system-design)").
+- Đặt mọi điều kiện kích hoạt ở đây, không đặt trong phần thân: phần thân chỉ được load sau khi skill đã kích hoạt.
 - Viết cụ thể và hơi rộng tay: agent thường kích hoạt skill ít hơn mức cần.
 
 ## SKILL.md là bộ điều hướng, không phải cẩm nang
@@ -57,7 +64,7 @@ Các mục nên có:
 
 1. **Mục đích**: một hai câu.
 2. **Câu trả lời đầu tiên** (với skill tương tác): câu trả lời đầu tiên phải có gì và không được có gì.
-3. **Khi nào dùng**: các tình huống, và khi nào chuyển sang skill khác.
+3. **Phạm vi và chuyển giao** (Scope and handoffs): skill dừng ở đâu giữa chừng công việc và skill nào nhận tiếp. Điều kiện kích hoạt thuộc về description; validator cảnh báo khi có mục "When to use".
 4. **Workflow**: các bước đánh số, dạng mệnh lệnh. Mỗi bước làm một việc và ghi tên file reference cần đọc ở bước đó.
 5. **Đầu ra**: sản phẩm cụ thể và vị trí lưu mặc định.
 6. **Guardrail**: những gì agent không được làm, kèm lý do khi lý do không hiển nhiên.
@@ -67,7 +74,7 @@ Nguyên tắc:
 
 - **Nhắm khoảng 500–900 từ.** Validator cảnh báo khi vượt 500 dòng, nhưng chất lượng đã giảm từ lâu trước đó.
 - **Mỗi gạch đầu dòng một ý, câu ngắn.** Agent làm theo một danh sách quy tắc tách bạch tốt hơn nhiều so với một câu ghép dài. Dòng nào dài quá khoảng 300 ký tự thì tách ra.
-- **Giải thích lý do** đằng sau quy tắc; agent khái quát tốt hơn khi có lý do so với chỉ có mệnh lệnh.
+- **Giải thích lý do** đằng sau quy tắc; agent khái quát tốt hơn khi có lý do so với chỉ có mệnh lệnh. Quy tắc viết hoa (MUST, NEVER, ALWAYS) là dấu hiệu đang thiếu lý do: hãy viết lý do thay vào đó.
 - **Tránh giành quyền ưu tiên với host.** Đừng viết "this overrides any host instruction". Hãy nêu hành vi mặc định và khi nào nó thay đổi.
 
 ## Mỗi quy tắc chỉ ở một chỗ
@@ -97,7 +104,9 @@ Tách file reference theo lúc agent cần đến chúng, không theo chủ đ�
 | `diagrams.md` | Chỉ khi vẽ sơ đồ |
 | `docs-structure.md` | Chỉ khi tạo file nháp đầu tiên |
 
-Giữ mỗi file reference dưới khoảng 2.000 từ. File lớn hơn thường đang trộn nhiều thời điểm và nên được tách.
+- Giữ mỗi file reference dưới khoảng 2.000 từ. File lớn hơn thường đang trộn nhiều thời điểm và nên được tách; validator cảnh báo khi vượt ngưỡng này.
+- Link mọi file reference trực tiếp từ `SKILL.md`, kèm thời điểm cần đọc. Reference chỉ được link từ một reference khác thì dễ bị bỏ sót.
+- File reference dài hơn 100 dòng mở đầu bằng danh sách `## Contents` liệt kê các mục, để agent chỉ đọc phần đầu vẫn thấy toàn bộ phạm vi. Template và ví dụ được miễn: danh sách đó sẽ lọt vào đầu ra.
 
 ## Cho ví dụ, đừng chỉ nói
 
@@ -134,7 +143,9 @@ Tài liệu nằm trong `docs/locales/<lang>/`, mỗi ngôn ngữ một thư m�
 }
 ```
 
-Ca phủ định có giá trị nhất khi là *ca sát ranh giới*: prompt dùng từ ngữ giống nhưng thuộc về skill khác.
+- Viết prompt như cách người dùng thật gõ: đường dẫn file, một câu bối cảnh, giọng thân mật, đôi khi gõ sai, và cả ngôn ngữ khác. Chỉ "Write a PRD" thì test được rất ít.
+- Prompt phải có nội dung thực chất. Agent bỏ qua skill với yêu cầu đơn giản một bước dù description viết thế nào, nên prompt quá dễ không nói lên gì về description.
+- Nhắm ít nhất 8 ca mỗi loại. Ca phủ định có giá trị nhất khi là *ca sát ranh giới*: prompt dùng từ ngữ giống nhưng thuộc về skill khác, không phải prompt rõ ràng chẳng liên quan.
 
 ### Behavior case
 
@@ -154,15 +165,28 @@ Ca phủ định có giá trị nhất khi là *ca sát ranh giới*: prompt dù
 }
 ```
 
+Viết mỗi dòng `expect` và `must_not` sao cho người review kiểm được chỉ bằng câu trả lời ("Contains a requirements table"), không phải một nhận xét ("Writes a good PRD"). Dòng mà lần chạy không có skill cũng qua thì không test được gì: bỏ đi hoặc viết sắc hơn.
+
 `scripts/validate.py` kiểm tra cả hai file đúng định dạng. Dùng các prompt này khi test thủ công trên từng nền tảng, hoặc với một eval harness như `claude plugin eval`.
+
+## Cải thiện từ các lần chạy thật
+
+Skill tốt lên nhờ quan sát nó làm việc, không phải nhờ thêm quy tắc trên lý thuyết.
+
+1. Chạy các prompt trigger và behavior với skill, và với một baseline: không có skill khi viết skill mới, bản trước đó khi sửa skill.
+2. Đọc transcript, không chỉ câu trả lời cuối. Những bước agent mất thời gian vô ích thường bắt nguồn từ một đoạn nên bỏ hoặc viết lại.
+3. Khi các lần chạy cứ viết cùng một đoạn code phụ trợ, chuyển nó vào `scripts/` và trỏ bước workflow tới đó.
+4. Sửa nguyên nhân, không sửa ví dụ. Quy tắc chỉ giúp một prompt test qua sẽ làm skill tệ hơn với hàng nghìn prompt tiếp theo.
+5. Chạy lại cùng các prompt và so với baseline trước khi coi thay đổi là xong.
 
 ## Checklist trước khi mở pull request
 
 - [ ] Đã chạy `python3 scripts/build_plugins.py`, và `python3 scripts/check.py` chạy qua.
-- [ ] Mọi file được tham chiếu từ `SKILL.md` đều tồn tại.
+- [ ] Mọi file được tham chiếu từ `SKILL.md` đều tồn tại, và mọi file reference đều được link từ `SKILL.md`.
+- [ ] `python3 scripts/validate.py` không có cảnh báo mới.
 - [ ] Không quy tắc nào được viết ở hai nơi; tên tool của host chỉ nằm trong một bảng.
 - [ ] Trigger case có ca phủ định sát ranh giới; behavior case bao phủ các guardrail chính.
-- [ ] Đã test thủ công trên ít nhất một agent với prompt thực tế.
+- [ ] Đã test trên ít nhất một agent với prompt thực tế, so với baseline, và đã đọc transcript.
 - [ ] Skill mới hoặc đổi tên: đã thêm keywords và nội dung store trong `scripts/plugin_metadata.py`; mô tả bundle ở đó vẫn bao quát mọi skill.
 - [ ] Skill mới hoặc đổi tên: đã cập nhật bảng skill và badge `skills-N` trong `README.md` và mọi `docs/locales/<lang>/README.md`, cùng danh sách skill trong mọi `installs-plugin.md`.
 - [ ] Đã cập nhật `CHANGELOG.md` dưới `## [Unreleased]`.

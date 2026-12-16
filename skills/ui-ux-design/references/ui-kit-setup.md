@@ -17,9 +17,9 @@ The Base UI React kit lives in the public `vaultia-templates` repository at `src
 Use this source for both the kit code and its rules:
 
 - Repository: `https://github.com/vaultia-app/vaultia-templates`
-- Commit: `5183a34898c79d4e043f9eeb940525214ef2506a`
-- Archive: `https://codeload.github.com/vaultia-app/vaultia-templates/tar.gz/5183a34898c79d4e043f9eeb940525214ef2506a`
-- Archive SHA-256: `8e5162746df9f37c1622ad4d423f660a27631f57e3a14d9b88cac90699fb223a`
+- Commit: `51ba9b58e2a388fc603a66480c714724b8d4ebf2`
+- Archive: `https://codeload.github.com/vaultia-app/vaultia-templates/tar.gz/51ba9b58e2a388fc603a66480c714724b8d4ebf2`
+- Archive SHA-256: `fe32f6bbeac0a0bf331926537d33ca4c194e3f4282902d42cd0a605f69c7f8af`
 
 Download the archive into a temporary directory and verify its SHA-256 before extracting or using its contents. On a mismatch or unavailable source, stop setup and report the problem; do not fall back to a branch, tag, mirror, or latest package. Updating this pin requires reviewing the new kit and updating the digest together.
 
@@ -34,7 +34,7 @@ Before writing UI code, read the kit's `AGENTS.md`:
 
 Only after the user agreed to install (above).
 
-1. **Copy the kit** from `src/frontend/base-ui-react-kit` in the verified archive into a new `packages/ui` directory (monorepo). Inspect the kit's package manifest and scripts before running its code. If `packages/ui` already exists, return to the decision table above. If download or extraction is unavailable, stop setup and ask the user to provide the pinned archive for verification; do not rewrite the kit from memory.
+1. **Copy the kit** from `src/frontend/base-ui-react-kit` in the verified archive into a new `packages/ui` directory (monorepo). Keep its `LICENSE` and `THIRD_PARTY_NOTICES.md`: the kit's MIT license and the notices for the shadcn/ui code it adapts must stay with every copy. Inspect the kit's package manifest and scripts before running its code. If `packages/ui` already exists, return to the decision table above. If download or extraction is unavailable, stop setup and ask the user to provide the pinned archive for verification; do not rewrite the kit from memory.
 2. **Package name.** Keep `@workspace/ui`, or rename it to the project scope (for example `@acme/ui`) by replacing `@workspace/ui` across `packages/ui` and the app.
 3. **TypeScript config.** If the monorepo has a shared tsconfig, make `packages/ui/tsconfig.json` extend it and keep its `paths`.
 4. **Dependencies.** Add `"@workspace/ui": "workspace:*"` to the app. Make sure the app has `tailwindcss` v4, `@tailwindcss/postcss` (or the Vite plugin), and `tw-animate-css`. Reuse the project's locked versions where compatible; resolve new dependencies to exact versions and retain the resulting lockfile. Review lifecycle scripts before allowing them to execute. Install with the project's package manager.

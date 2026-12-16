@@ -8,6 +8,15 @@ Propose → Visualize → Draft vN → Decide → Update to vN+1 → … → v1.
 
 Related files: `asking-decisions.md` (how to ask and how to handle answers) and `diagrams.md` (how to draw).
 
+## Contents
+
+- Starting point
+- The turn
+- Which decision next
+- Decision agenda and when to stop
+- Versioned drafts
+- Finishing
+
 ## Starting point
 
 | Input | First turn |
