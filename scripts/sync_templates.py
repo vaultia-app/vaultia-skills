@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Sync the bundled template copies from the vaultia-templates repository.
 
-Skills read their templates live from vaultia-templates@main and fall back to a
-copy bundled in the skill. This script refreshes those bundled copies so the
-fallback matches main.
+Skills use the template copies bundled with them and never download templates
+at run time. This script refreshes those copies from vaultia-templates@main
+during development and before a release; CI checks they still match.
 
   BUNDLES maps a template ID (its path under src/ in vaultia-templates) to the
   folder in this repository that holds its bundled copy.

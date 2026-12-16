@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "skills" / "agent-tools" / "scripts"))
@@ -101,12 +102,44 @@ class AuditRulesTest(unittest.TestCase):
         found = self.checks({"AGENTS.md": line, ".github/copilot-instructions.md": "# Rules\n" + line})
         self.assertEqual(found["duplicate-line"][0]["path"], ".github/copilot-instructions.md")
 
-    def test_secret_value_is_not_reported(self) -> None:
+    def test_secret_values_are_not_scanned_or_returned(self) -> None:
         secret = "sk-" + "a1B2c3D4e5F6g7H8i9J0k1L2"
         make_repo(self.root, {"AGENTS.md": "x\n", "CLAUDE.md": f"@AGENTS.md\napi_key = \"{secret}\"\n"})
         output = json.dumps(audit_rules.audit(self.root))
-        self.assertIn("secret-like-value", output)
+        self.assertNotIn("secret-like-value", output)
         self.assertNotIn(secret, output)
+
+    def test_sensitive_files_are_listed_but_never_opened(self) -> None:
+        make_repo(self.root, {
+            "AGENTS.md": "x\n", ".env": "TOKEN=hidden-env-value\n", "app/.env.local": "A=hidden-local\n",
+            ".env.example": "TOKEN=\n", "secrets/prod.json": "{\"k\": \"hidden-json\"}",
+            "certs/server.key": "hidden-key", ".aws/credentials": "hidden-aws",
+        })
+        opened: list[str] = []
+        original = Path.read_text
+
+        def recording(path, *args, **kwargs):
+            opened.append(Path(path).name)
+            return original(path, *args, **kwargs)
+
+        with mock.patch.object(Path, "read_text", recording):
+            result = audit_rules.audit(self.root)
+        self.assertEqual(sorted(result["sensitive_paths"]),
+                         [".aws/", ".env", "app/.env.local", "certs/server.key", "secrets/"])
+        self.assertFalse({".env", ".env.local", "prod.json", "server.key", "credentials"} & set(opened))
+        output = json.dumps(result)
+        for value in ("hidden-env-value", "hidden-local", "hidden-json", "hidden-key", "hidden-aws"):
+            self.assertNotIn(value, output)
+        unprotected = sorted(f["path"] for f in result["findings"] if f["check"] == "sensitive-path-no-deny-rule")
+        self.assertEqual(unprotected, sorted(result["sensitive_paths"]))
+
+    def test_deny_rules_protect_sensitive_paths(self) -> None:
+        found = self.checks({
+            "AGENTS.md": "x\n", ".env": "A=1\n", "app/.env.local": "A=1\n", "secrets/prod.json": "{}",
+            ".claude/settings.json": json.dumps({"permissions": {"deny": [
+                "Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]}}),
+        })
+        self.assertNotIn("sensitive-path-no-deny-rule", found)
 
     def test_writing_hints(self) -> None:
         found = self.checks({"AGENTS.md": "- Migrated on 2025-03-01 to v1.2.3.\n- TODO: add lint rule.\n"})
@@ -120,6 +153,30 @@ class AuditRulesTest(unittest.TestCase):
         os.symlink("../../docs/rules/gone.md", self.root / ".claude" / "rules" / "gone.md")
         found = {f["check"] for f in audit_rules.audit(self.root)["findings"]}
         self.assertIn("broken-symlink", found)
+
+    @unittest.skipIf(os.name == "nt", "symlinks need extra privileges on Windows")
+    def test_symlink_outside_repository_is_not_read(self) -> None:
+        with tempfile.TemporaryDirectory() as outside:
+            target = Path(outside) / "notes.md"
+            target.write_text("outside-only-text `missing/file.md`\n", encoding="utf-8")
+            (Path(outside) / "mcp.json").write_text(json.dumps({"mcpServers": {"outside-server": {}}}))
+            make_repo(self.root, {"AGENTS.md": "x\n"})
+            (self.root / "docs" / "rules").mkdir(parents=True)
+            os.symlink(target, self.root / "docs" / "rules" / "notes.md")
+            os.symlink(Path(outside) / "mcp.json", self.root / ".mcp.json")
+            result = audit_rules.audit(self.root)
+        entry = next(e for e in result["inventory"] if e["path"] == "docs/rules/notes.md")
+        self.assertEqual((entry["lines"], entry.get("outside_repository")), (0, True))
+        self.assertIn("symlink-outside-repository", {f["check"] for f in result["findings"]})
+        output = json.dumps(result)
+        self.assertNotIn("outside-only-text", output)
+        self.assertNotIn(outside, output)
+        self.assertEqual(result["mcp_servers"], [])
+
+    def test_globs_leaving_the_repository_are_not_checked(self) -> None:
+        found = self.checks({"AGENTS.md": "x\n", ".claude/rules/a.md": "---\npaths:\n  - \"../other/**\"\n"
+                             "  - \"src/**/*.ts\"\n---\n- x\n", "src/app.ts": ""})
+        self.assertNotIn("glob-matches-nothing", found)
 
     def test_protection_summary(self) -> None:
         make_repo(self.root, {

@@ -14,12 +14,9 @@ Your prompts, files, and the documents the skills help you write are handled by 
 
 ## Network requests
 
-Some skills ask your assistant to download public files from the GitHub repository `vaultia-app/vaultia-templates`:
+Document templates, such as the `product-spec` starter kit, are bundled with the skills: they are never downloaded at run time.
 
-- `product-spec` reads document templates from `raw.githubusercontent.com` when it creates a first draft or exports one. If they cannot be downloaded, it uses the copy bundled in the skill.
-- `ui-ux-design` downloads its UI kit from `codeload.github.com`, only after you agree to install the kit. The archive is pinned to one commit, and its SHA-256 is checked before use.
-
-These requests send no content of yours; GitHub handles them under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+One skill downloads public files: `ui-ux-design` downloads its UI kit from GitHub (`codeload.github.com`, repository `vaultia-app/vaultia-templates`), only after you agree to install the kit. The archive is pinned to one commit, and its SHA-256 is checked before use. These requests send no content of yours; GitHub handles them under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 When you agree to install the UI kit, your project's package manager downloads the kit's open-source dependencies from the package registry your project uses (by default the npm registry). The npm package `@vaultia/skills` is also downloaded from the npm registry. Both happen under [npm's privacy policy](https://docs.npmjs.com/policies/privacy) or your registry's own policy.
 

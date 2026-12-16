@@ -34,8 +34,9 @@ Not for linter, formatter, or CI rules, and not for reviewing application code: 
 ### Propose
 
 1. **Inventory.** Run `scripts/audit_rules.py` on the repository root.
-   - It lists every agent-facing file with line counts, and checks paths, links, symlinks, globs, sizes, duplicates, and secret-like values.
-   - It reports existing deny rules and hooks.
+   - It lists every agent-facing file with line counts, and checks paths, links, symlinks, globs, sizes, and duplicates.
+   - It reports existing deny rules and hooks, and the files and folders that usually hold credentials (`.env`, keys, `secrets/`) that no deny rule covers.
+   - It never opens those files, never reads outside the repository (symlinks included), and never returns configuration values.
 
    If it cannot run, inventory by hand with `references/rule-locations.md`, plus `README*`, `CONTRIBUTING*`, `docs/`, and prescriptive header comments in code.
 2. **Read** everything in the inventory, including settings files, repository skills, and the docs the root rule files link to (kind `linked`).
@@ -75,7 +76,7 @@ Not for linter, formatter, or CI rules, and not for reviewing application code: 
 - **Evidence or nothing.** Every fact in a rule comes from the code, a command result, or the user. Propose a new rule only for a real, repeated problem, not as a precaution. A rule for an agent tool is the exception, and only once the tool is configured.
 - **Never install tools.** Recommend them with evidence; the user installs them.
 - **Never delete what the user has not approved.** History and unfinished work move to working-notes folders.
-- **Never read, print, or change secret values.** Report the location only, and recommend rotating a leaked secret.
+- **Never read, print, or change secret values.** Do not open files that usually hold credentials, even to check them: the script reports their paths. If a credential turns up in a file you are reading, report its location only and recommend rotating it.
 - **Never commit, push, or stage** until the user asks.
 - **Keep the repository's conventions.** If it already has a home for topic rules or notes, use it instead of the default paths.
 - **Pointers, not copies.** Connect each tool to `AGENTS.md` by pointer or symlink, so there is one source.

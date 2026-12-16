@@ -89,9 +89,9 @@ A rule written in two places will eventually say two different things.
 
 Document templates that a skill writes into the user's project (for example the `docs/` starter kit) live in the public [vaultia-templates](https://github.com/vaultia-app/vaultia-templates) repository, not in this one. Change them there.
 
-- The skill reads the template live from `vaultia-templates@main`, so every installed version gets the latest one. It keeps a bundled copy in `assets/` and uses it only when the live copy cannot be fetched. The reference that tells the agent how to fetch it (for `product-spec`: `references/docs-structure.md`) says when to fetch, which files must be present, and to never mix the two sources.
-- The bundled copy is generated: never edit it by hand. Refresh it with `python3 scripts/sync_templates.py`; a new template gets a line in `BUNDLES` in that script.
-- Because old skill versions read `main` too, template changes follow the compatibility rules in the vaultia-templates `README.md`.
+- The skill uses the copy bundled in `assets/` and never downloads templates at run time, so each release ships the exact templates it was reviewed with. A template change reaches users in the next skill release.
+- The bundled copy is generated: never edit it by hand. Refresh it with `python3 scripts/sync_templates.py` during development and before a release; CI fails when it differs from `vaultia-templates@main`. A new template gets a line in `BUNDLES` in that script.
+- Skill versions up to 1.1.2 read `main` at run time, so template changes still follow the compatibility rules in the vaultia-templates `README.md`.
 
 ## Split references by when they are needed
 

@@ -89,9 +89,9 @@ Quy tắc viết ở hai nơi sớm muộn sẽ nói hai điều khác nhau.
 
 Các template tài liệu mà skill ghi vào project của người dùng (ví dụ bộ khung `docs/`) nằm ở repo public [vaultia-templates](https://github.com/vaultia-app/vaultia-templates), không nằm trong repo này. Muốn sửa thì sửa ở đó.
 
-- Skill đọc template trực tiếp từ `vaultia-templates@main`, nên mọi phiên bản đã cài đều dùng bản mới nhất. Skill giữ một bản copy đi kèm trong `assets/` và chỉ dùng nó khi không lấy được bản trực tiếp. File reference hướng dẫn agent cách lấy template (với `product-spec` là `references/docs-structure.md`) nói rõ khi nào cần lấy, file nào bắt buộc phải có, và không bao giờ trộn file từ hai nguồn.
-- Bản copy đi kèm là file sinh tự động, không sửa tay. Cập nhật bằng `python3 scripts/sync_templates.py`; template mới thì thêm một dòng vào `BUNDLES` trong script đó.
-- Vì skill bản cũ cũng đọc `main`, mọi thay đổi template phải theo quy tắc tương thích trong `README.md` của vaultia-templates.
+- Skill dùng bản copy đi kèm trong `assets/` và không bao giờ tải template lúc chạy, nên mỗi bản phát hành mang đúng bộ template đã được review cùng nó. Thay đổi template đến tay người dùng ở bản phát hành skill tiếp theo.
+- Bản copy đi kèm là file sinh tự động, không sửa tay. Cập nhật bằng `python3 scripts/sync_templates.py` trong lúc phát triển và trước khi phát hành; CI báo lỗi khi nó khác `vaultia-templates@main`. Template mới thì thêm một dòng vào `BUNDLES` trong script đó.
+- Skill từ bản 1.1.2 trở về trước đọc `main` lúc chạy, nên mọi thay đổi template vẫn phải theo quy tắc tương thích trong `README.md` của vaultia-templates.
 
 ## Tách reference theo thời điểm cần dùng
 
