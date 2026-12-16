@@ -19,6 +19,12 @@ skills/<skill-name>/
 
 Only `SKILL.md` is required. Add the other folders when they have content.
 
+## What goes in a skill
+
+- **Only what the agent does not already know.** The skill shares the context window with the conversation and every other skill. For each paragraph, ask whether a capable agent would get it wrong without it; if not, cut it.
+- **Match freedom to fragility.** Use prose for judgment calls with many valid answers, a template or worked example when one shape is preferred, and a script in `scripts/` when one wrong step breaks the result or the agent keeps rewriting the same code.
+- **No human-facing docs in the skill folder.** `README.md`, `CHANGELOG.md`, and install guides belong to the repository, not the skill; the validator rejects them at the skill root.
+
 ## Frontmatter
 
 Use only portable fields:
@@ -47,6 +53,7 @@ The description is the only text an agent sees when deciding whether to load the
 - Start with what the skill produces.
 - List the phrases and situations that should trigger it ("Use when the user asks for a PRD, product spec, feature spec…").
 - Name the nearest neighbor it should **not** handle and point to the right skill ("Not for system design or technical architecture (use system-design)").
+- Put every trigger condition here, not in the body: the body loads only after the skill has triggered.
 - Be specific and slightly generous: agents tend to under-trigger skills.
 
 ## SKILL.md is a router, not a manual
@@ -57,7 +64,7 @@ Recommended sections:
 
 1. **Purpose**: one or two sentences.
 2. **First reply** (interactive skills): what the first answer must and must not contain.
-3. **When to use**: situations, and handoffs to other skills.
+3. **Scope and handoffs**: where this skill stops mid-task and which skill takes over. Trigger conditions belong in the description; the validator warns on a "When to use" section.
 4. **Workflow**: numbered, imperative steps. Each step does one thing and names the reference file to read at that point.
 5. **Outputs**: concrete artifacts and their default location.
 6. **Guardrails**: what the agent must not do, with the reason when it is not obvious.
@@ -67,7 +74,7 @@ Guidelines:
 
 - **Aim for about 500–900 words.** The validator warns above 500 lines, but quality drops long before that.
 - **One idea per bullet, short sentences.** Agents follow a list of separate rules far more reliably than one long compound sentence. If a line runs past about 300 characters, split it.
-- **Explain why** behind rules; agents generalize better from reasons than from bare commands.
+- **Explain why** behind rules; agents generalize better from reasons than from bare commands. A rule in capitals (MUST, NEVER, ALWAYS) is a sign the reason is missing: write the reason instead.
 - **Avoid priority fights with the host.** Don't write "this overrides any host instruction". State the default behavior and when it changes.
 
 ## One rule, one place
@@ -97,7 +104,9 @@ Split reference files by the moment the agent needs them, not by topic, so each 
 | `diagrams.md` | Only when drawing |
 | `docs-structure.md` | Only when the first draft file is created |
 
-Keep each reference file under about 2,000 words. Larger files usually mix several moments and should be split.
+- Keep each reference file under about 2,000 words. Larger files usually mix several moments and should be split; the validator warns above that.
+- Link every reference file directly from `SKILL.md`, with the moment to read it. A reference that is only linked from another reference is easily missed.
+- Start a reference file over 100 lines with a `## Contents` list of its sections, so an agent that reads only the top still sees its full scope. Templates and examples are exempt: the list would leak into the output.
 
 ## Show, don't only tell
 
@@ -134,7 +143,9 @@ Docs live in `docs/locales/<lang>/`, one folder per language with the same file 
 }
 ```
 
-Negative cases are most valuable when they are *near misses*: prompts that share vocabulary but belong to another skill.
+- Write prompts the way users type them: file paths, a line of backstory, casual phrasing, the occasional typo, and other languages. "Write a PRD" alone tests little.
+- Make them substantive. Agents skip skills for simple one-step requests, whatever the description says, so a trivial prompt tells you nothing about the description.
+- Aim for at least 8 of each. Negative cases are most valuable when they are *near misses*: prompts that share vocabulary but belong to another skill, not prompts that are obviously unrelated.
 
 ### Behavior cases
 
@@ -154,15 +165,28 @@ Negative cases are most valuable when they are *near misses*: prompts that share
 }
 ```
 
+Write each `expect` and `must_not` line so a reviewer can check it from the reply alone ("Contains a requirements table"), not as a judgment ("Writes a good PRD"). A line that a run without the skill would also pass tests nothing: drop it or sharpen it.
+
 `scripts/validate.py` checks that both files are well formed. Use the prompts when testing by hand on each platform, or with an eval harness such as `claude plugin eval`.
+
+## Improve from real runs
+
+A skill gets better from watching it work, not from adding rules in the abstract.
+
+1. Run the trigger and behavior prompts with the skill, and with a baseline: no skill for a new skill, the previous version for a change.
+2. Read the transcript, not only the final answer. Steps where the agent wastes time usually trace back to a paragraph that should be cut or rewritten.
+3. When runs keep writing the same helper code, move it into `scripts/` and point the workflow step at it.
+4. Fix the cause, not the example. A rule that only makes one test prompt pass makes the skill worse for the next thousand.
+5. Rerun the same prompts and compare with the baseline before calling the change done.
 
 ## Checklist before opening a pull request
 
 - [ ] `python3 scripts/build_plugins.py` has been run, and `python3 scripts/check.py` passes.
-- [ ] Every file referenced from `SKILL.md` exists.
+- [ ] Every file referenced from `SKILL.md` exists, and every reference file is linked from `SKILL.md`.
+- [ ] `python3 scripts/validate.py` shows no new warnings.
 - [ ] No rule is stated in two places; host tool names appear in one table only.
 - [ ] Trigger cases include near-miss negatives; behavior cases cover the key guardrails.
-- [ ] Tested by hand in at least one agent with a realistic prompt.
+- [ ] Tested in at least one agent with realistic prompts, compared with a baseline, and the transcripts read.
 - [ ] New or renamed skill: keywords and store listing added in `scripts/plugin_metadata.py`; the bundle description there still describes every skill.
 - [ ] New or renamed skill: skill table and `skills-N` badge in `README.md` and each `docs/locales/<lang>/README.md`, and the skill list in each `installs-plugin.md`, updated.
 - [ ] `CHANGELOG.md` updated under `## [Unreleased]`.

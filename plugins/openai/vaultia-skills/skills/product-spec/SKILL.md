@@ -19,12 +19,7 @@ A PRD is built with the user, not handed over in one shot. A long document built
 - Do not create the PRD file until the intake is answered; then follow `references/docs-structure.md` for where it goes.
 - Use **fast mode** only when the user explicitly asks to skip questions ("just write it", "draft now without asking"), or when the input already confirms all essentials: problem, users, goal, MVP scope, metric, and constraints.
 
-## When to use
-
-- Writing a new PRD or feature spec from an idea, notes, a ticket, or a conversation.
-- Refining or extending an existing requirements document.
-- Reviewing a PRD for gaps, ambiguity, or untestable requirements.
-- Producing user stories and acceptance criteria for a defined scope.
+## Scope and handoffs
 
 The PRD includes a **conceptual** domain model: business objects, relationships, lifecycles, and business rules with worked examples. Database-level design (tables, columns, keys, storage), APIs, and system design belong to `system-design`; hand off once the WHAT/WHY is stable. If the user asks for an ERD here, give the conceptual one and offer the handoff for the physical one.
 
@@ -38,7 +33,7 @@ The PRD includes a **conceptual** domain model: business objects, relationships,
 6. **Complete the document.** Each feature subsection follows the starter kit's `03-functional-specs/_template.md` (the bundled one is `assets/docs-starter/03-functional-specs/_template.md`); update the shared sections it depends on (feature list, domain model, business rules, decisions, open questions) as listed in `references/docs-structure.md`. Extend the existing draft and keep its version history. Omit sections that do not apply; keep the order. `references/example-feature-spec.md` shows the expected depth.
 7. **Write acceptance criteria** for each functional requirement, following `references/acceptance-criteria.md`.
 8. **Quality check** with `references/quality-checklist.md`. Fix what you can; list the rest as open questions.
-9. **Scope checklist.** Let the user tick what ships in this release and check the dependencies of the selection, as in *Scope checklist* in `references/collaborative-loop.md` (fast mode: tick the recommended set and do not ask). Then ask the user to approve v1.0.
+9. **Scope checklist.** Let the user tick what ships in this release and check the dependencies of the selection, as in `references/scope-checklist.md` (fast mode: tick the recommended set and do not ask). Then ask the user to approve v1.0.
 10. **Deliver v1.0** as in *Delivering v1.0* in `references/docs-structure.md`: return the single file in the chat, summarize key decisions, top assumptions, and blocking open questions, then offer: keep the single file, export to the `docs/` template (zip), hand off to `system-design`, or add the next feature. This choice ends every mode, fast mode included; never create the export or a zip unless the user picks it.
 
 ## Outputs
@@ -67,9 +62,10 @@ The PRD includes a **conceptual** domain model: business objects, relationships,
 
 | File | Read when |
 |---|---|
-| `references/collaborative-loop.md` | Guided mode: intake, turn shape, decision agenda, stop rules, versioned drafts, scope checklist before v1.0 |
+| `references/collaborative-loop.md` | Guided mode: intake, turn shape, decision agenda, stop rules, versioned drafts |
 | `references/asking-decisions.md` | Every turn that asks the user to decide, and every answer that comes back |
 | `references/diagrams.md` | Drawing or updating a diagram |
+| `references/scope-checklist.md` | Step 9: the user picks what ships in this release, before v1.0 |
 | `references/discovery-questions.md` | Finding missing information or preparing questions |
 | `references/docs-structure.md` | Creating the first draft: getting the starter kit, where the file goes, the single-file layout, delivering v1.0, exporting to the `docs/` template |
 | `assets/docs-starter/` | Bundled fallback copy of the starter kit; read the live one first, as in `references/docs-structure.md` |

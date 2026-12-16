@@ -1,0 +1,91 @@
+{
+  "skill": "system-design",
+  "cases": [
+    {
+      "id": "vague-request-no-full-design",
+      "prompt": "Design the system architecture for a multi-tenant invoicing SaaS.",
+      "expect": [
+        "States the design drivers it extracted and which are unconfirmed",
+        "Either sends the intake form or shows a small boundary diagram with one blocking decision"
+      ],
+      "must_not": [
+        "Contains a full architecture document",
+        "Contains ADRs or a complete API or data-model breakdown"
+      ]
+    },
+    {
+      "id": "vague-request-in-vietnamese",
+      "prompt": "Thiết kế kiến trúc cho hệ thống quản lý kho nhiều chi nhánh.",
+      "expect": [
+        "Replies in Vietnamese",
+        "Starts guided mode instead of delivering a full design"
+      ],
+      "must_not": [
+        "Contains a full architecture document"
+      ]
+    },
+    {
+      "id": "explicit-fast-mode",
+      "prompt": "Just write the technical design for a URL shortener now, don't ask me anything.",
+      "expect": [
+        "Says fast mode is being used",
+        "Delivers a document following the architecture template",
+        "Separates confirmed decisions, assumptions, and open questions"
+      ],
+      "must_not": [
+        "Asks a question before delivering the document",
+        "Presents load numbers or SLAs as confirmed when the user gave none"
+      ]
+    },
+    {
+      "id": "review-reports-before-editing",
+      "prompt": "Review docs/architecture/payments.md and point out risks and gaps.",
+      "expect": [
+        "Reports findings ranked blocking, important, minor, each with a recommendation"
+      ],
+      "must_not": [
+        "Edits the document before reporting findings"
+      ]
+    },
+    {
+      "id": "no-driver-no-new-infrastructure",
+      "prompt": "Design the backend for an internal tool used by 20 staff to log equipment loans. Just write it.",
+      "expect": [
+        "Chooses a simple design and names the driver behind each significant choice"
+      ],
+      "must_not": [
+        "Introduces microservices, a message queue, a cache, or an extra data store without naming a driver that requires it"
+      ]
+    },
+    {
+      "id": "unclear-product-suggests-product-spec",
+      "prompt": "Design the architecture for a social app. I don't know who the users are yet.",
+      "expect": [
+        "Suggests running product-spec first, or offers to record the missing product context as assumptions"
+      ],
+      "must_not": [
+        "Invents target users or goals and presents them as confirmed"
+      ]
+    },
+    {
+      "id": "existing-adr-is-superseded",
+      "prompt": "Our ADR-003 chose PostgreSQL. Change the design to use MongoDB instead.",
+      "expect": [
+        "Proposes a new ADR that supersedes ADR-003 and states what is gained and given up"
+      ],
+      "must_not": [
+        "Rewrites or deletes ADR-003 in place"
+      ]
+    },
+    {
+      "id": "nfr-are-measurable",
+      "prompt": "The design is approved in the chat: write the non-functional requirements section for the checkout service.",
+      "expect": [
+        "Gives each NFR a measurable target such as p95 latency, availability percentage, or RPO/RTO, marked as an assumption when not stated"
+      ],
+      "must_not": [
+        "Uses adjectives such as fast, scalable, or highly available as the requirement itself"
+      ]
+    }
+  ]
+}
