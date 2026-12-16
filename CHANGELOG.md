@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-16
+
 ### Changed
 - The skill authoring guide adds what goes in a skill (only what the agent does not know, freedom matched to fragility, no human-facing docs), keeps trigger conditions in the description only, asks for realistic trigger prompts and checkable behavior expectations, and adds a loop for improving a skill from real runs against a baseline.
 - `product-spec`, `system-design`, and `ui-ux-design` replace their "When to use" section with "Scope and handoffs", since the body loads only after the skill triggers. `ui-ux-design` names dark mode, density, and typography in its description.
