@@ -10,6 +10,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - `product-spec` moves the scope checklist into `references/scope-checklist.md`, read only before v1.0, and long reference files start with a `## Contents` list.
 - `system-design` gains behavior cases and more realistic and near-miss trigger cases.
 - `scripts/validate.py` rejects human-facing docs at a skill root and warns on a "When to use" body section, reference files not linked from `SKILL.md`, references over 100 lines without `## Contents`, and references over 2,000 words.
+- Every generated plugin folder, plugin zip, and skill zip now includes the MIT `LICENSE`, which the license requires in every copy.
+- `ui-ux-design` pins the UI kit to vaultia-templates `51ba9b5`, which adds the kit's MIT `LICENSE` and `THIRD_PARTY_NOTICES.md` (shadcn/ui notice), and keeps both files when it copies the kit. The kit code is unchanged.
+- `PRIVACY.md` lists the requests the skills make: template files from `raw.githubusercontent.com`, the pinned UI kit archive from `codeload.github.com` (only after the user agrees to install it), and the kit's dependencies from the project's package registry. `TERMS.md` states the license of the templates and UI kit the skills copy into a project.
 
 ## [1.1.1] - 2026-12-16
 
