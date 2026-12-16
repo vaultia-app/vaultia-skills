@@ -7,7 +7,7 @@ description: Create, refine, and review product requirements documents (PRDs) fo
 
 Turn a product idea or feature request into a clear, testable PRD that answers **WHAT** is being built and **WHY**, without prescribing **HOW**.
 
-The PRD is **one Markdown file**, `docs/PRD.md`: shared sections for actors, domain, rules, and decisions, plus one subsection per feature. It uses the sections and conventions of the starter kit, read live from the `vaultia-templates` repository with `assets/docs-starter/` as the bundled fallback. At v1.0 the file is returned in the chat, and the user can choose to export it to the full `docs/` structure (zip). A project that already has that structure keeps working in it, one file per feature (`references/docs-structure.md`).
+The PRD is **one Markdown file**, `docs/PRD.md`: shared sections for actors, domain, rules, and decisions, plus one subsection per feature. It uses the sections and conventions of the starter kit bundled in `assets/docs-starter/`. At v1.0 the file is returned in the chat, and the user can choose to export it to the full `docs/` structure (zip). A project that already has that structure keeps working in it, one file per feature (`references/docs-structure.md`).
 
 ## First reply
 
@@ -30,7 +30,7 @@ The PRD includes a **conceptual** domain model: business objects, relationships,
 3. **Choose the mode** and tell the user which one you use. Only the user switches modes; never switch to fast mode yourself, not when the agenda is done nor when the question budget is reached: guided (default) → step 4; fast → list gaps with `references/discovery-questions.md`, record them as assumptions and open questions, then go to step 6.
 4. **Run the collaborative loop** in `references/collaborative-loop.md`: propose → diagram → draft vN → ask one decision → update. The draft is the single PRD file, placed as described in `references/docs-structure.md`. Ask decisions as described in `references/asking-decisions.md`, and draw diagrams as described in `references/diagrams.md`.
 5. **Close the loop** when problem, target user, MVP scope, primary journey, primary metric, and hard constraints are confirmed. Tell the user you are completing the remaining sections.
-6. **Complete the document.** Each feature subsection follows the starter kit's `03-functional-specs/_template.md` (the bundled one is `assets/docs-starter/03-functional-specs/_template.md`); update the shared sections it depends on (feature list, domain model, business rules, decisions, open questions) as listed in `references/docs-structure.md`. Extend the existing draft and keep its version history. Omit sections that do not apply; keep the order. `references/example-feature-spec.md` shows the expected depth.
+6. **Complete the document.** Each feature subsection follows the starter kit's `assets/docs-starter/03-functional-specs/_template.md`; update the shared sections it depends on (feature list, domain model, business rules, decisions, open questions) as listed in `references/docs-structure.md`. Extend the existing draft and keep its version history. Omit sections that do not apply; keep the order. `references/example-feature-spec.md` shows the expected depth.
 7. **Write acceptance criteria** for each functional requirement, following `references/acceptance-criteria.md`.
 8. **Quality check** with `references/quality-checklist.md`. Fix what you can; list the rest as open questions.
 9. **Scope checklist.** Let the user tick what ships in this release and check the dependencies of the selection, as in `references/scope-checklist.md` (fast mode: tick the recommended set and do not ask). Then ask the user to approve v1.0.
@@ -68,7 +68,7 @@ The PRD includes a **conceptual** domain model: business objects, relationships,
 | `references/scope-checklist.md` | Step 9: the user picks what ships in this release, before v1.0 |
 | `references/discovery-questions.md` | Finding missing information or preparing questions |
 | `references/docs-structure.md` | Creating the first draft: getting the starter kit, where the file goes, the single-file layout, delivering v1.0, exporting to the `docs/` template |
-| `assets/docs-starter/` | Bundled fallback copy of the starter kit; read the live one first, as in `references/docs-structure.md` |
+| `assets/docs-starter/` | The starter kit; read it as in `references/docs-structure.md` |
 | `references/example-feature-spec.md` | Calibrating the depth and tone of a finished feature spec |
 | `references/acceptance-criteria.md` | Writing or reviewing acceptance criteria |
 | `references/quality-checklist.md` | Final check before delivery, or reviewing a PRD |

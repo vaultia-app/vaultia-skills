@@ -80,10 +80,9 @@ class StarterKitTest(unittest.TestCase):
         structure = (SKILL / "references" / "docs-structure.md").read_text(encoding="utf-8")
         self.assertIn("assets/docs-starter/", skill)
         self.assertIn("assets/docs-starter/03-functional-specs/_template.md", skill)
-        live = "https://raw.githubusercontent.com/vaultia-app/vaultia-templates/main/"
-        self.assertIn(live + "manifest.json", structure, "docs-structure.md should fetch the live kit")
-        self.assertIn(live + "src/requirements/docs-starter/", structure)
-        self.assertIn("`assets/docs-starter/`", structure, "docs-structure.md should name the bundled fallback")
+        self.assertIn("`assets/docs-starter/`", structure, "docs-structure.md should read the bundled kit")
+        for text in (skill, structure):
+            self.assertNotIn("raw.githubusercontent.com", text, "the kit is bundled, never fetched from main")
         for rel in REQUIRED:
             if rel.startswith(("01-business/", "02-requirements/01", "09-working/")):
                 with self.subTest(file=rel):

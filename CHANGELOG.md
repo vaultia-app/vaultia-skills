@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-16
+
+### Changed
+- `agent-tools`: `scripts/audit_rules.py` no longer scans file contents for credential values; the `secret-like-value` check is removed. It never opens files or folders that usually hold credentials (`.env*`, private keys, `.npmrc`, `.netrc`, `.ssh/`, `.aws/`, `secrets/`, and similar), lists them by path in `sensitive_paths`, and reports each one that no permission deny rule covers as `sensitive-path-no-deny-rule`. Committed examples such as `.env.example` are not treated as sensitive.
+- `agent-tools` scripts never read outside the repository: a rule file or MCP config that is a symlink to a file outside it is not read (`symlink-outside-repository`), and frontmatter globs are matched only against repository files. Settings and MCP configs still return only deny-rule counts, hook names, and server names.
+- `product-spec` uses its bundled starter kit (`assets/docs-starter/`) as the only source and no longer downloads templates from `vaultia-templates@main` at run time, so each release ships the templates it was reviewed with. `scripts/sync_templates.py` refreshes the bundled copy during development and before a release; export to the `docs/` template is unchanged.
+- `PRIVACY.md` now lists `ui-ux-design`'s pinned UI kit download as the only run-time download.
+
 ## [1.1.2] - 2026-12-16
 
 ### Changed

@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Inventory and mechanically check the agent rule files of a repository.
 
-Read-only: never writes, moves, or deletes anything, and never prints a
-secret's value (only its file and line).
+Read-only: never writes, moves, or deletes anything. It never opens files or
+folders that usually hold credentials (`.env`, keys, `secrets/`; see
+repo_paths.py), never reads outside the repository, even through a symlink, and
+never returns configuration values.
 
 What it reports (JSON on stdout):
   inventory   every agent rule or instruction file found, with line counts, plus
               the Markdown files the root rule files link to (kind "linked")
   findings    mechanical problems, each with a category, file, line, and detail
   protection  whether Claude Code settings deny anything or define hooks
+  sensitive_paths files and folders that usually hold credentials, by path only
   mcp_servers the MCP servers the repository configures, by name only
 
 Findings are evidence for the audit, not the whole audit: the agent still
@@ -25,6 +28,7 @@ Standard library only. Keep the limits below in sync with references/standard.md
 from __future__ import annotations
 
 import argparse
+from fnmatch import fnmatchcase
 import json
 import os
 import re
@@ -32,6 +36,7 @@ import sys
 from pathlib import Path
 
 from mcp_servers import mcp_servers
+from repo_paths import deny_patterns, inside_repository, is_denied, is_sensitive_dir, is_sensitive_file
 
 AGENTS_MD_MAX_LINES = 60
 RULE_FILE_MAX_LINES = 100
@@ -55,13 +60,6 @@ BACKTICK = re.compile(r"`([^`\n]+)`")
 PATH_TOKEN = re.compile(r"^@?[\w.\-/]+$")
 FILE_EXTENSIONS = {"md", "mdc", "py", "js", "ts", "tsx", "jsx", "json", "toml", "yml", "yaml", "sh", "txt",
                    "css", "html", "go", "rs", "java", "kt", "swift", "rb", "php", "cs", "sql", "env", "lock"}
-SECRET_PATTERNS = (
-    ("aws-access-key", re.compile(r"AKIA[0-9A-Z]{16}")),
-    ("private-key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
-    ("github-token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}")),
-    ("api-key", re.compile(r"\bsk-[A-Za-z0-9_\-]{20,}")),
-    ("assigned-secret", re.compile(r"(?i)\b(password|secret|token|api[_-]?key)\s*[:=]\s*['\"][^'\"\s<>]{8,}['\"]")),
-)
 HINT_PATTERNS = (
     ("date", re.compile(r"\b20\d\d-\d\d-\d\d\b")),
     ("version-number", re.compile(r"\bv?\d+\.\d+\.\d+\b")),
@@ -71,12 +69,21 @@ HINT_PATTERNS = (
 
 # ---------------------------------------------------------------- discovery
 
-def walk_files(root: Path):
-    """Yield repository-relative POSIX paths, skipping vendored and build folders."""
-    for current, dirs, files in os.walk(root):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
-        for name in sorted(files):
-            yield (Path(current) / name).relative_to(root).as_posix()
+def scan(root: Path) -> tuple[list[str], list[str]]:
+    """Repository-relative POSIX paths: (files to inspect, sensitive paths never opened).
+
+    Skips vendored and build folders, and does not follow symlinked folders.
+    """
+    files: list[str] = []
+    sensitive: list[str] = []
+    for current, dirs, names in os.walk(root):
+        base = Path(current)
+        sensitive += [(base / d).relative_to(root).as_posix() + "/" for d in sorted(dirs) if is_sensitive_dir(d)]
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not is_sensitive_dir(d))
+        for name in sorted(names):
+            rel = (base / name).relative_to(root).as_posix()
+            (sensitive if is_sensitive_file(name) else files).append(rel)
+    return files, sensitive
 
 
 def classify(rel: str) -> str | None:
@@ -93,7 +100,10 @@ def classify(rel: str) -> str | None:
     return None
 
 
-def read_lines(path: Path) -> list[str]:
+def read_lines(path: Path, root: Path) -> list[str]:
+    """Lines of a file inside the repository; nothing for a file that resolves outside it."""
+    if not inside_repository(root, path):
+        return []
     try:
         return path.read_text(encoding="utf-8").splitlines()
     except (UnicodeDecodeError, OSError):
@@ -102,9 +112,12 @@ def read_lines(path: Path) -> list[str]:
 
 def make_entry(root: Path, rel: str, kind: str) -> dict:
     path = root / rel
-    entry = {"path": rel, "kind": kind, "lines": len(read_lines(path))}
+    entry = {"path": rel, "kind": kind, "lines": len(read_lines(path, root))}
     if path.is_symlink():
-        entry["symlink_to"] = os.readlink(path)
+        if inside_repository(root, path) or not path.exists():
+            entry["symlink_to"] = os.readlink(path)
+        else:
+            entry["outside_repository"] = True
     return entry
 
 
@@ -113,7 +126,7 @@ def linked_docs(root: Path, sources: list[str]) -> list[str]:
     found: list[str] = []
     for rel in sources:
         source = root / rel
-        for _, text in unfenced(read_lines(source)):
+        for _, text in unfenced(read_lines(source, root)):
             targets = MARKDOWN_LINK.findall(text) + BACKTICK.findall(text)
             if text.strip().startswith("@"):
                 targets.append(text.strip()[1:])
@@ -217,7 +230,7 @@ def check_root_files(root: Path, entries: list[dict]) -> list[dict]:
     if "AGENTS.md" not in paths:
         found.append(finding("structure", "agents-md-missing", "AGENTS.md", None, "no AGENTS.md at the root"))
     for rel in sorted(p for p in paths if p.rsplit("/", 1)[-1] == "CLAUDE.md"):
-        extra = [n for n, t in enumerate(read_lines(root / rel), 1)
+        extra = [n for n, t in enumerate(read_lines(root / rel, root), 1)
                  if t.strip() and not t.strip().startswith("@")]
         if extra:
             found.append(finding("structure", "claude-md-not-pointer", rel, extra[0],
@@ -231,7 +244,7 @@ def check_references(root: Path, entries: list[dict], index: PathIndex) -> list[
         if entry["kind"] == "settings":
             continue
         source = root / entry["path"]
-        for number, text in unfenced(read_lines(source)):
+        for number, text in unfenced(read_lines(source, root)):
             for target in MARKDOWN_LINK.findall(text):
                 if "://" in target or target.startswith(("#", "mailto:")):
                     continue
@@ -246,8 +259,11 @@ def check_references(root: Path, entries: list[dict], index: PathIndex) -> list[
 
 
 def check_symlinks(root: Path, entries: list[dict]) -> list[dict]:
-    return [finding("structure", "broken-symlink", e["path"], None, e["symlink_to"])
-            for e in entries if "symlink_to" in e and not (root / e["path"]).exists()]
+    broken = [finding("structure", "broken-symlink", e["path"], None, e["symlink_to"])
+              for e in entries if "symlink_to" in e and not (root / e["path"]).exists()]
+    outside = [finding("structure", "symlink-outside-repository", e["path"], None, "target not read")
+               for e in entries if e.get("outside_repository")]
+    return broken + outside
 
 
 def frontmatter_paths(lines: list[str]) -> list[str]:
@@ -269,13 +285,22 @@ def frontmatter_paths(lines: list[str]) -> list[str]:
     return globs
 
 
-def check_globs(root: Path, entries: list[dict]) -> list[dict]:
+def glob_matches(pattern: str, all_files: list[str]) -> bool:
+    """True if a frontmatter glob matches a repository file. Patterns that leave the repository are not checked."""
+    clean = pattern.removeprefix("./")
+    if clean.startswith(("/", "~")) or ".." in clean.split("/"):
+        return True
+    variants = {clean, clean.replace("**/", ""), clean.rstrip("/") + "/**"}
+    return any(fnmatchcase(rel, p) for rel in all_files for p in variants)
+
+
+def check_globs(root: Path, entries: list[dict], all_files: list[str]) -> list[dict]:
     found = []
     for entry in entries:
         if entry["kind"] != "rule":
             continue
-        for pattern in frontmatter_paths(read_lines(root / entry["path"])):
-            if not any(root.glob(pattern)):
+        for pattern in frontmatter_paths(read_lines(root / entry["path"], root)):
+            if not glob_matches(pattern, all_files):
                 found.append(finding("stale", "glob-matches-nothing", entry["path"], None, pattern))
     return found
 
@@ -292,7 +317,7 @@ def check_duplicates(root: Path, entries: list[dict]) -> list[dict]:
     for entry in entries:
         if entry["kind"] == "settings":
             continue
-        for number, text in unfenced(read_lines(root / entry["path"])):
+        for number, text in unfenced(read_lines(root / entry["path"], root)):
             key = normalize(text)
             if len(key) < DUPLICATE_MIN_CHARS:
                 continue
@@ -306,15 +331,9 @@ def check_duplicates(root: Path, entries: list[dict]) -> list[dict]:
 def check_content(root: Path, entries: list[dict]) -> list[dict]:
     found = []
     for entry in entries:
-        if entry["kind"] == "settings":
+        if entry["kind"] != "rule":
             continue
-        for number, text in enumerate(read_lines(root / entry["path"]), 1):
-            for label, pattern in SECRET_PATTERNS:
-                if pattern.search(text):
-                    found.append(finding("protection", "secret-like-value", entry["path"], number,
-                                         f"{label} (value not shown)"))
-            if entry["kind"] != "rule":
-                continue
+        for number, text in enumerate(read_lines(root / entry["path"], root), 1):
             for label, pattern in HINT_PATTERNS:
                 match = pattern.search(text)
                 if match:
@@ -322,38 +341,54 @@ def check_content(root: Path, entries: list[dict]) -> list[dict]:
     return found
 
 
-def protection(root: Path) -> dict:
+def deny_rules(root: Path) -> tuple[dict, list[str]]:
+    """(summary for the output, deny rule texts for matching). Other settings values are never returned."""
     result = {"settings_files": [], "deny_rules": 0, "hooks": []}
+    rules: list[str] = []
     for rel in SETTINGS_FILES:
         path = root / rel
-        if not path.is_file():
+        if not path.is_file() or not inside_repository(root, path):
             continue
         result["settings_files"].append(rel)
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
+        except (json.JSONDecodeError, OSError, UnicodeDecodeError):
             continue
-        result["deny_rules"] += len(data.get("permissions", {}).get("deny", []))
-        result["hooks"] += sorted(data.get("hooks", {}))
-    return result
+        if not isinstance(data, dict):
+            continue
+        deny = (data.get("permissions") or {}).get("deny") or []
+        rules += [r for r in deny if isinstance(r, str)]
+        result["deny_rules"] += len(deny)
+        result["hooks"] += sorted(data.get("hooks") or {})
+    return result, rules
+
+
+def check_sensitive_paths(sensitive: list[str], rules: list[str]) -> list[dict]:
+    """Sensitive paths that no deny rule covers. The paths are never opened."""
+    patterns = deny_patterns(rules)
+    return [finding("protection", "sensitive-path-no-deny-rule", rel, None, "no deny rule covers it (not opened)")
+            for rel in sensitive if not is_denied(rel, patterns)]
 
 
 # ---------------------------------------------------------------- main
 
 def audit(root: Path) -> dict:
     root = root.resolve()
-    all_files = list(walk_files(root))
+    all_files, sensitive = scan(root)
     index = PathIndex(all_files)
     entries = inventory(root, all_files)
+    summary, rules = deny_rules(root)
     findings = (check_root_files(root, entries) + check_sizes(entries) + check_symlinks(root, entries)
-                + check_references(root, entries, index) + check_globs(root, entries)
-                + check_duplicates(root, entries) + check_content(root, entries))
+                + check_references(root, entries, index) + check_globs(root, entries, all_files)
+                + check_duplicates(root, entries) + check_content(root, entries)
+                + check_sensitive_paths(sensitive, rules))
     return {
         "root": str(root),
         "inventory": entries,
         "total_lines": sum(e["lines"] for e in entries),
         "findings": findings,
-        "protection": protection(root),
+        "protection": summary,
+        "sensitive_paths": sensitive,
         "mcp_servers": mcp_servers(root),
     }
 

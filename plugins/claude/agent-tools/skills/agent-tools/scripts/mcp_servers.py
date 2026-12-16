@@ -1,7 +1,8 @@
 """List the MCP servers a repository configures for its agent hosts.
 
 Reports server names only. Server settings can hold keys, so their values are
-never returned. Keep the files below in sync with references/rule-locations.md.
+never returned, and a config file that resolves outside the repository is not
+read. Keep the files below in sync with references/rule-locations.md.
 """
 
 from __future__ import annotations
@@ -9,6 +10,8 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+
+from repo_paths import inside_repository
 
 # Repository-relative JSON file -> key that holds the servers.
 JSON_CONFIGS = {
@@ -43,10 +46,10 @@ def mcp_servers(root: Path) -> list[dict]:
     found: list[dict] = []
     for rel, key in JSON_CONFIGS.items():
         path = root / rel
-        if path.is_file():
+        if path.is_file() and inside_repository(root, path):
             found += [{"name": name, "file": rel} for name in _json_servers(path, key)]
     for rel in TOML_CONFIGS:
         path = root / rel
-        if path.is_file():
+        if path.is_file() and inside_repository(root, path):
             found += [{"name": name, "file": rel} for name in _toml_servers(path)]
     return found

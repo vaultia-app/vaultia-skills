@@ -14,7 +14,7 @@ The tiers in `standard.md` are missing, misused, or duplicated across tools.
 - A tool's entry file copies rules instead of pointing (`claude-md-not-pointer`, a `.cursorrules` with real content).
 - Topic content sitting in `AGENTS.md`, or always-true content buried in a topic file.
 - A multi-step procedure written as rules instead of a skill.
-- Broken symlinks (`broken-symlink`).
+- Broken symlinks (`broken-symlink`), and symlinks that point outside the repository (`symlink-outside-repository`): their target is not read, so ask the user what it is.
 
 Example: `CLAUDE.md:3` repeats the build commands from `AGENTS.md:12`. Fix: `CLAUDE.md` becomes `@AGENTS.md` only.
 
@@ -82,8 +82,7 @@ Breaks the writing rules in `standard.md`:
 
 An irreversible mistake that only a rule guards against:
 
-- a secrets folder or `.env` file with no deny rule;
-- destructive commands (force push, dropping a database, deleting data) with no deny rule or hook;
-- a secret-like value inside a rule file (`secret-like-value`). Report the location only, never the value, and recommend rotating it.
+- a file or folder that usually holds credentials with no deny rule (`sensitive-path-no-deny-rule`, from `sensitive_paths`; the script never opens them);
+- destructive commands (force push, dropping a database, deleting data) with no deny rule or hook.
 
 Read the `protection` block of the script output for existing deny rules and hooks.
