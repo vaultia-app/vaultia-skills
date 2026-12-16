@@ -19,7 +19,7 @@ MARKETPLACE_DESCRIPTION = (
 )
 
 BUNDLE_NAME = "vaultia-skills"
-BUNDLE_DISPLAY_NAME = "Vaultia"
+BUNDLE_DISPLAY_NAME = "Vaultia Skills"
 BUNDLE_DESCRIPTION = (
     "All Vaultia skills: product requirements, UI/UX design, architecture requirements, "
     "and agent rules writing for software teams."

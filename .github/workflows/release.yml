@@ -102,7 +102,7 @@ jobs:
           # Only the bundle plugin is released: one zip with every skill that
           # installs in Claude (claude.ai, Desktop) and ChatGPT / Codex alike.
           mkdir -p release-assets
-          cp dist/plugins/vaultia.zip release-assets/vaultia-plugin.zip
+          cp dist/plugins/vaultia-skills.zip release-assets/vaultia-plugin.zip
           ls -l release-assets
 
       - name: Create protected tag if needed

@@ -153,6 +153,39 @@ class MetadataTest(unittest.TestCase):
         self.assertEqual(plugin_metadata.bundle_keywords(["a", "a"]), ["a"])
 
 
+class BundleIdentityTest(unittest.TestCase):
+    """The bundle is listed as "Vaultia Skills" but keeps the ids that installs and releases depend on."""
+
+    def test_metadata_identity(self) -> None:
+        self.assertEqual(plugin_metadata.BUNDLE_DISPLAY_NAME, "Vaultia Skills")
+        self.assertEqual(plugin_metadata.BUNDLE_NAME, "vaultia-skills")
+        self.assertEqual(plugin_metadata.AUTHOR["name"], "Vaultia")
+        self.assertEqual(plugin_metadata.NPM_PACKAGE_NAME, "@vaultia/skills")
+
+    def test_generated_bundle_identity(self) -> None:
+        name = plugin_metadata.BUNDLE_NAME
+        claude = load(REPO_ROOT / "plugins" / "claude" / name / ".claude-plugin" / "plugin.json")
+        openai = load(REPO_ROOT / "plugins" / "openai" / name / "plugin.json")
+        interface = openai["extensions"]["com.openai"]["interface"]
+        self.assertEqual((claude["name"], openai["name"]), (name, name))
+        self.assertEqual(claude["displayName"], "Vaultia Skills")
+        self.assertEqual(interface["displayName"], "Vaultia Skills")
+        self.assertEqual(interface["developerName"], "Vaultia")
+        package = load(REPO_ROOT / "package.json")
+        self.assertEqual(package["name"], "@vaultia/skills")
+        self.assertEqual(package["version"], build_plugins.project_version())
+        self.assertEqual(claude["version"], build_plugins.project_version())
+
+    def test_release_workflow_copies_the_bundle_zip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            build_plugins.build(out, version="9.9.9")
+            archives = {a.name for a in build_plugins.build_plugin_zips(out)}
+        self.assertIn("vaultia-skills.zip", archives)
+        workflow = (REPO_ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+        self.assertIn("cp dist/plugins/vaultia-skills.zip release-assets/vaultia-plugin.zip", workflow)
+
+
 class OpenAIListingLimitsTest(unittest.TestCase):
     """Generated OpenAI manifests stay within the ChatGPT directory limits."""
 
@@ -221,7 +254,7 @@ class PluginZipTest(unittest.TestCase):
             out = Path(tmp)
             build_plugins.build(out, version="9.9.9")
             archives = build_plugins.build_plugin_zips(out)
-            expected = {"vaultia" if n == build_plugins.BUNDLE_NAME else n for n in PLUGINS}
+            expected = set(PLUGINS)
             self.assertEqual({a.stem for a in archives}, expected)
             for archive in archives:
                 with zipfile.ZipFile(archive) as zf:

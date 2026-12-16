@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-16
+
+### Changed
+- The bundle plugin is listed as "Vaultia Skills" instead of "Vaultia", to tell it apart from other Vaultia products such as Vaultia MCP. Its plugin name stays `vaultia-skills` and the developer stays Vaultia, so install commands and the npm package `@vaultia/skills` are unchanged.
+- The bundle zip built by `scripts/build_plugins.py --zip` is now `dist/plugins/vaultia-skills.zip`. The GitHub release still publishes it as `vaultia-plugin.zip`.
+
 ## [1.1.0] - 2026-12-10
 
 ### Changed
