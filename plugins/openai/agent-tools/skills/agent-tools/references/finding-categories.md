@@ -14,7 +14,7 @@ The tiers in `standard.md` are missing, misused, or duplicated across tools.
 - A tool's entry file copies rules instead of pointing (`claude-md-not-pointer`, a `.cursorrules` with real content).
 - Topic content sitting in `AGENTS.md`, or always-true content buried in a topic file.
 - A multi-step procedure written as rules instead of a skill.
-- Broken symlinks (`broken-symlink`), and symlinks that point outside the repository (`symlink-outside-repository`): their target is not read, so ask the user what it is.
+- Broken symlinks (`broken-symlink`), and symlinks whose target is outside the repository or usually holds credentials (`symlink-not-read`): their target is not read, so ask the user what it is.
 
 Example: `CLAUDE.md:3` repeats the build commands from `AGENTS.md:12`. Fix: `CLAUDE.md` becomes `@AGENTS.md` only.
 
@@ -25,7 +25,7 @@ The rule says something false about the current code.
 - Paths, functions, commands, or scripts that no longer exist (`missing-path`, `broken-link`).
 - Globs that match nothing (`glob-matches-nothing`).
 - Commands that fail when run, or that the build files do not define.
-- Agent tools that are neither in `mcp_servers` nor confirmed by the user. Ask first: a server configured per user is invisible to the script.
+- Agent tools that are neither in `mcp_servers` nor confirmed by the user. Ask first: a server configured per user, or in a file under `mcp_configs_unreadable`, is invisible to the script.
 
 Evidence: the file or command you checked, for example "`package.json` has no `lint` script".
 
@@ -85,4 +85,4 @@ An irreversible mistake that only a rule guards against:
 - a file or folder that usually holds credentials with no deny rule (`sensitive-path-no-deny-rule`, from `sensitive_paths`; the script never opens them);
 - destructive commands (force push, dropping a database, deleting data) with no deny rule or hook.
 
-Read the `protection` block of the script output for existing deny rules and hooks.
+Read the `protection` block of the script output for existing deny rules and hooks. For a settings file under `protection.unreadable`, ask the user what it denies.
