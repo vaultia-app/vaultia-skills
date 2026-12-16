@@ -8,13 +8,19 @@
     "Turn this feature spec into components, APIs, and a data model before we start coding.",
     "Write an ADR comparing a modular monolith and microservices for our new platform.",
     "I want to build a game management site — redesign the database for me and suggest how to extend it.",
-    "Here's our handoff doc for the CMS. Propose a new data model and walk me through the decisions."
+    "Here's our handoff doc for the CMS. Propose a new data model and walk me through the decisions.",
+    "ok so the PRD for our clinic booking app is in docs/PRD.md, around 2k clinics at launch, we still haven't decided postgres vs dynamodb or how to isolate tenants. can u write up the tech design",
+    "Thiết kế kiến trúc hệ thống cho app đặt lịch khám, PRD nằm ở docs/PRD.md."
   ],
   "should_not_trigger": [
     "Write a PRD for a habit-tracking app.",
     "Who are the target users and what success metrics should we use for this feature?",
     "Fix this SQL query that returns duplicate rows.",
     "Rename the variable userId to accountId across the project.",
-    "Summarize this customer interview transcript."
+    "Summarize this customer interview transcript.",
+    "Design the screens and user flow for the invoice approval feature in docs/03-functional-specs/F02-invoices.md.",
+    "Implement the POST /invoices endpoint exactly as described in docs/05-architecture/invoicing.md.",
+    "Our AGENTS.md says every service must use the repository pattern. Is that rule still worth keeping for the agents?",
+    "Explain the CAP theorem with a simple example for a junior developer."
   ]
 }

@@ -2,6 +2,21 @@
 
 The target every audit measures against and every fix moves toward. Thresholds are defined here and nowhere else; `scripts/audit_rules.py` uses the same numbers.
 
+## Contents
+
+- Limits
+- Three loading tiers
+- AGENTS.md skeleton
+- Commands
+- Hard rules
+- Read before working
+- Keeping docs correct
+- Where new information goes
+- Writing rules
+- Repository skills
+- The rules README
+- Link check
+
 ## Limits
 
 | Limit | Value |

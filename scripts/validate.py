@@ -11,6 +11,8 @@ Checks, per skill directory:
     in backticks, and relative Markdown links) exists.
   * Optional tests/trigger-cases.json is well formed.
   * Optional tests/behavior-cases.json is well formed (id, prompt, expect / must_not).
+  * Layout (scripts/skill_layout.py): no human-facing docs in the skill folder; warns
+    on a 'When to use' body section, unlinked references, and long references.
 
 Usage:
   python3 scripts/validate.py              # validate every skill in skills/
@@ -27,6 +29,8 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+import skill_layout
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
@@ -229,6 +233,10 @@ def validate_skill(skill_dir: Path) -> Result:
         )
 
     check_links(skill_dir, body, result)
+    result.errors.extend(skill_layout.extraneous_docs(skill_dir))
+    result.warnings.extend(skill_layout.body_warnings(body))
+    result.warnings.extend(skill_layout.unlinked_references(skill_dir, body))
+    result.warnings.extend(skill_layout.reference_warnings(skill_dir))
     check_trigger_cases(skill_dir, name or skill_dir.name, result)
     check_behavior_cases(skill_dir, name or skill_dir.name, result)
     return result

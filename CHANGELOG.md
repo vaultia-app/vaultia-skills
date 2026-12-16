@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- The skill authoring guide adds what goes in a skill (only what the agent does not know, freedom matched to fragility, no human-facing docs), keeps trigger conditions in the description only, asks for realistic trigger prompts and checkable behavior expectations, and adds a loop for improving a skill from real runs against a baseline.
+- `product-spec`, `system-design`, and `ui-ux-design` replace their "When to use" section with "Scope and handoffs", since the body loads only after the skill triggers. `ui-ux-design` names dark mode, density, and typography in its description.
+- `product-spec` moves the scope checklist into `references/scope-checklist.md`, read only before v1.0, and long reference files start with a `## Contents` list.
+- `system-design` gains behavior cases and more realistic and near-miss trigger cases.
+- `scripts/validate.py` rejects human-facing docs at a skill root and warns on a "When to use" body section, reference files not linked from `SKILL.md`, references over 100 lines without `## Contents`, and references over 2,000 words.
+
 ## [1.1.1] - 2026-12-16
 
 ### Changed

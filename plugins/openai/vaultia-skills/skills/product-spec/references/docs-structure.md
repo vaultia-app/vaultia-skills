@@ -4,6 +4,16 @@ A PRD is drafted and delivered as **one Markdown file**. The full `docs/` struct
 
 The single file uses the starter kit's sections, tables, and conventions, so the export is a mechanical split. The kit is the `requirements/docs-starter` template (below). Its `00-overview/03-conventions.md` is the single source for IDs, statuses, and versions; follow it and do not restate it elsewhere.
 
+## Contents
+
+- Getting the starter kit
+- Where the document goes
+- The single file
+- Delivering v1.0
+- Exporting to the `docs/` template
+- Working in a `docs/` project
+- Numbering
+
 ## Getting the starter kit
 
 The kit lives in the public `vaultia-templates` repository and is read live, so every user gets the latest version. `assets/docs-starter/` is a bundled copy, used only as a fallback.
@@ -44,7 +54,7 @@ Sections in this order. Each maps to one starter-kit file: take its tables and c
 | 4 | Domain model | `01-business/02-domain-model.md` |
 | 5 | Business rules | `01-business/03-business-rules.md` |
 | 6 | Workflows | `01-business/04-workflows.md` |
-| 7 | Features and MVP scope: the feature table, then the scope checklist (`collaborative-loop.md`) | `02-requirements/01-feature-list.md` |
+| 7 | Features and MVP scope: the feature table, then the scope checklist (`scope-checklist.md`) | `02-requirements/01-feature-list.md` |
 | 8 | Feature specs: one `### F<nn> — <name>` subsection per feature, with the sections of `03-functional-specs/_template.md` as `####` headings (its header table becomes the feature's row in section 7) | `03-functional-specs/F<nn>-<slug>.md` |
 | 9 | Non-functional requirements and service commitments (SLA) | `02-requirements/02-non-functional-requirements.md` |
 | 10 | Decisions | `09-working/decisions-log.md` |
@@ -56,7 +66,7 @@ Sections in this order. Each maps to one starter-kit file: take its tables and c
 
 ## Delivering v1.0
 
-After the scope checklist (`collaborative-loop.md`) and the user's approval:
+After the scope checklist (`scope-checklist.md`) and the user's approval:
 
 1. Set the version to v1.0 and the status to Approved, and add the change-log row.
 2. **Return the file in the chat**, in the host's document surface, never as plain message text:

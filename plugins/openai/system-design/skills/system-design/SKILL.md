@@ -15,12 +15,7 @@ An architecture is designed with the user, not handed over in one shot. A long d
 - While drivers are unconfirmed, the first reply contains **no full architecture document, no complete component / API / data-model breakdown, and no ADRs**. State the drivers you extracted, then either send the intake form (essentials missing) or show a small boundary diagram with one key insight and **one** blocking decision (see *Starting point* in `references/collaborative-loop.md`).
 - Read `references/collaborative-loop.md` and `references/asking-decisions.md` before that first reply. Do not load `references/architecture-template.md` until the drivers are confirmed or the user asked for fast mode.
 
-## When to use
-
-- Designing a new system, service, or significant feature.
-- Translating a PRD into components, APIs, data models, and non-functional targets.
-- Recording architecture decisions and their trade-offs.
-- Reviewing an existing design for gaps, risks, or unmet requirements.
+## Scope and handoffs
 
 If the WHAT/WHY is unclear (no defined users, goals, or scope), suggest running `product-spec` first, or record the missing product context as assumptions and continue if the user prefers.
 

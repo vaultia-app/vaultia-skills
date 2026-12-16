@@ -1,6 +1,6 @@
 ---
 name: ui-ux-design
-description: Design and build user interface screens — screen maps, user flows, layouts, UI states, accessibility, and brand themes — as React screens with the Vaultia Base UI React kit (Base UI, Tailwind CSS v4, cva). Use when the user asks to design, wireframe, or build the UI of an admin portal, dashboard, landing page, or storefront; to turn a PRD or feature spec into screens; to set up the UI kit or a brand theme; or to review an existing UI for usability and accessibility. Not for backend work such as payment processing or checkout logic, product scope (use product-spec), or system architecture (use system-design).
+description: Design and build user interface screens — screen maps, user flows, layouts, UI states, accessibility, and brand themes — as React screens with the Vaultia Base UI React kit (Base UI, Tailwind CSS v4, cva). Use when the user asks to design, wireframe, or build the UI of an admin portal, dashboard, landing page, or storefront; to turn a PRD or feature spec into screens; to set up the UI kit; to create or change a brand theme, dark mode, density, or typography; or to review an existing UI for usability and accessibility. Not for backend work such as payment processing or checkout logic, product scope (use product-spec), or system architecture (use system-design).
 ---
 
 # UI/UX Design
@@ -21,12 +21,7 @@ Screens built on unexamined guesses look finished but encode the wrong flows.
 - If the user asks for a review, inspect the UI first and report findings before changing anything.
 - Ask decisions as described in `references/asking-decisions.md`. Build immediately only when the user says so ("just build it") or the input already settles platform, users, main flow, and brand.
 
-## When to use
-
-- Designing screens, flows, or layouts for a portal or app, a landing page, or a storefront.
-- Building those screens in React with the kit, including setting the kit up in a new project.
-- Creating or changing a brand theme, dark mode, density, or typography.
-- Reviewing an existing UI for UX, consistency, and accessibility problems.
+## Scope and handoffs
 
 Hand off when the work leaves the UI: unclear scope, users, or rules go to `product-spec`; APIs, data storage, and system design go to `system-design`. Call the API through the app's existing data layer; never invent endpoints.
 
