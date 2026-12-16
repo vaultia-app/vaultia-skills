@@ -36,10 +36,13 @@ Not for linter, formatter, or CI rules, and not for reviewing application code: 
 1. **Inventory.** Run `scripts/audit_rules.py` on the repository root.
    - It lists every agent-facing file with line counts, and checks paths, links, symlinks, globs, sizes, and duplicates.
    - It reports existing deny rules and hooks, and the files and folders that usually hold credentials (`.env`, keys, `secrets/`) that no deny rule covers.
-   - It never opens those files, never reads outside the repository (symlinks included), and never returns configuration values.
+   - It reads settings and MCP config files for metadata only: deny rules, hook event names, and server names.
+   - It never opens files that usually hold credentials, never reads outside the repository (symlinks included), and never returns configuration values.
 
    If it cannot run, inventory by hand with `references/rule-locations.md`, plus `README*`, `CONTRIBUTING*`, `docs/`, and prescriptive header comments in code.
-2. **Read** everything in the inventory, including settings files, repository skills, and the docs the root rule files link to (kind `linked`).
+2. **Read** the rule files, repository skills, and docs the root rule files link to (kind `linked`) in the inventory.
+   - Do not open settings or MCP config files: they can hold keys. Use `protection` and `mcp_servers` from the script output instead.
+   - For a file under `protection.unreadable` or `mcp_configs_unreadable`, or a `symlink-not-read` finding, ask the user what it configures. Do not open it or its target.
 3. **Verify against the code.** Find the real build, test, and lint commands in the build files and CI, the folder layout, where config and strings are declared, and where secrets live. Check every path, function, and command a rule names. Run the repository's read-only checks if it has them.
 4. **Choose the language** the repository's docs use. If they mix languages, propose one in the proposal and ask.
 5. **Build the proposal** for the mode:
@@ -94,3 +97,4 @@ Not for linter, formatter, or CI rules, and not for reviewing application code: 
 | `references/tools.md` | Every mode: recommending an agent tool or writing its rule |
 | `references/rule-locations.md` | Inventorying by hand, and wiring tools, skills, symlinks, or deny rules |
 | `scripts/audit_rules.py` | Every mode: inventory when proposing, verification after applying |
+| `scripts/settings_permissions.py` | Apply: adding approved Claude Code deny rules |

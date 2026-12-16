@@ -137,7 +137,7 @@ class AuditRulesTest(unittest.TestCase):
         found = self.checks({
             "AGENTS.md": "x\n", ".env": "A=1\n", "app/.env.local": "A=1\n", "secrets/prod.json": "{}",
             ".claude/settings.json": json.dumps({"permissions": {"deny": [
-                "Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]}}),
+                "Read(./.env)", "Read(**/.env.*)", "Read(./secrets/**)"]}}),
         })
         self.assertNotIn("sensitive-path-no-deny-rule", found)
 
@@ -166,12 +166,12 @@ class AuditRulesTest(unittest.TestCase):
             os.symlink(Path(outside) / "mcp.json", self.root / ".mcp.json")
             result = audit_rules.audit(self.root)
         entry = next(e for e in result["inventory"] if e["path"] == "docs/rules/notes.md")
-        self.assertEqual((entry["lines"], entry.get("outside_repository")), (0, True))
-        self.assertIn("symlink-outside-repository", {f["check"] for f in result["findings"]})
+        self.assertEqual((entry["lines"], entry.get("not_read")), (0, "symlink target outside the repository"))
+        self.assertIn("symlink-not-read", {f["check"] for f in result["findings"]})
         output = json.dumps(result)
         self.assertNotIn("outside-only-text", output)
         self.assertNotIn(outside, output)
-        self.assertEqual(result["mcp_servers"], [])
+        self.assertEqual((result["mcp_servers"], result["mcp_configs_unreadable"]), ([], [".mcp.json"]))
 
     def test_globs_leaving_the_repository_are_not_checked(self) -> None:
         found = self.checks({"AGENTS.md": "x\n", ".claude/rules/a.md": "---\npaths:\n  - \"../other/**\"\n"
@@ -204,6 +204,7 @@ class AuditRulesTest(unittest.TestCase):
             {"name": "codegraph", "file": ".codex/config.toml"},
             {"name": "docs.v2", "file": ".codex/config.toml"},
         ])
+        self.assertEqual(result["mcp_configs_unreadable"], [".cursor/mcp.json"])
         self.assertNotIn("sk-hidden-value", json.dumps(result))
 
     def test_cli_rejects_missing_directory(self) -> None:

@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Inventory and mechanically check the agent rule files of a repository.
 
-Read-only: never writes, moves, or deletes anything. It never opens files or
-folders that usually hold credentials (`.env`, keys, `secrets/`; see
-repo_paths.py), never reads outside the repository, even through a symlink, and
-never returns configuration values.
+Read-only: never writes, moves, or deletes anything. A file is read only when
+both its path and its symlink target are inside the repository and not a file
+or folder that usually holds credentials (`.env`, keys, `secrets/`; see
+repo_paths.py). Settings and MCP config files are scanned for metadata only
+(see config_scan.py): no configuration value is decoded or returned.
 
 What it reports (JSON on stdout):
   inventory   every agent rule or instruction file found, with line counts, plus
-              the Markdown files the root rule files link to (kind "linked")
+              the Markdown files the root rule files link to (kind "linked");
+              settings files are listed without a line count
   findings    mechanical problems, each with a category, file, line, and detail
-  protection  whether Claude Code settings deny anything or define hooks
+  protection  settings files, their deny rule count, hook event names, and the
+              settings files that could not be scanned ("unreadable")
   sensitive_paths files and folders that usually hold credentials, by path only
   mcp_servers the MCP servers the repository configures, by name only
+  mcp_configs_unreadable MCP config files present but not scanned
 
 Findings are evidence for the audit, not the whole audit: the agent still
 judges missing rules, conflicts, and writing quality. Path checks are
@@ -35,8 +39,10 @@ import re
 import sys
 from pathlib import Path
 
+from config_scan import SCAN_ERRORS, object_keys, string_items
 from mcp_servers import mcp_servers
-from repo_paths import deny_patterns, inside_repository, is_denied, is_sensitive_dir, is_sensitive_file
+from repo_paths import (SETTINGS_FILES, deny_patterns, inside_repository, is_denied, is_sensitive_dir,
+                        is_sensitive_file, readable)
 
 AGENTS_MD_MAX_LINES = 60
 RULE_FILE_MAX_LINES = 100
@@ -50,7 +56,6 @@ RULE_FILE_NAMES = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", ".cursorrules", ".wind
 RULE_FOLDERS = (".claude/rules/", ".claude/skills/", ".cursor/rules/", ".windsurf/rules/",
                 ".github/instructions/", "docs/rules/")
 RULE_FILES = (".github/copilot-instructions.md",)
-SETTINGS_FILES = (".claude/settings.json", ".claude/settings.local.json")
 # Human docs that often carry agent rules too: inventoried, not size-checked.
 CONTEXT_FILE_PATTERN = re.compile(r"^(README|CONTRIBUTING)[^/]*\.md$", re.I)
 
@@ -101,8 +106,8 @@ def classify(rel: str) -> str | None:
 
 
 def read_lines(path: Path, root: Path) -> list[str]:
-    """Lines of a file inside the repository; nothing for a file that resolves outside it."""
-    if not inside_repository(root, path):
+    """Lines of a readable file (see repo_paths.readable); nothing for any other file."""
+    if not readable(root, path):
         return []
     try:
         return path.read_text(encoding="utf-8").splitlines()
@@ -111,18 +116,21 @@ def read_lines(path: Path, root: Path) -> list[str]:
 
 
 def make_entry(root: Path, rel: str, kind: str) -> dict:
+    """Settings files are not read here: deny_rules scans them for metadata only."""
     path = root / rel
-    entry = {"path": rel, "kind": kind, "lines": len(read_lines(path, root))}
+    entry = {"path": rel, "kind": kind, "lines": None if kind == "settings" else len(read_lines(path, root))}
     if path.is_symlink():
-        if inside_repository(root, path) or not path.exists():
+        if not path.exists() or readable(root, path):
             entry["symlink_to"] = os.readlink(path)
+        elif not inside_repository(root, path):
+            entry["not_read"] = "symlink target outside the repository"
         else:
-            entry["outside_repository"] = True
+            entry["not_read"] = "symlink target is a file or folder that usually holds credentials"
     return entry
 
 
 def linked_docs(root: Path, sources: list[str]) -> list[str]:
-    """Markdown files inside the repository that the given files link to or @-import."""
+    """Readable Markdown files that the given files link to or @-import (see repo_paths.readable)."""
     found: list[str] = []
     for rel in sources:
         source = root / rel
@@ -134,10 +142,10 @@ def linked_docs(root: Path, sources: list[str]) -> list[str]:
                 target = target.strip().split("#", 1)[0]
                 if "://" in target or not target.endswith(".md"):
                     continue
-                path = (source.parent / target).resolve()
-                if not path.is_file() or root not in path.parents:
+                path = source.parent / target
+                if not path.is_file() or not readable(root, path):
                     continue
-                linked = path.relative_to(root).as_posix()
+                linked = Path(os.path.normpath(path)).relative_to(root).as_posix()
                 if linked not in found:
                     found.append(linked)
     return found
@@ -261,9 +269,9 @@ def check_references(root: Path, entries: list[dict], index: PathIndex) -> list[
 def check_symlinks(root: Path, entries: list[dict]) -> list[dict]:
     broken = [finding("structure", "broken-symlink", e["path"], None, e["symlink_to"])
               for e in entries if "symlink_to" in e and not (root / e["path"]).exists()]
-    outside = [finding("structure", "symlink-outside-repository", e["path"], None, "target not read")
-               for e in entries if e.get("outside_repository")]
-    return broken + outside
+    not_read = [finding("structure", "symlink-not-read", e["path"], None, e["not_read"])
+                for e in entries if "not_read" in e]
+    return broken + not_read
 
 
 def frontmatter_paths(lines: list[str]) -> list[str]:
@@ -342,24 +350,30 @@ def check_content(root: Path, entries: list[dict]) -> list[dict]:
 
 
 def deny_rules(root: Path) -> tuple[dict, list[str]]:
-    """(summary for the output, deny rule texts for matching). Other settings values are never returned."""
-    result = {"settings_files": [], "deny_rules": 0, "hooks": []}
+    """(summary for the output, deny rule texts for matching).
+
+    Only `permissions.deny` strings and `hooks` event names are decoded; every other
+    settings value is skipped unread (see config_scan.py). A settings file that is
+    not readable (see repo_paths.readable) or cannot be scanned is listed as unreadable.
+    """
+    result = {"settings_files": [], "deny_rules": 0, "hooks": [], "unreadable": []}
     rules: list[str] = []
     for rel in SETTINGS_FILES:
         path = root / rel
-        if not path.is_file() or not inside_repository(root, path):
+        if not (path.is_file() or path.is_symlink()):
             continue
         result["settings_files"].append(rel)
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+            if not path.is_file() or not readable(root, path):
+                raise OSError("not readable")
+            text = path.read_text(encoding="utf-8")
+            deny, hooks = string_items(text, ("permissions", "deny")), object_keys(text, ("hooks",))
+        except (OSError, UnicodeDecodeError, *SCAN_ERRORS):
+            result["unreadable"].append(rel)
             continue
-        if not isinstance(data, dict):
-            continue
-        deny = (data.get("permissions") or {}).get("deny") or []
-        rules += [r for r in deny if isinstance(r, str)]
+        rules += deny
         result["deny_rules"] += len(deny)
-        result["hooks"] += sorted(data.get("hooks") or {})
+        result["hooks"] += sorted(hooks)
     return result, rules
 
 
@@ -378,6 +392,7 @@ def audit(root: Path) -> dict:
     index = PathIndex(all_files)
     entries = inventory(root, all_files)
     summary, rules = deny_rules(root)
+    servers, unreadable_configs = mcp_servers(root)
     findings = (check_root_files(root, entries) + check_sizes(entries) + check_symlinks(root, entries)
                 + check_references(root, entries, index) + check_globs(root, entries, all_files)
                 + check_duplicates(root, entries) + check_content(root, entries)
@@ -385,11 +400,12 @@ def audit(root: Path) -> dict:
     return {
         "root": str(root),
         "inventory": entries,
-        "total_lines": sum(e["lines"] for e in entries),
+        "total_lines": sum(e["lines"] or 0 for e in entries),
         "findings": findings,
         "protection": summary,
         "sensitive_paths": sensitive,
-        "mcp_servers": mcp_servers(root),
+        "mcp_servers": servers,
+        "mcp_configs_unreadable": unreadable_configs,
     }
 
 

@@ -24,7 +24,7 @@ Tools change these conventions often. When a tool's current documentation disagr
 
 ## Where agent tools are configured
 
-Repository-level MCP server configuration. `scripts/audit_rules.py` lists the server names it finds, never their settings. Servers configured per user live outside the repository.
+Repository-level MCP server configuration. `scripts/audit_rules.py` lists the server names it finds, never their settings, and lists under `mcp_configs_unreadable` the files it could not scan safely: ask the user which servers those configure. Do not open these files yourself: server settings can hold keys. Servers configured per user live outside the repository.
 
 | Host | File | Servers under |
 |---|---|---|
@@ -60,5 +60,7 @@ Claude Code example, in `.claude/settings.json`:
   }
 }
 ```
+
+`./` anchors a pattern at the repository root; a pattern without a slash, such as `.env`, matches at any depth. Add the rules with `scripts/settings_permissions.py` (see `apply-changes.md`).
 
 Use a hook when the check needs logic, for example blocking a command that drops a database. For tools without deny rules or hooks, rely on the rule and say in the report that the action is not blocked.

@@ -22,7 +22,11 @@ Create or update `docs/rules/README.md` (or the repository's equivalent) with a 
 
 ## Protection changes
 
-Add deny rules or hooks only for items the user chose. Merge into the existing settings file; never rewrite it. Show the final JSON block in the summary.
+Add deny rules or hooks only for items the user chose. Never open a settings file to edit it: it can hold keys.
+
+- **Claude Code deny rules:** run `scripts/settings_permissions.py <repo-root> --file .claude/settings.json --deny '<rule>'`, once per file, with a `--deny` per approved rule. It adds only the missing rules and keeps every other setting as it was. In the summary, name the file and the rules added; never show the file.
+- **If the script refuses** (the file is a symlink, cannot be scanned, or is outside the repository), change nothing. Give the user the rules to add by hand.
+- **Hooks, and tools without this script:** write the block you propose, with only the approved values, and ask the user to add it to their settings file.
 
 ## Verify
 
