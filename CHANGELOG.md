@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-18
+
 ### Added
 - Install docs cover the open-source skills CLI (`npx skills add vaultia-app/vaultia-skills`), which installs from `main` and records the commit in `skills-lock.json`.
 - `docs/locales/<lang>/project-context.md` says where issues, CI, and release evidence live, and how to track work; `AGENTS.md` links to it.
