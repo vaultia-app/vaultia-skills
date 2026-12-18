@@ -67,7 +67,7 @@ Các mục nên có:
 3. **Phạm vi và chuyển giao** (Scope and handoffs): skill dừng ở đâu giữa chừng công việc và skill nào nhận tiếp. Điều kiện kích hoạt thuộc về description; validator cảnh báo khi có mục "When to use".
 4. **Workflow**: các bước đánh số, dạng mệnh lệnh. Mỗi bước làm một việc và ghi tên file reference cần đọc ở bước đó.
 5. **Đầu ra**: sản phẩm cụ thể và vị trí lưu mặc định.
-6. **Guardrail**: những gì agent không được làm, kèm lý do khi lý do không hiển nhiên.
+6. **Guardrail**: những gì agent không được làm, kèm lý do khi lý do không hiển nhiên. Gồm cả các lỗi hay gặp khi chạy thật: nêu lỗi, cách nhận ra và nên làm gì thay thế. Guardrail chỉ thuộc về một bước thì đặt trong bước đó hoặc trong file tham chiếu được đọc vào lúc đó.
 7. **References**: bảng các file reference và khi nào đọc từng file.
 
 Nguyên tắc:
@@ -112,6 +112,7 @@ Tách file reference theo lúc agent cần đến chúng, không theo chủ đ�
 
 - Một ví dụ tốt và một ví dụ xấu dạy được nhiều hơn một đoạn quy tắc.
 - Các bảng so sánh ("mơ hồ → kiểm thử được", "lỗi → cách sửa") đặc biệt hiệu quả.
+- Khi một bước có nhiều hướng đi, bảng "cần gì → dùng gì" giúp chọn nhanh hơn văn xuôi.
 - Với skill tạo tài liệu, hãy kèm một đầu ra mẫu ngắn, hoàn chỉnh (như `references/example-feature-spec.md`) để agent biết cần chi tiết tới đâu. Chỉ có placeholder thì không thể hiện được mức độ chính xác mong muốn.
 
 ## Skill tương tác
@@ -176,8 +177,9 @@ Skill tốt lên nhờ quan sát nó làm việc, không phải nhờ thêm quy 
 1. Chạy các prompt trigger và behavior với skill, và với một baseline: không có skill khi viết skill mới, bản trước đó khi sửa skill.
 2. Đọc transcript, không chỉ câu trả lời cuối. Những bước agent mất thời gian vô ích thường bắt nguồn từ một đoạn nên bỏ hoặc viết lại.
 3. Khi các lần chạy cứ viết cùng một đoạn code phụ trợ, chuyển nó vào `scripts/` và trỏ bước workflow tới đó.
-4. Sửa nguyên nhân, không sửa ví dụ. Quy tắc chỉ giúp một prompt test qua sẽ làm skill tệ hơn với hàng nghìn prompt tiếp theo.
-5. Chạy lại cùng các prompt và so với baseline trước khi coi thay đổi là xong.
+4. Khi các lần chạy cứ mắc cùng một lỗi, thêm nó thành guardrail kèm lý do, và thêm một behavior case bắt được lỗi đó. Chỉ ghi những lỗi bạn đã thấy trong một lần chạy.
+5. Sửa nguyên nhân, không sửa ví dụ. Quy tắc chỉ giúp một prompt test qua sẽ làm skill tệ hơn với hàng nghìn prompt tiếp theo.
+6. Chạy lại cùng các prompt và so với baseline trước khi coi thay đổi là xong.
 
 ## Checklist trước khi mở pull request
 

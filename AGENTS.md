@@ -18,6 +18,7 @@ Reusable Agent Skills for software teams, packaged as plugins for Claude, Codex,
 ## Read before working
 - `docs/locales/en-US/skill-authoring.md`: before adding or changing a skill.
 - `CONTRIBUTING.md`: before opening a pull request.
+- `docs/locales/en-US/project-context.md`: when picking up work in a new session; it says where issues, CI, and release evidence live.
 
 ## Keeping docs correct
 - One fact, one place: link instead of repeating.

@@ -60,6 +60,8 @@ Hoặc chép skill thẳng vào Claude Code, Codex hay Cursor bằng npm — xem
 npx @vaultia/skills install
 ```
 
+Cũng có thể dùng [skills CLI](install-npm.md#cài-bằng-skills-cli): `npx skills add vaultia-app/vaultia-skills`.
+
 ## Cách dùng
 
 Cứ hỏi agent bằng ngôn ngữ tự nhiên, tiếng Việt cũng được:

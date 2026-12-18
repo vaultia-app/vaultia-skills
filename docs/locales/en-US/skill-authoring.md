@@ -67,7 +67,7 @@ Recommended sections:
 3. **Scope and handoffs**: where this skill stops mid-task and which skill takes over. Trigger conditions belong in the description; the validator warns on a "When to use" section.
 4. **Workflow**: numbered, imperative steps. Each step does one thing and names the reference file to read at that point.
 5. **Outputs**: concrete artifacts and their default location.
-6. **Guardrails**: what the agent must not do, with the reason when it is not obvious.
+6. **Guardrails**: what the agent must not do, with the reason when it is not obvious. This includes pitfalls seen in real runs: name the mistake, how to spot it, and what to do instead. A guardrail that belongs to one step goes in that step or in the reference file read at that moment.
 7. **References**: a table of reference files and when to read each.
 
 Guidelines:
@@ -112,6 +112,7 @@ Split reference files by the moment the agent needs them, not by topic, so each 
 
 - One good example and one bad example teach more than a paragraph of rules.
 - Comparison tables ("vague → testable", "defect → fix") work especially well.
+- When a step has several paths, a "need → use" table picks one faster than prose.
 - For document-producing skills, include one short, complete example output (such as `references/example-feature-spec.md`) so the agent can calibrate depth. Placeholders alone don't show the expected level of precision.
 
 ## Interactive skills
@@ -176,8 +177,9 @@ A skill gets better from watching it work, not from adding rules in the abstract
 1. Run the trigger and behavior prompts with the skill, and with a baseline: no skill for a new skill, the previous version for a change.
 2. Read the transcript, not only the final answer. Steps where the agent wastes time usually trace back to a paragraph that should be cut or rewritten.
 3. When runs keep writing the same helper code, move it into `scripts/` and point the workflow step at it.
-4. Fix the cause, not the example. A rule that only makes one test prompt pass makes the skill worse for the next thousand.
-5. Rerun the same prompts and compare with the baseline before calling the change done.
+4. When runs keep making the same mistake, add it as a guardrail with its reason, and add a behavior case that catches it. Only record pitfalls you have seen in a run.
+5. Fix the cause, not the example. A rule that only makes one test prompt pass makes the skill worse for the next thousand.
+6. Rerun the same prompts and compare with the baseline before calling the change done.
 
 ## Checklist before opening a pull request
 
