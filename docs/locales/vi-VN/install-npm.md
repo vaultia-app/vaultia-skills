@@ -37,3 +37,14 @@ npx @vaultia/skills@latest install --force
 Skill đã cài sẽ được bỏ qua nếu không có `--force`. `--force` thay toàn bộ thư mục skill, nên mọi chỉnh sửa tại chỗ trong đó sẽ mất.
 
 Chạy `npx @vaultia/skills --help` để xem mọi tùy chọn.
+
+## Cài bằng skills CLI
+
+[skills CLI](https://skills.sh) là công cụ mã nguồn mở, cài skill từ GitHub cho nhiều agent. Nó đọc thẳng repository này thay vì gói npm:
+
+```bash
+npx skills add vaultia-app/vaultia-skills --list                  # các skill trong repository
+npx skills add vaultia-app/vaultia-skills --skill product-spec    # một skill
+```
+
+Nó cài từ commit mới nhất trên `main`, có thể mới hơn bản phát hành gần nhất, và ghi commit đó vào `skills-lock.json`. Dùng `@vaultia/skills` khi bạn muốn một phiên bản đã phát hành.

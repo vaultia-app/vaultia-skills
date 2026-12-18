@@ -37,3 +37,14 @@ npx @vaultia/skills@latest install --force
 An installed skill is skipped unless you pass `--force`. `--force` replaces the whole skill folder, so any local edits to it are lost.
 
 Run `npx @vaultia/skills --help` for every option.
+
+## Install with the skills CLI
+
+The open-source [skills CLI](https://skills.sh) installs skills from GitHub into many agents. It reads this repository directly instead of the npm package:
+
+```bash
+npx skills add vaultia-app/vaultia-skills --list                  # skills in the repository
+npx skills add vaultia-app/vaultia-skills --skill product-spec    # one skill
+```
+
+It installs from the latest commit on `main`, which can be ahead of the latest release, and records that commit in `skills-lock.json`. Use `@vaultia/skills` when you want a released version.
