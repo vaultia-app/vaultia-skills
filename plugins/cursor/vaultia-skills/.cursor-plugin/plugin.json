@@ -1,0 +1,37 @@
+{
+  "name": "vaultia-skills",
+  "displayName": "Vaultia Skills",
+  "version": "1.1.4",
+  "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams.",
+  "author": {
+    "name": "Vaultia"
+  },
+  "homepage": "https://github.com/vaultia-app/vaultia-skills",
+  "repository": "https://github.com/vaultia-app/vaultia-skills",
+  "license": "MIT",
+  "keywords": [
+    "agents-md",
+    "claude-md",
+    "agent-rules",
+    "ai-coding-agents",
+    "mcp",
+    "requirements",
+    "prd",
+    "product-management",
+    "user-stories",
+    "acceptance-criteria",
+    "architecture",
+    "software-design",
+    "system-design",
+    "adr",
+    "api-design",
+    "ui-ux",
+    "design-system",
+    "react",
+    "tailwind-css",
+    "accessibility"
+  ],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "logo": "./assets/brand/logo-512.png"
+}

@@ -12,3 +12,4 @@ Cài Vaultia Skills dạng plugin để dùng trọn bộ các skill:
 
 * [Claude (Web, Desktop, Claude Code)](install-claude.md)
 * [Codex CLI & ChatGPT](install-codex-chatgpt.md)
+* [Cursor](install-cursor.md)

@@ -7,7 +7,7 @@ Reusable Agent Skills for software teams, packaged as plugins for Claude, Codex,
 - `python3 scripts/check.py` validates skills, checks generated plugins and bundled templates, and runs the tests. Done means it exits 0.
 
 ## Hard rules
-- Edit skills only in `skills/<skill-name>/`. Never hand-edit `plugins/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `package.json`, or `dist/`: they are generated.
+- Edit skills only in `skills/<skill-name>/`. Never hand-edit `plugins/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `.cursor-plugin/marketplace.json`, `package.json`, or `dist/`: they are generated.
 - Never hand-edit the bundled template copies listed in `BUNDLES` in `scripts/sync_templates.py`: change the template in `vaultia-templates`, then run `python3 scripts/sync_templates.py`.
 - Declare plugin display names, keywords, store text, and npm package details only in `scripts/plugin_metadata.py`.
 - Scripts use the Python standard library only, and the npm CLI in `cli/` uses Node.js built-in modules only, unless the user agrees to a dependency.

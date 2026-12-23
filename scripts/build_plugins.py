@@ -8,12 +8,15 @@ Generated output (never edit by hand):
   plugins/openai/<plugin>/plugin.json                  Codex / ChatGPT plugin
   plugins/openai/<plugin>/skills/<skill>/...
   plugins/openai/<plugin>/assets/brand/...             icons from the brand kit
+  plugins/cursor/<plugin>/.cursor-plugin/plugin.json   Cursor plugin (see cursor_plugin.py)
+  plugins/cursor/<plugin>/skills/<skill>/...
   .claude-plugin/marketplace.json                      Claude Code marketplace
   .agents/plugins/marketplace.json                     Codex / ChatGPT marketplace
+  .cursor-plugin/marketplace.json                      Cursor marketplace
   package.json                                         npm package for the CLI (see npm_package.py)
   dist/skills/<skill>.zip                              (--zip) skill upload (claude.ai)
-  dist/plugins/<display-name>.zip                      (--zip) plugin upload for both ChatGPT / Codex
-                                                       and Claude Desktop / claude.ai
+  dist/plugins/<display-name>.zip                      (--zip) plugin upload for ChatGPT / Codex and
+                                                       Claude Desktop / claude.ai; local Cursor install
 
 One plugin is built per skill, plus a bundle plugin containing every skill.
 Display names, keywords, and store listing text live in plugin_metadata.py.
@@ -41,6 +44,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import cursor_plugin  # noqa: E402
 import validate  # noqa: E402
 from npm_package import npm_manifest  # noqa: E402
 
@@ -79,10 +83,13 @@ EXCLUDED_FROM_DISTRIBUTION = ("tests", "__pycache__", ".DS_Store")
 # The MIT notice must travel with every distributed copy: each plugin and skill zip gets it.
 LICENSE_FILE = REPO_ROOT / "LICENSE"
 
+PLATFORMS = ("claude", "openai", "cursor")
+
 GENERATED_PATHS = (
     Path("plugins"),
     Path(".claude-plugin") / "marketplace.json",
     Path(".agents") / "plugins" / "marketplace.json",
+    Path(cursor_plugin.MANIFEST_DIR) / "marketplace.json",
     Path("package.json"),
 )
 
@@ -116,6 +123,14 @@ def write_json(path: Path, data: dict) -> None:
 
 def copy_skill(skill_dir: Path, destination: Path) -> None:
     shutil.copytree(skill_dir, destination, ignore=shutil.ignore_patterns(*EXCLUDED_FROM_DISTRIBUTION))
+
+
+def copy_brand_file(brand_files: list[Path], rel_path: str, plugin_dir: Path) -> None:
+    """Copy the brand file named by `rel_path` (e.g. ./assets/brand/logo.png) into a plugin."""
+    source = next(f for f in brand_files if f.name == Path(rel_path).name)
+    target = plugin_dir / rel_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, target)
 
 
 def claude_manifest(spec: dict, version: str, icon: str | None = None) -> dict:
@@ -224,22 +239,25 @@ def build(out: Path, skills_root: Path = validate.SKILLS_DIR, version: str | Non
         raise SystemExit(f"invalid skills, run scripts/validate.py: {names}")
 
     plugins_root = out / "plugins"
-    for platform in ("claude", "openai"):
+    for platform in PLATFORMS:
         shutil.rmtree(plugins_root / platform, ignore_errors=True)
 
     plugins = plan_plugins(skill_dirs)
+    logo = branding.get("logo")
     for spec in plugins:
         name = spec["name"]
 
         claude_dir = plugins_root / "claude" / name
-        claude_icon = branding.get("logo")
         write_json(claude_dir / ".claude-plugin" / "plugin.json",
-                   claude_manifest(spec, version, claude_icon))
-        if claude_icon:
-            source = next(f for f in brand_files if f.name == Path(claude_icon).name)
-            target = claude_dir / claude_icon
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
+                   claude_manifest(spec, version, logo))
+
+        cursor_dir = plugins_root / "cursor" / name
+        write_json(cursor_dir / cursor_plugin.MANIFEST_DIR / "plugin.json",
+                   cursor_plugin.cursor_manifest(spec, version, logo))
+
+        if logo:
+            for plugin_dir in (claude_dir, cursor_dir):
+                copy_brand_file(brand_files, logo, plugin_dir)
 
         openai_dir = plugins_root / "openai" / name
         write_json(openai_dir / "plugin.json",
@@ -249,10 +267,9 @@ def build(out: Path, skills_root: Path = validate.SKILLS_DIR, version: str | Non
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
 
-        for skill_dir in spec["skills"]:
-            copy_skill(skill_dir, claude_dir / "skills" / skill_dir.name)
-            copy_skill(skill_dir, openai_dir / "skills" / skill_dir.name)
-        for plugin_dir in (claude_dir, openai_dir):
+        for plugin_dir in (claude_dir, openai_dir, cursor_dir):
+            for skill_dir in spec["skills"]:
+                copy_skill(skill_dir, plugin_dir / "skills" / skill_dir.name)
             shutil.copyfile(LICENSE_FILE, plugin_dir / "LICENSE")
 
     write_json(out / ".claude-plugin" / "marketplace.json", {
@@ -288,6 +305,9 @@ def build(out: Path, skills_root: Path = validate.SKILLS_DIR, version: str | Non
         ],
     })
 
+    write_json(out / cursor_plugin.MANIFEST_DIR / "marketplace.json",
+               cursor_plugin.cursor_marketplace(plugins, version))
+
     write_json(out / "package.json", npm_manifest(version, plugins[-1]["keywords"]))
     return plugins
 
@@ -307,10 +327,11 @@ def plugin_zip_name(portable: dict) -> str:
 
 
 def build_plugin_zips(out: Path) -> list[Path]:
-    """Zip each plugin once for upload in ChatGPT / Codex and Claude.
+    """Zip each plugin once for ChatGPT / Codex, Claude, and Cursor.
 
     Archive root = plugin root: `.codex-plugin/plugin.json` (ChatGPT / Codex),
-    `.claude-plugin/plugin.json` (Claude), and the shared `skills/` and `assets/`.
+    `.claude-plugin/plugin.json` (Claude), `.cursor-plugin/plugin.json` (Cursor),
+    and the shared `skills/` and `assets/`.
     Each platform reads only its own manifest folder. Run after build().
     """
     dist = out / "dist" / "plugins"
@@ -325,6 +346,8 @@ def build_plugin_zips(out: Path) -> list[Path]:
                         json.dumps(codex_manifest(portable), indent=2, ensure_ascii=False) + "\n")
             zf.write(out / "plugins" / "claude" / plugin_dir.name / ".claude-plugin" / "plugin.json",
                      ".claude-plugin/plugin.json")
+            cursor_rel = f"{cursor_plugin.MANIFEST_DIR}/plugin.json"
+            zf.write(out / "plugins" / "cursor" / plugin_dir.name / cursor_rel, cursor_rel)
             for path in sorted(plugin_dir.rglob("*")):
                 rel = path.relative_to(plugin_dir)
                 if path.is_dir() or rel == Path("plugin.json") or any(
@@ -380,7 +403,7 @@ def check(root: Path = REPO_ROOT) -> list[str]:
         build(expected, root / "skills", project_version(root), brand_root=root)
         problems: list[str] = []
         for rel in GENERATED_PATHS:
-            for platform_dir in ([rel / "claude", rel / "openai"] if rel == Path("plugins") else [rel]):
+            for platform_dir in ([rel / p for p in PLATFORMS] if rel == Path("plugins") else [rel]):
                 problems.extend(
                     str(Path(p).relative_to(expected) if p.startswith(str(expected)) else Path(p).relative_to(root))
                     for p in diff_trees(expected / platform_dir, root / platform_dir)
@@ -408,7 +431,8 @@ def main(argv: list[str] | None = None) -> int:
     for spec in plugins:
         skills = ", ".join(p.name for p in spec["skills"])
         print(f"built {spec['name']}  [{skills}]")
-    print("wrote .claude-plugin/marketplace.json, .agents/plugins/marketplace.json, and package.json")
+    print("wrote .claude-plugin/marketplace.json, .agents/plugins/marketplace.json, "
+          ".cursor-plugin/marketplace.json, and package.json")
     if args.zip:
         for archive in build_zips(REPO_ROOT) + build_plugin_zips(REPO_ROOT):
             print(f"zipped {archive.relative_to(REPO_ROOT)}")

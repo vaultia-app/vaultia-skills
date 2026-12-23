@@ -12,3 +12,4 @@ Install Vaultia Skills as a plugin to get all skills in one bundle:
 
 * [Claude (Web, Desktop, Claude Code)](install-claude.md)
 * [Codex CLI & ChatGPT](install-codex-chatgpt.md)
+* [Cursor](install-cursor.md)

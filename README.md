@@ -53,6 +53,7 @@ Install Vaultia Skills as a plugin on your platform—see the [plugin installati
 
 * [Claude (Web, Desktop, Claude Code)](docs/locales/en-US/install-claude.md)
 * [Codex CLI & ChatGPT](docs/locales/en-US/install-codex-chatgpt.md)
+* [Cursor](docs/locales/en-US/install-cursor.md)
 
 Or copy the skills straight into Claude Code, Codex, or Cursor with npm—see [Install with npm](docs/locales/en-US/install-npm.md):
 

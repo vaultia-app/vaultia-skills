@@ -53,6 +53,7 @@ Cài Vaultia Skills dạng plugin theo nền tảng bạn dùng — xem [hướn
 
 * [Claude (Web, Desktop, Claude Code)](install-claude.md)
 * [Codex CLI & ChatGPT](install-codex-chatgpt.md)
+* [Cursor](install-cursor.md)
 
 Hoặc chép skill thẳng vào Claude Code, Codex hay Cursor bằng npm — xem [Cài bằng npm](install-npm.md):
 

@@ -1,0 +1,22 @@
+{
+  "name": "agent-tools",
+  "displayName": "Agent Tools",
+  "version": "1.1.4",
+  "description": "Write, audit, and restructure the rules a repository gives AI coding agents.",
+  "author": {
+    "name": "Vaultia"
+  },
+  "homepage": "https://github.com/vaultia-app/vaultia-skills",
+  "repository": "https://github.com/vaultia-app/vaultia-skills",
+  "license": "MIT",
+  "keywords": [
+    "agents-md",
+    "claude-md",
+    "agent-rules",
+    "ai-coding-agents",
+    "mcp"
+  ],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "logo": "./assets/brand/logo-512.png"
+}
