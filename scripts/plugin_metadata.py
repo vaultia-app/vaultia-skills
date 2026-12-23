@@ -41,6 +41,7 @@ NPM_PACKAGE_NAME = "@vaultia/skills"
 NPM_COMMAND = "vaultia-skills"
 NPM_KEYWORDS = ["agent-skills", "skills", "claude-code", "codex", "cursor"]
 CLAUDE_CATEGORY = "developer-tools"
+CURSOR_CATEGORY = "developer-tools"
 OPENAI_PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 OPENAI_CATEGORY = "Developer Tools"
 OPENAI_CAPABILITIES = ["Interactive", "Write"]
