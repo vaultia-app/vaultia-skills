@@ -68,7 +68,7 @@ class BuildPluginsTest(unittest.TestCase):
                 self.assertRegex(interface["brandColor"], r"^#[0-9A-Fa-f]{6}$")
 
     def test_skill_copies_match_canonical_and_exclude_tests(self) -> None:
-        for platform in ("claude", "openai"):
+        for platform in build_plugins.PLATFORMS:
             for skill in SKILLS:
                 with self.subTest(platform=platform, skill=skill):
                     copy = self.out / "plugins" / platform / skill / "skills" / skill
@@ -80,7 +80,7 @@ class BuildPluginsTest(unittest.TestCase):
                     self.assertEqual(validate.validate_skill(copy).errors, [])
 
     def test_bundle_contains_every_skill(self) -> None:
-        for platform in ("claude", "openai"):
+        for platform in build_plugins.PLATFORMS:
             skills_dir = self.out / "plugins" / platform / build_plugins.BUNDLE_NAME / "skills"
             self.assertEqual(sorted(p.name for p in skills_dir.iterdir()), sorted(SKILLS))
 
@@ -262,6 +262,7 @@ class PluginZipTest(unittest.TestCase):
                     names = zf.namelist()
                     manifest = json.loads(zf.read(".codex-plugin/plugin.json"))
                     claude = json.loads(zf.read(".claude-plugin/plugin.json"))
+                    cursor = json.loads(zf.read(".cursor-plugin/plugin.json"))
                 self.assertIn(manifest["name"], PLUGINS)
                 self.assertEqual(manifest["skills"], "./skills/")
                 interface = manifest["interface"]
@@ -276,6 +277,8 @@ class PluginZipTest(unittest.TestCase):
                 self.assertEqual(claude["name"], manifest["name"])
                 self.assertEqual(claude["displayName"], interface["displayName"])
                 self.assertIn(claude["icon"].removeprefix("./"), names)
+                self.assertEqual(cursor["name"], manifest["name"])
+                self.assertIn(cursor["logo"].removeprefix("./"), names)
 
 
 class HelpersTest(unittest.TestCase):

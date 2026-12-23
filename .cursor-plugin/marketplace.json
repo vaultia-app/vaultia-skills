@@ -1,0 +1,37 @@
+{
+  "name": "vaultia-skills",
+  "owner": {
+    "name": "Vaultia"
+  },
+  "metadata": {
+    "description": "Reusable AI Agent Skills for software teams: product requirements, UI/UX design, architecture requirements, and agent rules writing.",
+    "version": "1.1.4"
+  },
+  "plugins": [
+    {
+      "name": "agent-tools",
+      "source": "plugins/cursor/agent-tools",
+      "description": "Write, audit, and restructure the rules a repository gives AI coding agents."
+    },
+    {
+      "name": "product-spec",
+      "source": "plugins/cursor/product-spec",
+      "description": "Create, refine, and review product requirements documents (PRDs) for software products and features."
+    },
+    {
+      "name": "system-design",
+      "source": "plugins/cursor/system-design",
+      "description": "Create, refine, and review software architecture requirements and system design documents."
+    },
+    {
+      "name": "ui-ux-design",
+      "source": "plugins/cursor/ui-ux-design",
+      "description": "Design and build user interface screens."
+    },
+    {
+      "name": "vaultia-skills",
+      "source": "plugins/cursor/vaultia-skills",
+      "description": "All Vaultia skills: product requirements, UI/UX design, architecture requirements, and agent rules writing for software teams."
+    }
+  ]
+}

@@ -15,8 +15,8 @@ Generated output (never edit by hand):
   .cursor-plugin/marketplace.json                      Cursor marketplace
   package.json                                         npm package for the CLI (see npm_package.py)
   dist/skills/<skill>.zip                              (--zip) skill upload (claude.ai)
-  dist/plugins/<display-name>.zip                      (--zip) plugin upload for both ChatGPT / Codex
-                                                       and Claude Desktop / claude.ai
+  dist/plugins/<display-name>.zip                      (--zip) plugin upload for ChatGPT / Codex and
+                                                       Claude Desktop / claude.ai; local Cursor install
 
 One plugin is built per skill, plus a bundle plugin containing every skill.
 Display names, keywords, and store listing text live in plugin_metadata.py.
@@ -327,7 +327,7 @@ def plugin_zip_name(portable: dict) -> str:
 
 
 def build_plugin_zips(out: Path) -> list[Path]:
-    """Zip each plugin once for upload in ChatGPT / Codex and Claude.
+    """Zip each plugin once for ChatGPT / Codex, Claude, and Cursor.
 
     Archive root = plugin root: `.codex-plugin/plugin.json` (ChatGPT / Codex),
     `.claude-plugin/plugin.json` (Claude), `.cursor-plugin/plugin.json` (Cursor),
