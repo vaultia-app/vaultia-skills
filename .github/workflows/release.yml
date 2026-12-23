@@ -145,7 +145,7 @@ jobs:
           codex plugin add vaultia-skills@vaultia-skills
           ```
 
-          **Upload:** `vaultia-plugin.zip` works in claude.ai, Claude Desktop, and ChatGPT.
+          **Upload:** `vaultia-plugin.zip` works in claude.ai, Claude Desktop, and ChatGPT. For Cursor, unzip it into `~/.cursor/plugins/local/vaultia-skills/`.
           EOF
 
           repo_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
