@@ -4,7 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-26
+
 ### Added
+- README section "What the skills run and download": which skills run local scripts, what those scripts read and change, and which skills download files.
 - Cursor plugins: `scripts/build_plugins.py` generates `plugins/cursor/<plugin>/.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json` from `scripts/plugin_metadata.py`, following Cursor's published schemas. `vaultia-plugin.zip` now includes the Cursor manifest. Install steps are in `docs/locales/<lang>/install-cursor.md`.
 
 ## [1.1.4] - 2026-12-18
