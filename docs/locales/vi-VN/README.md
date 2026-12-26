@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.4-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v1.1.4"></a>
+  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.5-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v1.1.5"></a>
   <a href="https://www.npmjs.com/package/@vaultia/skills"><img src="https://img.shields.io/npm/v/@vaultia/skills?style=for-the-badge&labelColor=3a3a3a&color=CB3837&logo=npm" alt="npm @vaultia/skills"></a>
   <a href="../../../skills"><img src="https://img.shields.io/badge/skills-4-2EA043?style=for-the-badge&labelColor=3a3a3a" alt="Skills: 4"></a>
   <a href="#cài-đặt"><img src="https://img.shields.io/badge/works_with-Claude_Code_%C2%B7_Codex_%C2%B7_ChatGPT_%C2%B7_Cursor-6E40C9?style=for-the-badge&labelColor=3a3a3a" alt="Works with Claude Code, Codex, ChatGPT, Cursor"></a>
@@ -75,6 +75,14 @@ Cứ hỏi agent bằng ngôn ngữ tự nhiên, tiếng Việt cũng được:
 - *"Rà lại toàn bộ rule cho agent trong repo này."*
 
 Trong Claude Code bạn cũng có thể gọi trực tiếp, ví dụ `/product-spec`. Muốn bỏ qua phần hỏi đáp để có bản nháp ngay thì nói *"viết luôn"*.
+
+## Skill chạy và tải những gì
+
+- `agent-tools` chạy script Python trên máy bạn ([`skills/agent-tools/scripts/`](../../../skills/agent-tools/scripts/), chỉ dùng thư viện chuẩn). Các script đọc file trong repo để kiểm tra rule của agent, và không bao giờ mở file thường chứa thông tin đăng nhập. `settings_permissions.py` chỉ sửa một file, là file settings của Claude Code, và chỉ để thêm các deny rule bạn đã duyệt. Các script không gửi request mạng nào.
+- `ui-ux-design` tải UI kit từ GitHub, chỉ sau khi bạn đồng ý cài. Sau đó package manager của bạn cài các dependency của kit.
+- `product-spec` và `system-design` không chạy và không tải gì. Template của hai skill này có sẵn trong gói.
+
+Không có gì được gửi về Vaultia. [Chính sách quyền riêng tư](../../../PRIVACY.md#network-requests) (tiếng Anh) liệt kê mọi request mạng.
 
 ## Đóng góp
 

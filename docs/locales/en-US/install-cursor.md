@@ -17,7 +17,7 @@ cp -R vaultia-skills/plugins/cursor/vaultia-skills ~/.cursor/plugins/local/
 Then run **Developer: Reload Window** or restart Cursor.
 
 * **One skill only:** Copy `plugins/cursor/<skill>` instead, for example `plugins/cursor/product-spec`.
-* **From a release:** Releases after 1.1.4 include the Cursor manifest in `vaultia-plugin.zip`. Unzip it into `~/.cursor/plugins/local/vaultia-skills/`.
+* **From a release:** Download `vaultia-plugin.zip` from the [latest release](https://github.com/vaultia-app/vaultia-skills/releases/latest) (1.1.5 or later) and unzip it into `~/.cursor/plugins/local/vaultia-skills/`.
 * **Update:** Pull the repository, copy the folder again, and reload the window.
 
 ## Team marketplace (Teams and Enterprise)

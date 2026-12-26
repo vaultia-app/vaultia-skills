@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.4-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v1.1.4"></a>
+  <a href="https://github.com/vaultia-app/vaultia-skills/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.5-FFC533?style=for-the-badge&labelColor=3a3a3a" alt="Release v1.1.5"></a>
   <a href="https://www.npmjs.com/package/@vaultia/skills"><img src="https://img.shields.io/npm/v/@vaultia/skills?style=for-the-badge&labelColor=3a3a3a&color=CB3837&logo=npm" alt="npm @vaultia/skills"></a>
   <a href="skills"><img src="https://img.shields.io/badge/skills-4-2EA043?style=for-the-badge&labelColor=3a3a3a" alt="Skills: 4"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/works_with-Claude_Code_%C2%B7_Codex_%C2%B7_ChatGPT_%C2%B7_Cursor-6E40C9?style=for-the-badge&labelColor=3a3a3a" alt="Works with Claude Code, Codex, ChatGPT, Cursor"></a>
@@ -75,6 +75,14 @@ Ask your agent in plain language:
 - *"Write an AGENTS.md for this repository."*
 
 In Claude Code you can also call a skill directly, for example `/product-spec`. To skip the questions and get a draft right away, say *"just write it"*.
+
+## What the skills run and download
+
+- `agent-tools` runs Python scripts on your machine ([`skills/agent-tools/scripts/`](skills/agent-tools/scripts/), standard library only). They read files inside your repository to check its agent rules, and never open files that usually hold credentials. `settings_permissions.py` changes one file, a Claude Code settings file, and only to add the deny rules you approve. The scripts make no network requests.
+- `ui-ux-design` downloads its UI kit from GitHub only after you agree to install it. Your package manager then installs the kit's dependencies.
+- `product-spec` and `system-design` run nothing and download nothing. Their templates are bundled.
+
+Nothing is sent to Vaultia. The [privacy policy](PRIVACY.md#network-requests) lists every network request.
 
 ## Contributing
 

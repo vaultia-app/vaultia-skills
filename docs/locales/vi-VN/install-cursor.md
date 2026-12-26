@@ -17,7 +17,7 @@ cp -R vaultia-skills/plugins/cursor/vaultia-skills ~/.cursor/plugins/local/
 Sau đó chạy **Developer: Reload Window** hoặc khởi động lại Cursor.
 
 * **Chỉ một skill:** Chép `plugins/cursor/<skill>` thay vào đó, ví dụ `plugins/cursor/product-spec`.
-* **Từ bản release:** Các bản release sau 1.1.4 có kèm manifest Cursor trong `vaultia-plugin.zip`. Giải nén vào `~/.cursor/plugins/local/vaultia-skills/`.
+* **Từ bản release:** Tải `vaultia-plugin.zip` từ [bản release mới nhất](https://github.com/vaultia-app/vaultia-skills/releases/latest) (1.1.5 trở lên) rồi giải nén vào `~/.cursor/plugins/local/vaultia-skills/`.
 * **Cập nhật:** Pull repo, chép lại thư mục rồi reload cửa sổ.
 
 ## Team marketplace (gói Teams và Enterprise)
